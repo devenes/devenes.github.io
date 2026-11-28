@@ -1,12 +1,12 @@
 ---
 import rawEvents from '../../data/events.json';
 import rawLocations from '../../data/locations.json';
+import { SESSION_PROPOSALS } from '../data/sessionCatalog';
 import { SPEAKER_PROFILE } from '../data/speakerProfile';
 import { buildSpeakingAtlas, serializeClientAtlas } from '../utils/geography';
 import { withBase } from '../utils/paths';
 import TopNav from '../components/TopNav.astro';
 import HeroOverview from '../components/HeroOverview.astro';
-import DestinationPanel from '../components/DestinationPanel.astro';
 import RecentSignals from '../components/RecentSignals.astro';
 import SignalDrawer from '../components/SignalDrawer.astro';
 import ArchiveMatrix from '../components/ArchiveMatrix.astro';
@@ -15,6 +15,11 @@ import AboutModal from '../components/AboutModal.astro';
 const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
 const clientAtlasPayload = serializeClientAtlas(atlas);
 const initialEvent = atlas.events[0];
+const prominentCities = atlas.cities.slice(0, 8);
+const keyProfiles = SPEAKER_PROFILE.socialLinks.filter((s) =>
+  ['linkedin', 'github', 'medium', 'x', 'bluesky', 'gde'].includes(s.id)
+);
+
 const siteTitle = 'Enes Turan — Cloud, Kubernetes & AI';
 const siteDescription = `Talks, workshops, and conference notes by Enes Turan (Software Engineer at JumpCloud, Google Developer Expert) across ${atlas.metrics.uniqueCities} cities and ${atlas.metrics.uniqueCountries} countries.`;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://devenes.github.io';
@@ -121,7 +126,8 @@ const jsonLd = {
         }
       }
       h1,
-      h2 {
+      h2,
+      h3 {
         text-wrap: balance;
         font-size-adjust: cap-height from-font;
       }
@@ -133,35 +139,20 @@ const jsonLd = {
       .tabular-nums {
         font-variant-numeric: tabular-nums;
       }
-      /* Accessible tab indicator driven directly from ARIA state (persists in Forced Colors Mode) */
-      [role='tab'] {
-        position: relative;
-        color: var(--ink-muted);
+      /* Soft depth-of-field blur on the non-interactive ambient globe canvas */
+      .ambient-globe-blur {
+        filter: blur(2.4px) saturate(1.12);
+        opacity: 0.96;
       }
-      [role='tab']:hover {
-        color: var(--ink-primary);
-      }
-      [role='tab'][aria-selected='true'] {
-        color: var(--ink-primary);
-      }
-      [role='tab'][aria-selected='true']::after {
-        content: '';
-        position: absolute;
-        inset: auto 0.5rem 0;
-        border-block-end: 2px solid var(--accent);
-      }
-      /* Filter pill toggle state driven from aria-pressed */
       .filter-pill[aria-pressed='true'] {
         background-color: rgba(28, 31, 36, 0.95);
         color: var(--ink-primary);
         border-color: rgba(226, 168, 75, 0.65);
-        backdrop-filter: blur(8px);
       }
       .filter-pill[aria-pressed='false'] {
         background-color: rgba(18, 20, 23, 0.85);
         color: var(--ink-secondary);
         border-color: rgba(244, 241, 234, 0.14);
-        backdrop-filter: blur(8px);
       }
       .filter-pill[aria-pressed='false']:hover {
         background-color: rgba(28, 31, 36, 0.92);
@@ -175,11 +166,6 @@ const jsonLd = {
         overscroll-behavior: contain;
         background-color: rgba(8, 9, 11, 0.76);
         backdrop-filter: blur(8px);
-      }
-      .soft-edge-fade-y {
-        overflow-y: auto;
-        -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
-        mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
       }
       .soft-edge-fade-x {
         overflow-x: auto;
@@ -197,18 +183,19 @@ const jsonLd = {
         border: 0 !important;
         white-space: nowrap !important;
       }
-      :where(a:any-link, button, select, input, [role='button'], [role='tab']):focus-visible {
+      :where(a:any-link, button, select, input, [role='button']):focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
       }
       @media (forced-colors: active) {
-        [role='tab'][aria-selected='true']::after {
-          border-block-end-color: Highlight;
+        .glass-panel {
+          background-color: Canvas;
+          border: 1px solid CanvasText;
         }
         .filter-pill[aria-pressed='true'] {
           outline: 2px solid Highlight;
         }
-        :where(a:any-link, button, select, input, [role='button'], [role='tab']):focus-visible {
+        :where(a:any-link, button, select, input, [role='button']):focus-visible {
           outline-color: Highlight;
         }
       }
@@ -217,8 +204,7 @@ const jsonLd = {
 
   <body
     id="top"
-    data-view-mode="globe"
-    data-selected-city=""
+    data-default-nav="home"
     data-year="all"
     data-topic="all"
     class="relative min-h-screen w-full bg-[#0B0C0E] text-[#F4F1EA] flex flex-col justify-between overflow-x-hidden"
@@ -230,75 +216,292 @@ const jsonLd = {
       Skip to main content
     </a>
 
-    <!-- Restrained Dark-Room Vignette Backdrop (No synthetic dot grids) -->
+    <!-- Layer 0: Non-Interactive Blurred Ambient Globe & Speaking Routes Backdrop -->
     <div
-      class="fixed inset-0 z-0 pointer-events-none"
-      style="background: radial-gradient(circle at 50% 44%, #151921 0%, #0E1014 44%, #0B0C0E 82%);"
+      class="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
       aria-hidden="true"
     >
-    </div>
-
-    <!-- Center Interactive 3D Earth Viewport -->
-    <div
-      id="orbit-canvas-container"
-      data-testid="orbit-canvas-container"
-      class="fixed inset-0 z-[1]"
-      aria-label="Interactive 3D Earth map of speaking locations"
-    >
+      <div
+        class="absolute inset-0"
+        style="background: radial-gradient(circle at 54% 44%, #151B28 0%, #0D1017 48%, #0B0C0E 86%);"
+      >
+      </div>
+      <div
+        id="ambient-globe-backdrop"
+        data-testid="ambient-globe-backdrop"
+        class="absolute inset-0 ambient-globe-blur"
+      >
+      </div>
+      <!-- Soft edge vignette to frame smoked-glass foreground typography cleanly -->
+      <div
+        class="absolute inset-0"
+        style="background: radial-gradient(circle at 55% 46%, rgba(11, 12, 14, 0.04) 0%, rgba(11, 12, 14, 0.24) 66%, rgba(11, 12, 14, 0.62) 100%);"
+      >
+      </div>
     </div>
 
     <!-- Editorial Masthead Navigation -->
-    <TopNav totalTalks={atlas.metrics.totalTalks} />
+    <TopNav totalTalks={atlas.metrics.totalTalks} currentPage="home" />
 
-    <!-- Main Three-Zone Workspace -->
+    <!-- Layer 1: Readable Foreground Content on Dark Smoked-Glass Surfaces -->
     <main
       id="main-content"
       tabindex="-1"
-      class="relative z-20 flex-1 w-full max-w-[1560px] mx-auto pt-20 md:pt-24 lg:pt-[5.5rem] pb-2 px-5 lg:px-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 lg:gap-8 pointer-events-none focus:outline-none"
+      class="relative z-20 flex-1 w-full focus:outline-none pt-6 sm:pt-10 pb-8 space-y-6 sm:space-y-7"
     >
-      <!-- Left Column: Speaker Identity & Real Numbers -->
-      <div class="w-full lg:w-[380px] xl:w-[410px] shrink-0">
-        <HeroOverview atlas={atlas} />
-      </div>
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 space-y-6 sm:space-y-7">
+        <!-- Top Row: Smoked-Glass Hero on Left + Unobstructed Blurred Globe & Routes Window on Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
+          <div class="lg:col-span-7">
+            <HeroOverview atlas={atlas} mode="home" />
+          </div>
 
-      <!-- Center Column: Mobile/Tablet Globe Window & Desktop Breathing Space -->
-      <div
-        id="mobile-globe-viewport"
-        class="w-full h-[250px] sm:h-[290px] lg:h-auto lg:flex-1 lg:min-h-[380px] flex items-end justify-center pb-2 pointer-events-none select-none"
-      >
-        <div
-          id="mobile-globe-hint-pill"
-          class="lg:hidden flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 bg-[#121417]/90 backdrop-blur-md border border-[#F4F1EA]/18 shadow-lg pointer-events-auto"
-        >
-          <span class="text-xs text-[#C6C2B8]">Drag globe · Tap a city</span>
-          <span class="h-3 w-[1px] bg-[#F4F1EA]/18" aria-hidden="true"></span>
-          <button
-            type="button"
-            data-action="reset-city"
-            class="text-xs text-[#C6C2B8] hover:text-[#F4F1EA] px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+          <!-- Open visual breathing space on desktop so the blurred globe & city routes stay clearly visible -->
+          <div class="hidden lg:flex lg:col-span-5 justify-end pb-1">
+            <a
+              href={withBase('map/')}
+              class="glass-panel group inline-flex items-center gap-2.5 rounded-full px-4 py-2 bg-[#0C0E14]/85 hover:bg-[#141821]/92 backdrop-blur-md border border-[#F4F1EA]/16 hover:border-[#E2A84B]/60 shadow-[0_12px_32px_rgba(0,0,0,0.55)] text-xs text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors"
+            >
+              <span class="h-2 w-2 rounded-full bg-[#E2A84B]" aria-hidden="true"></span>
+              <span>
+                Istanbul hub &amp; {atlas.metrics.uniqueCities} speaking cities ·{' '}
+                <strong class="font-medium text-[#F4F1EA]">Open interactive 3D globe</strong>
+              </span>
+              <span aria-hidden="true" class="text-[#E2A84B] group-hover:translate-x-0.5 transition-transform">
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Two-Column Dark Smoked-Glass Bento Grid: Speaking Footprint & Resources -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <!-- Left Card: Speaking Footprint & Direct 3D Map Entry -->
+          <section
+            aria-labelledby="footprint-heading"
+            data-testid="home-footprint-card"
+            class="glass-panel lg:col-span-7 rounded-2xl p-5 sm:p-6 bg-[#0C0E14]/85 backdrop-blur-md border border-[#F4F1EA]/16 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between gap-5"
           >
-            Reset
-          </button>
-          <button
-            type="button"
-            data-action="toggle-motion"
-            aria-pressed="false"
-            class="text-xs text-[#C6C2B8] hover:text-[#F4F1EA] px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2
+                    id="footprint-heading"
+                    class="font-display text-lg sm:text-xl font-medium text-[#F4F1EA]"
+                  >
+                    Speaking Footprint &amp; Routes
+                  </h2>
+                  <p class="mt-1 text-xs text-[#C6C2B8] leading-[1.5]">
+                    Sessions delivered across {atlas.metrics.uniqueCountries} countries and{' '}
+                    {atlas.metrics.uniqueCities} cities, plus {atlas.metrics.onlineTalks} global
+                    online broadcasts.
+                  </p>
+                </div>
+                <a
+                  href={withBase('map/')}
+                  data-testid="card-open-map-link"
+                  class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-[#F4F1EA] bg-[#181B20]/90 hover:bg-[#22262D] border border-[#E2A84B]/45 hover:border-[#E2A84B]/75 transition-colors whitespace-nowrap"
+                >
+                  <span>Open 3D globe</span>
+                  <span aria-hidden="true" class="text-[#E2A84B]">→</span>
+                </a>
+              </div>
+
+              <!-- Regional Summary Grid -->
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {
+                  atlas.regions.map((reg) => (
+                    <a
+                      href={withBase(`map/#${reg.cities[0]?.id ?? ''}`)}
+                      class="group rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors flex items-center justify-between gap-2"
+                    >
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                          <span
+                            class="h-2 w-2 rounded-full shrink-0"
+                            style={`background-color: ${reg.color};`}
+                          />
+                          <span class="truncate">{reg.name}</span>
+                        </div>
+                        <div class="mt-0.5 pl-4 font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
+                          {reg.talksCount} talks · {reg.citiesCount} cities
+                        </div>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        class="text-xs text-[#9C978C] group-hover:text-[#E2A84B] shrink-0"
+                      >
+                        →
+                      </span>
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Frequent Stops Deep-Linking to /map/#<city-id> -->
+            <div class="pt-3.5 border-t border-[#F4F1EA]/12">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-medium text-[#9C978C]">
+                  Frequent stops (jump on 3D map)
+                </span>
+                <span class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
+                  Base: Istanbul
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {
+                  prominentCities.map((c) => (
+                    <a
+                      href={withBase(`map/#${c.id}`)}
+                      data-testid={`home-city-link-${c.id}`}
+                      class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs bg-[#161921]/90 hover:bg-[#20242F] text-[#E6E2D8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 hover:border-[#E2A84B]/55 transition-colors"
+                    >
+                      <span>{c.city}</span>
+                      <span class="font-mono text-[0.6875rem] text-[#E2A84B] tabular-nums">
+                        {c.eventsCount}
+                      </span>
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Card: Quick Links, Organizers & Social Profiles -->
+          <section
+            aria-labelledby="resources-heading"
+            data-testid="home-resources-card"
+            class="glass-panel lg:col-span-5 rounded-2xl p-5 sm:p-6 bg-[#0C0E14]/85 backdrop-blur-md border border-[#F4F1EA]/16 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between gap-5"
           >
-            Pause
-          </button>
+            <div>
+              <h2
+                id="resources-heading"
+                class="font-display text-lg sm:text-xl font-medium text-[#F4F1EA]"
+              >
+                Resources &amp; Links
+              </h2>
+              <p class="mt-1 text-xs text-[#C6C2B8] leading-[1.5]">
+                Session proposals, organizer media kit, articles, and official profiles.
+              </p>
+
+              <div class="mt-4 space-y-2.5">
+                <a
+                  href={withBase('sessions/')}
+                  data-testid="card-sessions-link"
+                  class="group flex items-center justify-between gap-3 rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors"
+                >
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                      Topics &amp; Session Proposals ({SESSION_PROPOSALS.length})
+                    </div>
+                    <div class="mt-0.5 text-xs text-[#9C978C] truncate">
+                      Ready-to-schedule talks &amp; workshops on GKE, ADK, MCP &amp; MLOps
+                    </div>
+                  </div>
+                  <span aria-hidden="true" class="text-xs text-[#E2A84B] shrink-0">→</span>
+                </a>
+
+                <a
+                  href={withBase('speaker/')}
+                  data-testid="card-speaker-kit-link"
+                  class="group flex items-center justify-between gap-3 rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors"
+                >
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                      Speaker Bio &amp; Media Kit
+                    </div>
+                    <div class="mt-0.5 text-xs text-[#9C978C] truncate">
+                      Copyable bios, downloadable headshots &amp; quick facts
+                    </div>
+                  </div>
+                  <span aria-hidden="true" class="text-xs text-[#E2A84B] shrink-0">→</span>
+                </a>
+
+                <a
+                  href={withBase('#about')}
+                  data-action="open-about"
+                  data-testid="card-about-link"
+                  class="group flex items-center justify-between gap-3 rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors"
+                >
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                      About Enes Turan
+                    </div>
+                    <div class="mt-0.5 text-xs text-[#9C978C] truncate">
+                      JumpCloud · Google Developer Expert · Istanbul
+                    </div>
+                  </div>
+                  <span aria-hidden="true" class="text-xs text-[#9C978C] group-hover:text-[#F4F1EA] shrink-0">
+                    →
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Verified Social & Engineering Links -->
+            <div class="pt-3.5 border-t border-[#F4F1EA]/12">
+              <div class="text-xs font-medium text-[#9C978C] mb-2">
+                Profiles &amp; writing
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {
+                  keyProfiles.map((profile) => (
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs bg-[#161921]/90 hover:bg-[#20242F] text-[#E6E2D8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 hover:border-[#F4F1EA]/28 transition-colors"
+                    >
+                      <span>
+                        {profile.id === 'gde'
+                          ? 'GDE Profile'
+                          : profile.id === 'x'
+                            ? 'X'
+                            : profile.platform}
+                      </span>
+                      <span aria-hidden="true" class="text-[0.6875rem] text-[#E2A84B]">↗</span>
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
-      <!-- Right Column: Focused Geographic Explorer -->
-      <DestinationPanel atlas={atlas} />
+      <!-- Recent Talks Strip in Smoked-Glass Card -->
+      <RecentSignals atlas={atlas} variant="home" />
     </main>
 
-    <!-- Bottom Chronological Talk Strip -->
-    <RecentSignals atlas={atlas} />
+    <!-- Subtle Smoked-Glass Footer with WCAG 2.2.2 Background Motion Control -->
+    <footer class="relative z-20 border-t border-[#F4F1EA]/10 bg-[#0B0C0E]/80 backdrop-blur-sm py-6 px-4 sm:px-6 lg:px-10 text-xs text-[#9C978C]">
+      <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span>Enes Turan · {SPEAKER_PROFILE.roleHeadline}</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href={withBase('map/')} class="hover:text-[#F4F1EA] transition-colors">
+            Interactive 3D Map
+          </a>
+          <a href={withBase('sessions/')} class="hover:text-[#F4F1EA] transition-colors">
+            Session Proposals ({SESSION_PROPOSALS.length})
+          </a>
+          <a href={withBase('speaker/')} class="hover:text-[#F4F1EA] transition-colors">
+            Speaker Kit
+          </a>
+          <button
+            type="button"
+            data-action="toggle-ambient-motion"
+            data-testid="toggle-ambient-motion-btn"
+            class="rounded-md px-2.5 py-1 text-xs text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#14171D]/90 hover:bg-[#1C2028] border border-[#F4F1EA]/14 transition-colors cursor-pointer"
+          >
+            Pause background
+          </button>
+        </div>
+      </div>
+    </footer>
 
     <!-- Slide-Over Talk Detail Sheet -->
-    <SignalDrawer initialEvent={initialEvent} />
+    <SignalDrawer initialEvent={initialEvent} mode="home" />
 
     <!-- Full Searchable Talks Archive Dialog -->
     <ArchiveMatrix atlas={atlas} />
@@ -313,10 +516,10 @@ const jsonLd = {
       set:html={JSON.stringify(clientAtlasPayload)}
     />
 
-    <!-- Client-Side Interactive State & Deferred 3D Earth Initialization -->
+    <!-- Lightweight Home Controller & Zero-WebGL Blurred Ambient Globe -->
     <script>
-      import { initSpeakingAtlasApp } from '../scripts/atlasController';
-      import { hydrateClientAtlas, type ClientSpeakingAtlasPayload } from '../utils/geography';
+      import { initHomePage } from '../scripts/homeController';
+      import { hydrateClientAtlas, type ClientSpeakingAtlasPayload } from '../utils/atlasClient';
 
       function bootstrap() {
         const atlasEl = document.getElementById('speaking-atlas-data');
@@ -324,9 +527,9 @@ const jsonLd = {
         try {
           const payload = JSON.parse(atlasEl.textContent) as ClientSpeakingAtlasPayload;
           const atlas = hydrateClientAtlas(payload);
-          initSpeakingAtlasApp(atlas, null);
+          initHomePage(atlas);
         } catch (err) {
-          console.error('Failed to initialize speaking map:', err);
+          console.error('Failed to initialize home page:', err);
         }
       }
 

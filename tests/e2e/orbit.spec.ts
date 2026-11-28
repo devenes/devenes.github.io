@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => {
-  test('1. Initial Identity, Editorial Hierarchy, Real Metrics & Online Event Exclusion', async ({
+  test('1. Main Landing Page (/): Blurred Non-Interactive Ambient Globe, Dark Smoked-Glass Cards & Real Metrics', async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -14,29 +14,66 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page.getByText(/Google Developer Expert/i).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Enes Turan' })).toBeVisible();
     await expect(page.getByText(/Ideas travel\./i)).toHaveCount(0);
-    await expect(page.locator('#speaking-impact-card')).toHaveCount(0);
 
     // Verify exact data-driven metrics from data/events.json (66 talks, 14 countries, 32 physical cities)
     await expect(page.getByTestId('metric-talks')).toHaveText('66');
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
     await expect(page.getByTestId('metric-cities')).toHaveText('32');
 
-    // Verify Online events are NOT plotted as physical destinations on the globe
-    const globeLabels = page.locator('[data-globe-city-label]');
-    await expect(globeLabels).toHaveCount(32);
-    await expect(page.locator('[data-globe-city-label="online"]')).toHaveCount(0);
+    // Verify main page renders blurred non-interactive ambient globe canvas (NOT interactive Three.js viewport)
+    const ambientBackdrop = page.getByTestId('ambient-globe-backdrop');
+    await expect(ambientBackdrop).toBeVisible();
+    await expect(ambientBackdrop.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('#orbit-canvas-container')).toHaveCount(0);
+    await expect(page.locator('[data-globe-city-label]')).toHaveCount(0);
 
-    // Verify default places overview panel is visible before selecting any city
-    await expect(page.getByTestId('city-overview-state')).toBeVisible();
+    const backdropStyles = await ambientBackdrop.evaluate((el) => {
+      const parentCs = window.getComputedStyle(el.parentElement!);
+      const cs = window.getComputedStyle(el);
+      return {
+        parentPointerEvents: parentCs.pointerEvents,
+        filter: cs.filter,
+      };
+    });
+    expect(backdropStyles.parentPointerEvents).toBe('none');
+    expect(backdropStyles.filter).toContain('blur');
+
+    // Verify smoked-glass cards and direct links to /map/, /sessions/, and /speaker/
+    await expect(page.getByTestId('home-footprint-card')).toBeVisible();
+    await expect(page.getByTestId('home-resources-card')).toBeVisible();
+    await expect(page.getByTestId('hero-explore-map-link')).toHaveAttribute('href', '/map/');
+    await expect(page.getByTestId('card-open-map-link')).toHaveAttribute('href', '/map/');
+    await expect(page.getByTestId('home-city-link-istanbul-tr')).toHaveAttribute(
+      'href',
+      '/map/#istanbul-tr'
+    );
+
+    // Verify WCAG 2.2.2 Pause / Play background button toggles label without aria-pressed
+    const motionBtn = page.getByTestId('toggle-ambient-motion-btn');
+    await expect(motionBtn).toBeVisible();
+    await expect(motionBtn).not.toHaveAttribute('aria-pressed');
+    await expect(motionBtn).toHaveText('Pause background');
+    await motionBtn.click();
+    await expect(motionBtn).toHaveText('Play background');
+    await expect(motionBtn).not.toHaveAttribute('aria-pressed');
 
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. Selecting Real Cities Displays Talks, Hides Empty Photos Tab & Resets Cleanly', async ({
+  test('2. Dedicated Interactive 3D Map (/map/): City Selection, Empty Photos Tab Guard & Clean Reset', async ({
     page,
   }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await page.goto('/map/');
+
+    // Verify Online events are NOT plotted as physical destinations on the 3D globe
+    const globeLabels = page.locator('[data-globe-city-label]');
+    await expect(globeLabels).toHaveCount(32);
+    await expect(page.locator('[data-globe-city-label="online"]')).toHaveCount(0);
+    await expect(page.getByTestId('city-overview-state')).toBeVisible();
 
     // Select Istanbul via frequent stop chip
     await page.getByTestId('prominent-city-istanbul-tr').click();
@@ -71,13 +108,15 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page.getByTestId('selected-city-name')).toHaveText('Almaty');
     await expect(cityPanel).toContainText(/2 talks/i);
     await expect(cityPanel).toContainText('DevFest Almaty 2025');
+
+    expect(pageErrors).toEqual([]);
   });
 
-  test('3. Discovery Modes (Places · Regions · Years · Topics) & Year/Topic Filtering', async ({
+  test('3. Interactive Map Discovery Modes (/map/: Places · Regions · Years · Topics) & Year/Topic Filtering', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await page.goto('/map/');
 
     // Switch to Regions mode
     await page.getByTestId('mode-btn-regions').click();
@@ -106,7 +145,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     }
   });
 
-  test('4. Session Drawer, First-Person About Modal, Full Archive & Responsive Viewports', async ({
+  test('4. Main Page Modals (/): Session Drawer, About Modal, Full Searchable Archive & Responsive Viewports', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -123,7 +162,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.getByTestId('close-about-btn').click();
     await expect(aboutModal).toBeHidden();
 
-    // Open a session details sheet from the timeline strip
+    // Open a session details sheet from the timeline strip on /
     const dubaiCard = page.getByTestId('timeline-card-devfest-dubai-2026');
     await expect(dubaiCard).toBeVisible();
     await dubaiCard.click();
@@ -133,6 +172,10 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(drawer).toHaveAttribute('aria-hidden', 'false');
     await expect(page.getByTestId('signal-drawer-title')).toHaveText('Kubernetes for AI');
     await expect(drawer).toContainText('Dubai, UAE');
+    await expect(page.getByTestId('drawer-inspect-city-btn')).toHaveAttribute(
+      'href',
+      '/map/#dubai-ae'
+    );
 
     // Close drawer via Escape
     await page.keyboard.press('Escape');
@@ -168,12 +211,12 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.getByTestId('close-archive-btn').click();
     await expect(archiveModal).toBeHidden();
 
-    // Tablet viewport check (820x1180)
+    // Tablet viewport check (820x1180) on /
     await page.setViewportSize({ width: 820, height: 1180 });
     await expect(page.getByTestId('metric-talks')).toBeVisible();
-    await expect(page.getByTestId('destination-panel')).toBeVisible();
+    await expect(page.getByTestId('home-footprint-card')).toBeVisible();
 
-    // Mobile viewport check (390x844) & 320px reflow check (single-row header, no horizontal overflow)
+    // Mobile viewport check (390x844) & 320px reflow check on / (single-row header, no horizontal overflow)
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.getByTestId('metric-talks')).toBeVisible();
     await expect(page.getByTestId('browse-all-talks-btn')).toBeVisible();
@@ -191,11 +234,11 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     expect(hasHorizontalOverflow).toBe(false);
   });
 
-  test('5. Layout Geometry, Western Coordinates, Archive Filter Reset & Non-Occluding Labels', async ({
+  test('5. Map Layout Geometry (/map/), Western Coordinates, Archive Filter Reset & Non-Occluding Labels', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await page.goto('/map/');
 
     // Ensure 4-mode view selector tablist sits completely below the desktop header
     const tablistBox = await page.locator('#view-mode-tablist').boundingBox();
@@ -236,9 +279,19 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
         expect(overlapsPanel).toBe(false);
       }
     }
+
+    // Verify 320px header height & zero horizontal overflow on /map/ as well
+    await page.setViewportSize({ width: 320, height: 700 });
+    const mapHeader320 = await page.getByTestId('map-header').boundingBox();
+    expect(mapHeader320).not.toBeNull();
+    expect(mapHeader320!.height).toBeLessThanOrEqual(68);
+    const mapOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(mapOverflow).toBe(false);
   });
 
-  test('6. URL Hash Deep-Linking, Slash Keyboard Shortcut, Active Topic Filter Pill & Static Asset Serving', async ({
+  test('6. URL Hash Deep-Linking on / and /map/, City Hash Redirect, Slash Shortcut & Static Assets', async ({
     page,
     request,
   }) => {
@@ -250,18 +303,30 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     const eventsAssetRes = await request.get('/assets/events/README.md');
     expect(eventsAssetRes.status()).toBe(200);
 
-    // Deep-link directly to a talk via #<event-id>
+    // Deep-link directly to a talk via /#<event-id> on the home page
     await page.goto('/#devfest-dubai-2026');
-    const drawer = page.getByTestId('signal-drawer');
-    await expect(drawer).toBeVisible();
+    const homeDrawer = page.getByTestId('signal-drawer');
+    await expect(homeDrawer).toBeVisible();
+    await expect(page.getByTestId('signal-drawer-title')).toHaveText('Kubernetes for AI');
+    await page.keyboard.press('Escape');
+    await expect(homeDrawer).toBeHidden();
+
+    // Legacy city hash on home (/#istanbul-tr) redirects cleanly to /map/#istanbul-tr
+    await page.goto('/#istanbul-tr');
+    await expect(page).toHaveURL(/\/map\/#istanbul-tr$/);
+    await expect(page.locator('body')).toHaveAttribute('data-selected-city', 'istanbul-tr');
+    await expect(page.getByTestId('selected-city-name')).toHaveText('Istanbul');
+
+    // Deep-link directly to a talk via /map/#<event-id>
+    await page.goto('/map/#devfest-dubai-2026');
+    const mapDrawer = page.getByTestId('signal-drawer');
+    await expect(mapDrawer).toBeVisible();
     await expect(page.getByTestId('signal-drawer-title')).toHaveText('Kubernetes for AI');
     await expect(page.locator('body')).toHaveAttribute('data-selected-city', 'dubai-ae');
-
-    // Close drawer via Escape and verify hash falls back to selected city
     await page.keyboard.press('Escape');
-    await expect(drawer).toBeHidden();
+    await expect(mapDrawer).toBeHidden();
 
-    // Select a topic and verify the active topic filter pill appears in the timeline bar and clears cleanly
+    // Select a topic on /map/ and verify the active topic filter pill appears and clears cleanly
     await page.getByTestId('mode-btn-topics').click();
     await page.getByTestId('topic-card-kubernetes').click();
     const topicPill = page.locator('#active-topic-filter-pill');
@@ -287,7 +352,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    // Verify OpenGraph images, robots.txt, sitemap.xml, and profile headshots return 200 OK
+    // Verify OpenGraph images, robots.txt, sitemap.xml (including /map/), and profile headshots return 200 OK
     for (const assetPath of [
       '/images/og-home.jpg',
       '/images/og-speaker.jpg',
@@ -299,6 +364,8 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
       const res = await request.get(assetPath);
       expect(res.status(), `Expected 200 for ${assetPath}`).toBe(200);
     }
+    const sitemapText = await (await request.get('/sitemap.xml')).text();
+    expect(sitemapText).toContain('/map/');
 
     // Navigate from home page Speaker Kit link to /speaker/
     await page.goto('/');
@@ -366,7 +433,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     );
     expect(speakerOverflow).toBe(false);
 
-    // Verify navigating to /#talks opens the full archive dialog directly
+    // Verify navigating to /#talks opens the full archive dialog directly on /
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/#talks');
     await expect(page.getByTestId('archive-matrix-modal')).toBeVisible();
@@ -461,12 +528,18 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     expect(sessionsOverflow).toBe(false);
   });
 
-  test('9. Top Navigation Hrefs Across All Pages (/ · /sessions/ · /sessions/<id>/ · /speaker/) & Slides Button Commented Out', async ({
+  test('9. Top Navigation Hrefs Across All Pages (/ · /map/ · /sessions/ · /sessions/<id>/ · /speaker/)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    for (const route of ['/', '/sessions/', '/sessions/from-ai-agents-to-ai-at-scale-gke/', '/speaker/']) {
+    for (const route of [
+      '/',
+      '/map/',
+      '/sessions/',
+      '/sessions/from-ai-agents-to-ai-at-scale-gke/',
+      '/speaker/',
+    ]) {
       await page.goto(route);
       const header = page.locator('header').first();
 
@@ -484,16 +557,20 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
 
       await expect(header.getByTestId('nav-brand-link')).toHaveAttribute('href', '/');
       await expect(header.getByTestId('nav-overview-link')).toHaveAttribute('href', '/');
+      await expect(header.getByTestId('nav-map-link')).toHaveAttribute('href', '/map/');
       await expect(header.getByTestId('nav-talks-btn')).toHaveAttribute('href', '/#talks');
       await expect(header.getByTestId('nav-about-btn')).toHaveAttribute('href', '/#about');
       await expect(header.getByTestId('nav-sessions-link')).toHaveAttribute('href', '/sessions/');
       await expect(header.getByTestId('nav-speaker-kit-link')).toHaveAttribute('href', '/speaker/');
     }
 
-    // Navigate cross-page via top nav links: /sessions/ -> Overview (/) -> Speaker Kit (/speaker/) -> About (/#about) -> Talks (/#talks)
+    // Navigate cross-page via top nav links: /sessions/ -> Overview (/) -> Map (/map/) -> Speaker Kit (/speaker/) -> About (/#about) -> Talks (/#talks)
     await page.goto('/sessions/');
     await page.getByTestId('nav-overview-link').click();
     await expect(page).toHaveURL(/\/$/);
+
+    await page.getByTestId('nav-map-link').click();
+    await expect(page).toHaveURL(/\/map\/?$/);
 
     await page.getByTestId('nav-speaker-kit-link').click();
     await expect(page).toHaveURL(/\/speaker\/?$/);
@@ -509,13 +586,16 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page).toHaveURL(/\/#talks$/);
     await expect(page.getByTestId('archive-matrix-modal')).toBeVisible();
 
-    // Verify mobile navigation links and 320px single-row header on /speaker/ and /sessions/
+    // Verify mobile navigation links and 320px single-row header on /speaker/ -> /map/ and /
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/speaker/');
     const speakerHeader320 = await page.getByTestId('speaker-header').boundingBox();
     expect(speakerHeader320).not.toBeNull();
     expect(speakerHeader320!.height).toBeLessThanOrEqual(68);
     await page.getByTestId('mobile-nav-map-link').click();
+    await expect(page).toHaveURL(/\/map\/?$/);
+
+    await page.getByTestId('mobile-nav-home-link').click();
     await expect(page).toHaveURL(/\/$/);
   });
 

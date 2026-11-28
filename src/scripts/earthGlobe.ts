@@ -7,7 +7,7 @@ import {
   type CityDestination,
   type SpeakingAtlasData,
   type TopicCategoryId,
-} from '../utils/geography';
+} from '../utils/atlasClient';
 import { withBase } from '../utils/paths';
 
 export interface EarthGlobeCallbacks {

@@ -4,20 +4,34 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   atlas: SpeakingAtlasData;
+  mode?: 'home' | 'map';
 }
 
-const { atlas } = Astro.props;
+const { atlas, mode = 'home' } = Astro.props;
 const { metrics } = atlas;
+const isHome = mode === 'home';
 ---
 
 <section
   id="hero-overview-panel"
   data-testid="hero-overview-panel"
-  class="relative z-20 flex flex-col justify-center pointer-events-none select-none"
+  class={
+    isHome
+      ? 'relative z-20 flex flex-col justify-center'
+      : 'relative z-20 flex flex-col justify-center pointer-events-none select-none'
+  }
 >
   <div
-    class="pointer-events-auto relative rounded-2xl py-2 pr-4"
-    style="background: radial-gradient(ellipse at 30% 50%, rgba(11, 12, 14, 0.84) 0%, rgba(11, 12, 14, 0.48) 68%, transparent 100%);"
+    class={
+      isHome
+        ? 'glass-panel relative rounded-2xl p-6 sm:p-8 bg-[#0C0E14]/85 backdrop-blur-md border border-[#F4F1EA]/16 shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
+        : 'pointer-events-auto relative rounded-2xl py-2 pr-4'
+    }
+    style={
+      isHome
+        ? undefined
+        : 'background: radial-gradient(ellipse at 30% 50%, rgba(11, 12, 14, 0.84) 0%, rgba(11, 12, 14, 0.48) 68%, transparent 100%);'
+    }
   >
     <p class="text-xs font-medium text-[#E2A84B] tracking-wide mb-2">
       Istanbul · Cloud, Kubernetes &amp; AI
@@ -25,18 +39,26 @@ const { metrics } = atlas;
 
     <h1
       class="font-display font-medium tracking-[-0.02em] leading-[1.06] text-[#F4F1EA]"
-      style="font-size: clamp(2.35rem, 1.85rem + 1.8vw, 3.25rem);"
+      style="font-size: clamp(2.35rem, 1.85rem + 1.8vw, 3.35rem);"
     >
       Enes Turan
     </h1>
 
-    <p class="mt-3 max-w-[40ch] text-sm sm:text-[0.9375rem] leading-[1.55] text-[#C6C2B8]">
+    <p
+      class={`mt-3 text-sm sm:text-[0.9375rem] leading-[1.6] text-[#C6C2B8] ${
+        isHome ? 'max-w-[54ch]' : 'max-w-[40ch]'
+      }`}
+    >
       Software Engineer at JumpCloud and Google Developer Expert sharing practical engineering
       talks and workshops on production Kubernetes, cloud infrastructure, and AI workloads.
     </p>
 
     <!-- Open Typographic Speaking Ledger -->
-    <div class="mt-5 pt-4 border-t border-[#F4F1EA]/12 grid grid-cols-3 max-w-[340px] gap-4">
+    <div
+      class={`mt-5 pt-4 border-t border-[#F4F1EA]/14 grid grid-cols-3 gap-4 ${
+        isHome ? 'max-w-[420px]' : 'max-w-[340px]'
+      }`}
+    >
       <div>
         <div
           id="hero-talk-count"
@@ -50,7 +72,7 @@ const { metrics } = atlas;
         <div class="mt-1 text-xs text-[#9C978C]">Talks</div>
       </div>
 
-      <div class="pl-4 border-l border-[#F4F1EA]/12">
+      <div class="pl-4 border-l border-[#F4F1EA]/14">
         <div
           data-testid="metric-countries"
           class="font-display text-3xl sm:text-[2.25rem] leading-[1.05] font-medium text-[#F4F1EA] tabular-nums"
@@ -60,7 +82,7 @@ const { metrics } = atlas;
         <div class="mt-1 text-xs text-[#9C978C]">Countries</div>
       </div>
 
-      <div class="pl-4 border-l border-[#F4F1EA]/12">
+      <div class="pl-4 border-l border-[#F4F1EA]/14">
         <div
           data-testid="metric-cities"
           class="font-display text-3xl sm:text-[2.25rem] leading-[1.05] font-medium text-[#F4F1EA] tabular-nums"
@@ -78,7 +100,7 @@ const { metrics } = atlas;
     </p>
 
     <!-- Restrained Editorial Actions -->
-    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+    <div class="mt-6 flex flex-wrap items-center gap-2.5">
       <button
         type="button"
         data-action="open-archive"
@@ -94,20 +116,44 @@ const { metrics } = atlas;
         </kbd>
       </button>
 
-      <button
-        type="button"
-        data-action="explore-world"
-        data-testid="explore-world-btn"
-        class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs sm:text-sm font-medium text-[#F4F1EA] bg-[#121417]/85 hover:bg-[#181B20] border border-[#F4F1EA]/20 hover:border-[#F4F1EA]/35 transition-colors cursor-pointer"
-      >
-        <span>Istanbul hub</span>
-        <span aria-hidden="true" class="text-[#E2A84B]">→</span>
-      </button>
+      {
+        isHome ? (
+          <>
+            <a
+              href={withBase('map/')}
+              data-testid="hero-explore-map-link"
+              class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs sm:text-sm font-medium text-[#F4F1EA] bg-[#181B20]/90 hover:bg-[#22262D] border border-[#E2A84B]/45 hover:border-[#E2A84B]/75 transition-colors"
+            >
+              <span>Explore 3D map</span>
+              <span aria-hidden="true" class="text-[#E2A84B]">→</span>
+            </a>
+
+            <a
+              href={withBase('sessions/')}
+              data-testid="hero-sessions-link"
+              class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#E6E2D8] hover:text-[#F4F1EA] bg-[#14171D]/90 hover:bg-[#1C2028] border border-[#F4F1EA]/16 hover:border-[#F4F1EA]/32 transition-colors"
+            >
+              <span>Topics &amp; abstracts</span>
+              <span aria-hidden="true" class="text-[#E2A84B]">→</span>
+            </a>
+          </>
+        ) : (
+          <button
+            type="button"
+            data-action="explore-world"
+            data-testid="explore-world-btn"
+            class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs sm:text-sm font-medium text-[#F4F1EA] bg-[#121417]/85 hover:bg-[#181B20] border border-[#F4F1EA]/20 hover:border-[#F4F1EA]/35 transition-colors cursor-pointer"
+          >
+            <span>Istanbul hub</span>
+            <span aria-hidden="true" class="text-[#E2A84B]">→</span>
+          </button>
+        )
+      }
 
       <a
         href={withBase('speaker/')}
         data-testid="hero-speaker-kit-link"
-        class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#E6E2D8] hover:text-[#F4F1EA] bg-[#121417]/88 hover:bg-[#181B20] border border-[#F4F1EA]/16 hover:border-[#F4F1EA]/32 backdrop-blur-sm transition-colors"
+        class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#E6E2D8] hover:text-[#F4F1EA] bg-[#14171D]/90 hover:bg-[#1C2028] border border-[#F4F1EA]/16 hover:border-[#F4F1EA]/32 transition-colors"
       >
         <span>Speaker kit &amp; bio</span>
         <span aria-hidden="true" class="text-[#E2A84B]">→</span>

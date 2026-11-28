@@ -4,20 +4,45 @@ import { formatSignalDate, withBase } from '../utils/paths';
 
 interface Props {
   atlas: SpeakingAtlasData;
+  variant?: 'home' | 'map';
 }
 
-const { atlas } = Astro.props;
+const { atlas, variant = 'map' } = Astro.props;
 const { events, years, metrics } = atlas;
+const isHome = variant === 'home';
 ---
 
 <section
   id="recent-signals-strip"
   data-testid="recent-signals-strip"
-  class="relative z-20 px-5 lg:px-10 pb-5 pt-2 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/92 to-transparent pointer-events-auto"
+  class={
+    isHome
+      ? 'relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-10'
+      : 'relative z-20 px-5 lg:px-10 pb-5 pt-2 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/92 to-transparent pointer-events-auto'
+  }
 >
-  <div class="max-w-[1560px] mx-auto">
+  <div
+    class={
+      isHome
+        ? 'glass-panel rounded-2xl p-5 sm:p-6 bg-[#0C0E14]/85 backdrop-blur-md border border-[#F4F1EA]/16 shadow-[0_20px_50px_rgba(0,0,0,0.6)]'
+        : 'max-w-[1560px] mx-auto'
+    }
+  >
+    {
+      isHome && (
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="font-display text-lg sm:text-xl font-medium text-[#F4F1EA]">
+            Recent Talks &amp; Workshops
+          </h2>
+          <span class="font-mono text-xs text-[#9C978C] tabular-nums">
+            Chronological · 2023–2026
+          </span>
+        </div>
+      )
+    }
+
     <!-- Top Row: Year Filter Pills & Full Archive Link -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
       <div
         class="flex flex-wrap items-center gap-1.5 overflow-x-auto py-1"
         role="group"
@@ -71,7 +96,7 @@ const { events, years, metrics } = atlas;
             id="timeline-scroll-prev"
             aria-label="Scroll talks left"
             aria-disabled="true"
-            class="min-h-[1.75rem] min-w-[1.75rem] px-1.5 rounded-md flex items-center justify-center bg-[#121417] hover:bg-[#181B20] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed border border-[#F4F1EA]/15 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-xs"
+            class="min-h-[1.75rem] min-w-[1.75rem] px-1.5 rounded-md flex items-center justify-center bg-[#121417]/90 hover:bg-[#181B20] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed border border-[#F4F1EA]/15 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-xs"
           >
             ←
           </button>
@@ -80,7 +105,7 @@ const { events, years, metrics } = atlas;
             id="timeline-scroll-next"
             aria-label="Scroll talks right"
             aria-disabled="false"
-            class="min-h-[1.75rem] min-w-[1.75rem] px-1.5 rounded-md flex items-center justify-center bg-[#121417] hover:bg-[#181B20] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed border border-[#F4F1EA]/15 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-xs"
+            class="min-h-[1.75rem] min-w-[1.75rem] px-1.5 rounded-md flex items-center justify-center bg-[#121417]/90 hover:bg-[#181B20] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed border border-[#F4F1EA]/15 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-xs"
           >
             →
           </button>
@@ -98,7 +123,7 @@ const { events, years, metrics } = atlas;
       </div>
     </div>
 
-    <!-- Horizontal Chronological Index Cards (Typographic when no photo; real thumbnail when photo exists) -->
+    <!-- Horizontal Chronological Index Cards -->
     <div
       id="timeline-cards-track"
       data-testid="timeline-cards-track"
@@ -124,7 +149,7 @@ const { events, years, metrics } = atlas;
               tabindex="0"
               role="button"
               aria-label={`${ev.talk} at ${ev.event} (${ev.city})`}
-              class="group shrink-0 w-[290px] sm:w-[320px] flex items-center gap-3 rounded-xl px-3.5 py-3 bg-[#121417]/90 hover:bg-[#181B20] backdrop-blur-md border border-[#F4F1EA]/12 hover:border-[#E2A84B]/50 transition-colors cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+              class="group shrink-0 w-[290px] sm:w-[320px] flex items-center gap-3 rounded-xl px-3.5 py-3 bg-[#14171D]/90 hover:bg-[#1B1F27] border border-[#F4F1EA]/12 hover:border-[#E2A84B]/50 transition-colors cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
             >
               {hasAuthenticPhoto && (
                 <div class="relative w-20 aspect-[4/3] shrink-0 rounded-lg overflow-hidden border border-[#F4F1EA]/14 bg-[#0B0C0E]">

@@ -3,13 +3,13 @@ import type {
   EnrichedSpeakingEvent,
   SpeakingAtlasData,
   TopicCategoryId,
-} from '../utils/geography';
+} from '../utils/atlasClient';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 import { initCopyButtons } from './copyButton';
 import type { EarthGlobeController } from './earthGlobe';
 
 export type AtlasViewMode = 'globe' | 'regions' | 'timeline' | 'topics';
-type NavLinkId = 'home' | 'talks' | 'about';
+type NavLinkId = 'home' | 'map' | 'talks' | 'about';
 
 export interface GlobeBridge {
   setPaused(paused: boolean): void;
@@ -125,6 +125,11 @@ export class SpeakingAtlasController {
     document.body.dataset.region = this.activeRegion;
     document.body.dataset.year = this.activeYear;
     document.body.dataset.topic = this.activeTopic;
+  }
+
+  private getDefaultNavLink(): NavLinkId {
+    const raw = document.body.dataset.defaultNav;
+    return raw === 'map' ? 'map' : 'home';
   }
 
   private setActiveNavLink(navId: NavLinkId): void {
@@ -863,7 +868,7 @@ export class SpeakingAtlasController {
 
   public closeArchive(): void {
     this.closeArchiveInternal();
-    this.setActiveNavLink('home');
+    this.setActiveNavLink(this.getDefaultNavLink());
     this.clearModalHashIfMatches(['talks', 'archive']);
   }
 
@@ -878,7 +883,7 @@ export class SpeakingAtlasController {
 
   public closeAboutModal(): void {
     this.closeAboutModalInternal();
-    this.setActiveNavLink('home');
+    this.setActiveNavLink(this.getDefaultNavLink());
     this.clearModalHashIfMatches(['about']);
   }
 
@@ -1030,13 +1035,13 @@ export class SpeakingAtlasController {
     });
     this.bindDialogLifecycle('archive-matrix-modal', () => {
       if (!this.isDialogOpen('signal-drawer') && !this.isDialogOpen('about-modal')) {
-        this.setActiveNavLink('home');
+        this.setActiveNavLink(this.getDefaultNavLink());
         this.clearModalHashIfMatches(['talks', 'archive']);
       }
     });
     this.bindDialogLifecycle('about-modal', () => {
       if (!this.isDialogOpen('signal-drawer') && !this.isDialogOpen('archive-matrix-modal')) {
-        this.setActiveNavLink('home');
+        this.setActiveNavLink(this.getDefaultNavLink());
         this.clearModalHashIfMatches(['about']);
       }
     });
@@ -1090,7 +1095,7 @@ export class SpeakingAtlasController {
           this.selectYear('all');
           this.selectTopic('all');
           this.selectCity(null);
-          this.setActiveNavLink('home');
+          this.setActiveNavLink(this.getDefaultNavLink());
         });
       });
 
@@ -1142,18 +1147,27 @@ export class SpeakingAtlasController {
     const motionBtns = document.querySelectorAll<HTMLElement>(
       '#toggle-motion-btn, [data-action="toggle-motion"]'
     );
+    const syncMotionLabels = (reduced: boolean) => {
+      motionBtns.forEach((b) => {
+        b.removeAttribute('aria-pressed');
+        if (b.id === 'toggle-motion-btn') {
+          b.textContent = reduced ? 'Resume motion' : 'Pause motion';
+        } else {
+          b.textContent = reduced ? 'Resume' : 'Pause';
+        }
+      });
+    };
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      syncMotionLabels(true);
+    }
     motionBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextReduced = !this.globe.isMotionPaused();
         this.globe.setMotionReduced(nextReduced);
-        motionBtns.forEach((b) => {
-          b.setAttribute('aria-pressed', nextReduced ? 'true' : 'false');
-          if (b.id === 'toggle-motion-btn') {
-            b.textContent = nextReduced ? 'Resume motion' : 'Pause motion';
-          } else {
-            b.textContent = nextReduced ? 'Resume' : 'Pause';
-          }
-        });
+        syncMotionLabels(nextReduced);
       });
     });
 

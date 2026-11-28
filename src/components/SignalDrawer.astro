@@ -1,12 +1,17 @@
 ---
 import type { EnrichedSpeakingEvent } from '../utils/geography';
-import { formatCoordinates, formatSignalDate } from '../utils/paths';
+import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 
 interface Props {
   initialEvent: EnrichedSpeakingEvent;
+  mode?: 'home' | 'map';
 }
 
-const { initialEvent } = Astro.props;
+const { initialEvent, mode = 'map' } = Astro.props;
+const isHome = mode === 'home';
+const initialMapHref = initialEvent.locationId
+  ? withBase(`map/#${initialEvent.locationId}`)
+  : withBase('map/');
 ---
 
 <!-- Slide-Over Talk Detail Sheet -->
@@ -112,14 +117,30 @@ const { initialEvent } = Astro.props;
 
     <!-- Actions -->
     <div class="mt-8 pt-5 border-t border-[#F4F1EA]/12 flex flex-wrap items-center justify-between gap-3">
-      <button
-        type="button"
-        id="drawer-inspect-city-btn"
-        class="inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors cursor-pointer"
-      >
-        <span>Show on globe</span>
-        <span aria-hidden="true">→</span>
-      </button>
+      {
+        isHome ? (
+          <a
+            id="drawer-inspect-city-btn"
+            data-testid="drawer-inspect-city-btn"
+            href={initialMapHref}
+            class={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors ${
+              initialEvent.locationId ? '' : 'hidden'
+            }`}
+          >
+            <span>Show on 3D map →</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            id="drawer-inspect-city-btn"
+            data-testid="drawer-inspect-city-btn"
+            class="inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors cursor-pointer"
+          >
+            <span>Show on globe</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        )
+      }
 
       <button
         type="button"

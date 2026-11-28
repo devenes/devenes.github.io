@@ -9,6 +9,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const pages = [
     { path: withBase(''), priority: '1.0', changefreq: 'monthly', lastmod: latestEventDate },
+    { path: withBase('map/'), priority: '0.9', changefreq: 'monthly', lastmod: latestEventDate },
     { path: withBase('speaker/'), priority: '0.9', changefreq: 'monthly', lastmod: latestEventDate },
     { path: withBase('sessions/'), priority: '0.9', changefreq: 'monthly', lastmod: latestEventDate },
     ...SESSION_PROPOSALS.map((session) => ({
