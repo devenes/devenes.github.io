@@ -3,18 +3,19 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   totalTalks: number;
-  currentPage?: 'home' | 'sessions' | 'speaker';
+  currentPage?: 'home' | 'sessions' | 'session-detail' | 'speaker';
 }
 
 const { totalTalks, currentPage = 'home' } = Astro.props;
 const isHome = currentPage === 'home';
+const isSessionsSection = currentPage === 'sessions' || currentPage === 'session-detail';
 const headerTestId =
-  currentPage === 'sessions'
+  isSessionsSection
     ? 'sessions-header'
     : currentPage === 'speaker'
       ? 'speaker-header'
       : 'site-header';
-const contactDesktopLabel = currentPage === 'sessions' ? 'Invite to speak' : 'Get in touch';
+const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touch';
 ---
 
 <header
@@ -106,7 +107,7 @@ const contactDesktopLabel = currentPage === 'sessions' ? 'Invite to speak' : 'Ge
           data-testid="nav-sessions-link"
           aria-current={currentPage === 'sessions' ? 'page' : undefined}
           class={`relative inline-block py-1 border-b-2 transition-colors ${
-            currentPage === 'sessions'
+            isSessionsSection
               ? 'text-[#F4F1EA] border-[#E2A84B]'
               : 'text-[#A39E93] hover:text-[#F4F1EA] border-transparent'
           }`}
@@ -175,14 +176,24 @@ const contactDesktopLabel = currentPage === 'sessions' ? 'Invite to speak' : 'Ge
         </>
       ) : (
         <>
-          <a
-            href={withBase('')}
-            data-testid="mobile-nav-map-link"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20] border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
-          >
-            ← Map
-          </a>
-          {currentPage === 'sessions' ? (
+          {currentPage === 'session-detail' ? (
+            <a
+              href={withBase('sessions/')}
+              data-testid="mobile-nav-sessions-back-link"
+              class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20] border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
+            >
+              ← Topics
+            </a>
+          ) : (
+            <a
+              href={withBase('')}
+              data-testid="mobile-nav-map-link"
+              class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20] border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
+            >
+              ← Map
+            </a>
+          )}
+          {isSessionsSection ? (
             <a
               href={withBase('speaker/')}
               data-testid="mobile-nav-speaker-link"

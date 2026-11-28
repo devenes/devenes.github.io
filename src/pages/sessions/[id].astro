@@ -1,0 +1,530 @@
+---
+import rawEvents from '../../../data/events.json';
+import rawLocations from '../../../data/locations.json';
+import CopyButton from '../../components/CopyButton.astro';
+import TopNav from '../../components/TopNav.astro';
+import {
+  formatProposalCopyPayload,
+  SESSION_PROPOSALS,
+  type SessionProposal,
+} from '../../data/sessionCatalog';
+import { SPEAKER_PROFILE } from '../../data/speakerProfile';
+import { buildSpeakingAtlas } from '../../utils/geography';
+import { withBase } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return SESSION_PROPOSALS.map((session) => ({
+    params: { id: session.id },
+    props: { session },
+  }));
+}
+
+interface Props {
+  session: SessionProposal;
+}
+
+const { session } = Astro.props;
+
+const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
+const { metrics } = atlas;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://devenes.github.io';
+const canonicalUrl = new URL(withBase(`sessions/${session.id}/`), `${siteOrigin}/`).toString();
+const catalogUrl = new URL(withBase('sessions/'), `${siteOrigin}/`).toString();
+const ogImageUrl = new URL(withBase('images/og-sessions.jpg'), `${siteOrigin}/`).toString();
+
+const pageTitle = `${session.title} — Enes Turan`;
+const pageDescription = session.abstract[0];
+
+const fullCopyPayload = formatProposalCopyPayload(session);
+const abstractText = session.abstract.join('\n\n');
+const primaryHeadshot = SPEAKER_PROFILE.headshots[0];
+
+const titleId = 'session-detail-title';
+const abstractId = 'session-detail-abstract';
+const fullPayloadId = 'session-detail-full-payload';
+const shareUrlId = 'session-detail-share-url';
+const shortBioId = 'session-detail-speaker-bio';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: session.title,
+  headline: session.title,
+  description: abstractText,
+  url: canonicalUrl,
+  inLanguage: 'en',
+  keywords: session.topics.join(', '),
+  isPartOf: {
+    '@type': 'ItemList',
+    name: 'Enes Turan — Conference Talk & Workshop Proposals',
+    url: catalogUrl,
+  },
+  author: {
+    '@type': 'Person',
+    name: SPEAKER_PROFILE.name,
+    jobTitle: SPEAKER_PROFILE.jobTitle,
+    worksFor: {
+      '@type': 'Organization',
+      name: SPEAKER_PROFILE.company,
+    },
+    url: `${siteOrigin}/`,
+  },
+};
+---
+
+<!doctype html>
+<html
+  lang="en"
+  class="dark bg-[#0B0C0E] text-[#F4F1EA] antialiased selection:bg-[#E2A84B]/30 selection:text-[#F4F1EA]"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Enes Turan" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${session.title} — Session Proposal by Enes Turan`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@thedevenes" />
+    <meta name="twitter:creator" content="@thedevenes" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link
+      rel="preload"
+      href={withBase('fonts/plus-jakarta-sans-normal-400-700-latin.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={withBase('fonts/newsreader-normal-400-600-latin.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:global>
+      :root {
+        color-scheme: dark;
+        --bg-canvas: #0b0c0e;
+        --bg-surface: #121417;
+        --ink-primary: #f4f1ea;
+        --ink-secondary: #c6c2b8;
+        --ink-muted: #9c978c;
+        --accent: #e2a84b;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        line-height: 1.5;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        overflow-x: hidden;
+        font-size-adjust: from-font;
+      }
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+      p {
+        text-wrap: pretty;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #e2a84b;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+
+  <body class="font-sans text-[#F4F1EA] bg-[#0B0C0E]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#E2A84B] focus:text-[#0B0C0E] focus:font-semibold"
+    >
+      Skip to session proposal
+    </a>
+
+    <!-- Compact Single-Row Sticky Navigation Bar -->
+    <TopNav totalTalks={metrics.totalTalks} currentPage="session-detail" />
+
+    <main
+      id="main-content"
+      class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-8"
+    >
+      <!-- Breadcrumb Back Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <ol class="flex flex-wrap items-center gap-2 list-none m-0 p-0 text-[#9C978C]">
+          <li>
+            <a
+              href={withBase('sessions/')}
+              data-testid="back-to-sessions-link"
+              class="inline-flex items-center gap-1.5 font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors"
+            >
+              <span aria-hidden="true">←</span>
+              <span>All Session Proposals</span>
+            </a>
+          </li>
+          <li aria-hidden="true" class="text-[#F4F1EA]/25">/</li>
+          <li class="text-[#C6C2B8]">{session.trackLabel}</li>
+        </ol>
+
+        <span class="font-mono text-[0.6875rem] text-[#9C978C]">
+          Organizer Session Brief
+        </span>
+      </nav>
+
+      <!-- Focused Standalone Session Proposal Card -->
+      <article
+        data-testid="session-detail-article"
+        data-session-id={session.id}
+        class="rounded-2xl bg-[#121417] border border-[#F4F1EA]/16 p-6 sm:p-9 space-y-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+      >
+        <header class="space-y-4 pb-6 border-b border-[#F4F1EA]/12">
+          <!-- Format, Duration & Track Badges -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              {session.formats.map((fmt) => (
+                <span
+                  class={
+                    fmt === 'Workshop'
+                      ? 'rounded bg-[#6BA38B]/18 border border-[#6BA38B]/40 px-2.5 py-0.5 font-medium text-[#8EC5AE]'
+                      : fmt === 'Keynote'
+                        ? 'rounded bg-[#E2A84B]/18 border border-[#E2A84B]/40 px-2.5 py-0.5 font-medium text-[#E2A84B]'
+                        : 'rounded bg-[#7DA2C8]/18 border border-[#7DA2C8]/38 px-2.5 py-0.5 font-medium text-[#9EC0E2]'
+                  }
+                >
+                  {fmt === 'Workshop' ? 'Hands-On Workshop' : fmt}
+                </span>
+              ))}
+              <span class="font-mono text-[0.75rem] text-[#C6C2B8]">
+                {session.durationLabel}
+              </span>
+              <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
+              <span class="text-[#9C978C]">{session.trackLabel}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-[#9C978C]">
+              <span class="rounded bg-[#181B20] border border-[#F4F1EA]/10 px-2 py-0.5 text-[#C6C2B8]">
+                {session.participation}
+              </span>
+              <span class="rounded bg-[#181B20] border border-[#F4F1EA]/10 px-2 py-0.5">
+                Level: {session.audienceLevels}
+              </span>
+            </div>
+          </div>
+
+          <h1
+            id={titleId}
+            data-testid="session-detail-title"
+            class="font-display font-medium tracking-[-0.02em] leading-[1.12] text-[#F4F1EA]"
+            style="font-size: clamp(1.85rem, 1.45rem + 1.6vw, 2.75rem);"
+          >
+            {session.title}
+          </h1>
+
+          <!-- Organizer Copy & Share Controls -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <CopyButton
+              targetId={fullPayloadId}
+              label="Copy full proposal"
+              testId="detail-copy-proposal-btn"
+              variant="primary"
+            />
+            <CopyButton
+              targetId={shareUrlId}
+              label="Copy share link"
+              testId="detail-copy-link-btn"
+            />
+            <CopyButton
+              targetId={titleId}
+              label="Copy title"
+              testId="detail-copy-title-btn"
+            />
+            <CopyButton
+              targetId={abstractId}
+              label="Copy abstract"
+              testId="detail-copy-abstract-btn"
+            />
+          </div>
+        </header>
+
+        <!-- Hidden payload holders for Copy Full Proposal & Copy Share Link -->
+        <span id={fullPayloadId} data-copy-value={fullCopyPayload} class="sr-only">
+          {session.title}
+        </span>
+        <span id={shareUrlId} data-copy-value={canonicalUrl} class="sr-only">
+          {canonicalUrl}
+        </span>
+
+        <!-- Session Abstract -->
+        <section aria-labelledby="abstract-heading" class="space-y-3">
+          <h2 id="abstract-heading" class="text-xs font-semibold uppercase tracking-[0.08em] text-[#E2A84B]">
+            Session Abstract
+          </h2>
+          <div
+            id={abstractId}
+            data-copy-value={abstractText}
+            class="max-w-[68ch] space-y-3.5 text-sm sm:text-[0.96875rem] leading-[1.75] text-[#E6E2D8]"
+          >
+            {session.abstract.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <!-- Session Details Grid (Always Expanded for Organizers) -->
+        <section
+          aria-label="Key takeaways and target audience"
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-xl bg-[#181B20]/70 border border-[#F4F1EA]/10 p-5 sm:p-6"
+        >
+          <div class="space-y-3">
+            <h2 class="text-sm font-semibold text-[#F4F1EA]">Key Takeaways</h2>
+            <ul class="list-disc pl-4 space-y-2 text-xs sm:text-sm leading-[1.65] text-[#C6C2B8]">
+              {session.keyTakeaways.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <div class="space-y-3">
+              <h2 class="text-sm font-semibold text-[#F4F1EA]">Who Should Attend</h2>
+              <ul class="list-disc pl-4 space-y-2 text-xs sm:text-sm leading-[1.65] text-[#C6C2B8]">
+                {session.whoShouldAttend.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            {session.prerequisites && (
+              <div class="pt-3 border-t border-[#F4F1EA]/10 text-xs sm:text-sm leading-[1.6] text-[#C6C2B8]">
+                <span class="font-semibold text-[#E2A84B]">Prerequisites: </span>
+                <span>{session.prerequisites}</span>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <!-- Topics & Tags -->
+        <section aria-labelledby="topics-heading" class="space-y-3">
+          <h2 id="topics-heading" class="text-xs font-semibold uppercase tracking-[0.08em] text-[#9C978C]">
+            Topics &amp; Tags
+          </h2>
+          <ul class="flex flex-wrap gap-2" aria-label="Session topics">
+            {session.topics.map((topic) => (
+              <li class="rounded-md px-3 py-1 text-xs bg-[#181B20] border border-[#F4F1EA]/12 text-[#C6C2B8]">
+                {topic}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Shareable Link Footer Strip -->
+        <footer class="pt-5 border-t border-[#F4F1EA]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="min-w-0 flex items-center gap-2 text-[#9C978C]">
+            <span class="shrink-0 font-medium text-[#C6C2B8]">Direct link:</span>
+            <code
+              data-testid="session-detail-canonical-url"
+              class="truncate rounded bg-[#0B0C0E] border border-[#F4F1EA]/12 px-2 py-0.5 font-mono text-[0.75rem] text-[#E6E2D8]"
+            >
+              {canonicalUrl}
+            </code>
+          </div>
+          <span class="text-[#9C978C] whitespace-nowrap">
+            Flexible for 25–45 min slots or workshops
+          </span>
+        </footer>
+      </article>
+
+      <!-- Compact Speaker Snapshot for Conference Organizers -->
+      <aside
+        aria-label="About the speaker"
+        class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5"
+      >
+        <img
+          src={withBase(primaryHeadshot.assetPath)}
+          alt={`${SPEAKER_PROFILE.name} — ${SPEAKER_PROFILE.roleHeadline}`}
+          width="64"
+          height="64"
+          loading="lazy"
+          class="h-16 w-16 rounded-full object-cover border border-[#F4F1EA]/18 shrink-0"
+        />
+        <div class="flex-1 min-w-0 space-y-3">
+          <div>
+            <h2 class="font-display text-lg font-medium text-[#F4F1EA]">
+              {SPEAKER_PROFILE.name}
+            </h2>
+            <p class="text-xs text-[#E2A84B]">
+              {SPEAKER_PROFILE.roleHeadline} · {SPEAKER_PROFILE.homeBase}
+            </p>
+          </div>
+          <p
+            id={shortBioId}
+            data-copy-value={SPEAKER_PROFILE.shortBio}
+            class="text-xs sm:text-sm leading-[1.65] text-[#C6C2B8]"
+          >
+            {SPEAKER_PROFILE.shortBio}
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <CopyButton
+              targetId={shortBioId}
+              label="Copy short bio"
+              testId="detail-copy-bio-btn"
+            />
+            <a
+              href={withBase('speaker/')}
+              class="text-xs font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+            >
+              Speaker Kit (bios &amp; high-res photos) →
+            </a>
+            <a
+              href="https://www.linkedin.com/in/devenes/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+            >
+              Invite via LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="border-t border-[#F4F1EA]/10 py-8 px-4 sm:px-6 lg:px-10 text-xs text-[#9C978C]">
+      <div class="mx-auto max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span>Enes Turan · {SPEAKER_PROFILE.roleHeadline}</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href={withBase('sessions/')} class="hover:text-[#F4F1EA] transition-colors">
+            All Session Proposals
+          </a>
+          <a href={withBase('')} class="hover:text-[#F4F1EA] transition-colors">
+            Interactive Speaking Map
+          </a>
+          <a href={withBase('speaker/')} class="hover:text-[#F4F1EA] transition-colors">
+            Speaker Bio &amp; Photos
+          </a>
+          <a
+            href="https://www.linkedin.com/in/devenes/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[#F4F1EA] transition-colors"
+          >
+            Invite via LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Zero-Waterfall Inline Copy Controller -->
+    <script is:inline>
+      (() => {
+        const timers = new WeakMap();
+        let lastMessage = '';
+
+        function legacyCopy(text) {
+          const previousFocus = document.activeElement;
+          const field = Object.assign(document.createElement('textarea'), { value: text });
+          field.setAttribute('readonly', '');
+          field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+          document.body.append(field);
+          field.select();
+          try {
+            return document.execCommand('copy');
+          } finally {
+            field.remove();
+            if (previousFocus instanceof HTMLElement) {
+              previousFocus.focus({ preventScroll: true });
+            }
+          }
+        }
+
+        function report(button, ok) {
+          const tip = button.nextElementSibling;
+          clearTimeout(timers.get(button));
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          let message = ok ? 'Copied' : 'Copy failed';
+          if (message === lastMessage) message += '\u00A0';
+          lastMessage = message;
+          if (tip) tip.textContent = '';
+          void button.offsetWidth;
+          button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+          requestAnimationFrame(() => {
+            if (tip) tip.textContent = message;
+          });
+          timers.set(
+            button,
+            setTimeout(() => {
+              button.removeAttribute('data-copied');
+              button.removeAttribute('data-failed');
+              if (tip) tip.textContent = '';
+            }, 2000)
+          );
+        }
+
+        async function copyFromTarget(button, target) {
+          const rawText = target.matches('input, textarea')
+            ? target.value
+            : (target.dataset.copyValue ?? target.innerText);
+          const text = (rawText || '').trim();
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            report(button, true);
+          } catch {
+            report(button, legacyCopy(text));
+          }
+        }
+
+        if ('CommandEvent' in window) {
+          document.addEventListener(
+            'command',
+            (event) => {
+              if (event.command && event.command.startsWith('--copy') && event.source && event.target) {
+                void copyFromTarget(event.source, event.target);
+              }
+            },
+            true
+          );
+        } else {
+          document.addEventListener('click', (event) => {
+            if (event.defaultPrevented) return;
+            const clickEl = event.target instanceof Element ? event.target : null;
+            const copyBtn = clickEl && clickEl.closest('button[command^="--copy"]');
+            if (!copyBtn) return;
+            const targetId = copyBtn.getAttribute('commandfor');
+            const target = targetId ? document.getElementById(targetId) : null;
+            if (target) void copyFromTarget(copyBtn, target);
+          });
+        }
+
+        document.body.dataset.copyReady = 'true';
+      })();
+    </script>
+  </body>
+</html>

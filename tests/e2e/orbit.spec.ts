@@ -459,12 +459,12 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     expect(sessionsOverflow).toBe(false);
   });
 
-  test('9. Top Navigation Hrefs Across All Pages (/ · /sessions/ · /speaker/) & Slides Button Commented Out', async ({
+  test('9. Top Navigation Hrefs Across All Pages (/ · /sessions/ · /sessions/<id>/ · /speaker/) & Slides Button Commented Out', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    for (const route of ['/', '/sessions/', '/speaker/']) {
+    for (const route of ['/', '/sessions/', '/sessions/from-ai-agents-to-ai-at-scale-gke/', '/speaker/']) {
       await page.goto(route);
       const header = page.locator('header').first();
 
@@ -515,5 +515,104 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     expect(speakerHeader320!.height).toBeLessThanOrEqual(68);
     await page.getByTestId('mobile-nav-map-link').click();
     await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('10. Standalone Shareable Session Pages (/sessions/<id>/), Copy Share Link & Legacy Hash Redirect', async ({
+    page,
+    context,
+    request,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // Sitemap lists individual standalone session pages
+    const sitemapRes = await request.get('/sitemap.xml');
+    expect(sitemapRes.status()).toBe(200);
+    expect(await sitemapRes.text()).toContain('/sessions/from-ai-agents-to-ai-at-scale-gke/');
+
+    // Copy share link from /sessions/ catalog copies clean standalone URL
+    await page.goto('/sessions/');
+    await expect(page.locator('body')).toHaveAttribute('data-copy-ready', 'true');
+    const catalogShareBtn = page.getByTestId('copy-link-from-ai-agents-to-ai-at-scale-gke');
+    await catalogShareBtn.click();
+    await expect(catalogShareBtn).toHaveAttribute('data-copied', '');
+    const copiedCatalogUrl = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copiedCatalogUrl).toBe(
+      'https://devenes.github.io/sessions/from-ai-agents-to-ai-at-scale-gke/'
+    );
+
+    // Clicking "Shareable page" navigates to dedicated single-session route
+    await page.getByTestId('open-session-page-from-ai-agents-to-ai-at-scale-gke').click();
+    await expect(page).toHaveURL(/\/sessions\/from-ai-agents-to-ai-at-scale-gke\/?$/);
+    await expect(page.locator('body')).toHaveAttribute('data-copy-ready', 'true');
+
+    // Verify ONLY that single session is shown with all details visible upfront
+    await expect(page.locator('[data-session-card]')).toHaveCount(0);
+    await expect(page.getByTestId('session-detail-article')).toBeVisible();
+    await expect(page.getByTestId('session-detail-title')).toHaveText(
+      'From AI Agents to AI at Scale with GKE'
+    );
+    await expect(page.getByRole('heading', { level: 2, name: 'Key Takeaways' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Who Should Attend' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Topics & Tags' })).toBeVisible();
+    await expect(
+      page.getByText('Building Scalable Generative AI Apps with Vertex AI and Cloud Run')
+    ).toHaveCount(0);
+
+    // Verify per-session OpenGraph metadata and canonical link
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      'From AI Agents to AI at Scale with GKE — Enes Turan'
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://devenes.github.io/sessions/from-ai-agents-to-ai-at-scale-gke/'
+    );
+
+    // Verify Copy share link, Copy full proposal, and Copy short bio on detail page
+    const detailLinkBtn = page.getByTestId('detail-copy-link-btn');
+    await detailLinkBtn.click();
+    await expect(detailLinkBtn).toHaveAttribute('data-copied', '');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      'https://devenes.github.io/sessions/from-ai-agents-to-ai-at-scale-gke/'
+    );
+
+    const detailProposalBtn = page.getByTestId('detail-copy-proposal-btn');
+    await detailProposalBtn.click();
+    await expect(detailProposalBtn).toHaveAttribute('data-copied', '');
+    const detailProposalText = await page.evaluate(() => navigator.clipboard.readText());
+    expect(detailProposalText).toContain('Session Title: From AI Agents to AI at Scale with GKE');
+    expect(detailProposalText).toContain('Key Takeaways:');
+    expect(detailProposalText).toContain('Who Should Attend:');
+
+    const detailBioBtn = page.getByTestId('detail-copy-bio-btn');
+    await detailBioBtn.click();
+    await expect(detailBioBtn).toHaveAttribute('data-copied', '');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+      'Enes Turan is a Software Engineer at JumpCloud'
+    );
+
+    // Verify legacy /sessions/#<id> link immediately redirects to standalone /sessions/<id>/ page
+    await page.goto('/sessions/#from-ai-agents-to-ai-at-scale-gke');
+    await expect(page).toHaveURL(/\/sessions\/from-ai-agents-to-ai-at-scale-gke\/?$/);
+    await expect(page.getByTestId('session-detail-title')).toHaveText(
+      'From AI Agents to AI at Scale with GKE'
+    );
+    await expect(page.locator('[data-session-card]')).toHaveCount(0);
+
+    // Verify back link returns cleanly to /sessions/ catalog
+    await page.getByTestId('back-to-sessions-link').click();
+    await expect(page).toHaveURL(/\/sessions\/?$/);
+
+    // Verify mobile responsiveness on standalone session page (320px single-row header, zero overflow)
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/sessions/from-ai-agents-to-ai-at-scale-gke/');
+    const detailHeader320 = await page.getByTestId('sessions-header').boundingBox();
+    expect(detailHeader320).not.toBeNull();
+    expect(detailHeader320!.height).toBeLessThanOrEqual(68);
+    const detailOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(detailOverflow).toBe(false);
   });
 });

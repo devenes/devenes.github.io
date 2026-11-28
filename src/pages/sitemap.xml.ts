@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import rawEvents from '../../data/events.json';
+import { SESSION_PROPOSALS } from '../data/sessionCatalog';
 import { withBase } from '../utils/paths';
 
 export const GET: APIRoute = ({ site }) => {
@@ -10,6 +11,12 @@ export const GET: APIRoute = ({ site }) => {
     { path: withBase(''), priority: '1.0', changefreq: 'monthly', lastmod: latestEventDate },
     { path: withBase('speaker/'), priority: '0.9', changefreq: 'monthly', lastmod: latestEventDate },
     { path: withBase('sessions/'), priority: '0.9', changefreq: 'monthly', lastmod: latestEventDate },
+    ...SESSION_PROPOSALS.map((session) => ({
+      path: withBase(`sessions/${session.id}/`),
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: latestEventDate,
+    })),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
