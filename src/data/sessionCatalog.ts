@@ -44,13 +44,13 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     audienceLevels: 'Intermediate',
     abstract: [
       'Moving AI agents from single-developer prototypes to production platforms exposes a fundamental infrastructure gap. Autonomous agents execute untrusted code, maintain multi-step workspace state, invoke external tools, and trigger bursty, token-heavy model inference—breaking the stateless microservice assumptions traditional Kubernetes clusters were designed around.',
-      'This talk traces the full architectural journey from running individual AI agents safely to operating high-scale AI workloads on Google Kubernetes Engine (GKE). Starting at the agent execution layer, we examine how GKE Agent Sandbox pairs gVisor kernel isolation with warm pools and pod snapshots for sub-second, resumable agent runtimes. From there, we scale out across the compute and inference layers—connecting in-place vertical pod resizing, hardware-aware GPU/TPU scheduling via Dynamic Resource Allocation (DRA), distributed LLM serving with vLLM and llm-d, and KV-cache-aware traffic routing through GKE Inference Gateway into a unified production architecture.',
+      'This talk traces the full architectural journey from running individual AI agents safely to operating high-scale AI workloads on Google Kubernetes Engine (GKE). Starting at the agent execution layer, we examine how kernel-level workload isolation pairs with pre-warmed execution pools and state snapshotting for sub-second, resumable agent runtimes. From there, we scale out across the compute and inference layers—connecting live in-place resource resizing without container restarts, topology- and hardware-aware accelerator scheduling, distributed large-language-model serving, and cache- and prefix-aware inference traffic routing into a unified production architecture.',
     ],
     keyTakeaways: [
-      'Bridge the gap between agent frameworks (ADK, MCP) and production-grade Kubernetes infrastructure on GKE.',
-      'Run untrusted agent code and stateful tool environments safely using GKE Agent Sandbox, gVisor isolation, warm pools, and snapshot restoration.',
-      'Scale accelerator-backed inference efficiently with Dynamic Resource Allocation (DRA), in-place vertical pod resizing, and vLLM / llm-d serving pools.',
-      'Reduce tail latency and maximize GPU/TPU utilization with prefix- and KV-cache-aware routing via GKE Inference Gateway.',
+      'Bridge the gap between autonomous agent workflows and production-grade Kubernetes infrastructure on GKE.',
+      'Run untrusted agent code and stateful tool environments safely using kernel-level isolation, pre-warmed pools, and snapshot restoration.',
+      'Scale accelerator-backed inference efficiently with hardware-aware scheduling, in-place vertical pod resizing, and distributed model-serving pools.',
+      'Reduce tail latency and maximize GPU/TPU utilization with cache- and model-aware inference traffic routing.',
     ],
     whoShouldAttend: [
       'Platform engineers, cloud architects, and Kubernetes operators building infrastructure for AI agents and LLM inference.',
