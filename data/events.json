@@ -1,5 +1,22 @@
 [
   {
+    "id": "devfest-skopje-2026",
+    "date": "2026-11-28",
+    "event": "DevFest Skopje 2026",
+    "city": "Skopje, North Macedonia",
+    "talk": "Architecting Scalable MLOps Solutions on Google Kubernetes Engine",
+    "photos": [],
+    "description": "Deep dive into the architecture of portable, flexible, and cost-efficient AI/ML platforms built on Google Kubernetes Engine (GKE).\n\nExplores the latest advancements in GPU and TPU integration, vLLM inference serving, workload isolation, and model security—illustrating how production ML training and serving pipelines scale reliably on GKE.",
+    "topics": [
+      "MLOps",
+      "GKE",
+      "Kubernetes",
+      "AI Infrastructure",
+      "Google Cloud"
+    ],
+    "eventUrl": "https://gdg.community.dev/events/details/google-gdg-skopje-presents-devfest-skopje-2026-1/"
+  },
+  {
     "id": "devfest-damanhour-2026",
     "date": "2026-11-21",
     "event": "Damanhour DevFest 2026",

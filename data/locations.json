@@ -373,5 +373,17 @@
     "regionName": "Balkans & Caucasus",
     "lat": 40.4093,
     "lon": 49.8671
+  },
+  {
+    "id": "skopje-mk",
+    "cityKey": "Skopje, North Macedonia",
+    "city": "Skopje",
+    "country": "North Macedonia",
+    "countryCode": "MK",
+    "flag": "🇲🇰",
+    "regionId": "balkans-caucasus",
+    "regionName": "Balkans & Caucasus",
+    "lat": 41.9981,
+    "lon": 21.4254
   }
 ]
