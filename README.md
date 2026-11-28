@@ -119,6 +119,20 @@ All speaking history is maintained in [`data/events.json`](data/events.json):
    npm test
    ```
 
+### Syncing Events from Advocu
+
+To check for new `public-speaking` or `workshop` activities from the Advocu Personal API without exposing credentials:
+
+1. Copy `.env.example` to `.env` (already ignored by `.gitignore`) and set `ADVOCU_API_TOKEN`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Run the Advocu fetch & diff script (reads `ADVOCU_API_TOKEN` from `.env` or environment):
+   ```bash
+   python3 .agents/skills/add-speaking-event/scripts/fetch_advocu.py
+   ```
+3. See [`.agents/skills/add-speaking-event/references/advocu-api.md`](.agents/skills/add-speaking-event/references/advocu-api.md) for API query parameters, rate limits, and field mapping rules.
+
 ---
 
 ## Local Development & Verification

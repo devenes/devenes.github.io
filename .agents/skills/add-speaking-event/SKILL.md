@@ -17,6 +17,12 @@ The Astro 5 + Three.js **Global Speaking Atlas** computes all metrics, regional 
 
 ## Workflow Steps
 
+### Step 0 (Optional): Fetch New Events from Advocu
+If syncing from Advocu, read [advocu-api.md](./references/advocu-api.md) and run the helper script (reads `ADVOCU_API_TOKEN` from `.env` or environment):
+```bash
+python3 .agents/skills/add-speaking-event/scripts/fetch_advocu.py
+```
+
 ### Step 1: Parse & Normalize Input Data
 Extract or clarify the following properties:
 - **Title (`talk`):** English session title (e.g., `"Transforming Surgical Problems into AI Projects with Google AI Agents Workshop"`).
@@ -60,4 +66,6 @@ Confirm `validate_events.py`, `npm run check`, and `npm run test:unit` pass with
 
 ## Detailed References
 - Complete schema specifications, topic categories, and location mappings: [schema.md](./references/schema.md)
+- Advocu Personal API specification, secret handling & mapping rules: [advocu-api.md](./references/advocu-api.md)
+- Advocu fetcher & diff script: [fetch_advocu.py](./scripts/fetch_advocu.py)
 - Validator script: [validate_events.py](./scripts/validate_events.py)
