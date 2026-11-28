@@ -141,14 +141,14 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     title: 'Building Google Agent Development Kit Agents with Skills and Tools',
     trackId: 'ai-agents',
     trackLabel: 'AI Agents, ADK & MCP',
-    formats: ['Workshop'],
-    durationLabel: '90–120 min hands-on lab',
+    formats: ['Talk', 'Workshop'],
+    durationLabel: '40–60 min',
     participation: 'In-person, Virtual',
     audienceLevels: 'Beginner, Intermediate',
     featuredOnKit: true,
     abstract: [
-      'Learn how to build, test, and deploy a production-ready AI agent using Google’s open-source Agent Development Kit (ADK) in this hands-on developer workshop. Participants build a multi-step Marathon Planner Agent from scratch while practicing core agentic design patterns—including structured system instructions, modular skill loading, and live tool integration through Model Context Protocol (MCP) servers such as Google Maps.',
-      'We walk through the full engineering lifecycle: scaffolding an ADK project in Python, wiring deterministic tools and reusable skills, evaluating multi-turn reasoning locally with the ADK inspector, and deploying the containerized agent to Cloud Run. Attendees leave with working code and a clear mental model for shipping modular, cloud-ready agents.',
+      'Learn how to build, test, and deploy a production-ready AI agent using Google’s open-source Agent Development Kit (ADK)—available as both a live-demo technical talk and a guided hands-on workshop. Building a multi-step Marathon Planner Agent from scratch, we walk through core agentic design patterns including structured system instructions, modular skill loading, and live tool integration through Model Context Protocol (MCP) servers such as Google Maps.',
+      'We cover the full engineering lifecycle: scaffolding an ADK project in Python, wiring deterministic tools and reusable skills, evaluating multi-turn reasoning locally with the ADK inspector, and deploying the containerized agent to Cloud Run. Attendees leave with working reference code and a clear mental model for shipping modular, cloud-ready agents.',
     ],
     keyTakeaways: [
       'Structure maintainable Python agent projects using Google ADK primitives, instructions, and sub-agents.',
@@ -159,7 +159,7 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
       'Python and backend developers moving from single-prompt LLM calls to tool-using agents.',
       'Full-stack and cloud engineers integrating MCP tools and Gemini models into real applications.',
     ],
-    prerequisites: 'Laptop with browser and basic Python familiarity; cloud lab steps run in a guided environment.',
+    prerequisites: 'Basic Python familiarity; for the hands-on workshop format, bring a laptop with a browser (cloud lab steps run in a guided environment).',
     topics: [
       'Agent Development Kit (ADK)',
       'AI Agents',
