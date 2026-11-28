@@ -393,10 +393,10 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page).toHaveURL(/\/sessions\/?$/);
     await expect(page.locator('body')).toHaveAttribute('data-copy-ready', 'true');
 
-    // Verify all 15 session proposal cards are rendered and visible initially
+    // Verify all 16 session proposal cards are rendered and visible initially
     const visibleCards = page.locator('[data-session-card]:not([hidden])');
-    await expect(visibleCards).toHaveCount(15);
-    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 15 of 15');
+    await expect(visibleCards).toHaveCount(16);
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 16 of 16');
     await expect(
       page.getByTestId('session-card-from-ai-agents-to-ai-at-scale-gke')
     ).toContainText('From AI Agents to AI at Scale with GKE');
@@ -404,14 +404,14 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     // Filter by AI Agents track chip -> 3 proposals
     await page.getByTestId('track-chip-ai-agents').click();
     await expect(visibleCards).toHaveCount(3);
-    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 3 of 15');
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 3 of 16');
 
     // Reset back to All tracks and filter by Workshop format -> 4 hands-on workshops
     await page.locator('[data-track-filter="all"]').click();
-    await expect(visibleCards).toHaveCount(15);
+    await expect(visibleCards).toHaveCount(16);
     await page.getByTestId('session-format-select').selectOption('Workshop');
     await expect(visibleCards).toHaveCount(4);
-    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 4 of 15');
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 4 of 16');
 
     // Search for "Cloud Service Mesh" within Workshops -> 1 card
     await page.getByTestId('session-search-input').fill('Cloud Service Mesh');
@@ -422,7 +422,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.getByTestId('session-search-input').fill('nonexistent-xyz-topic');
     await expect(visibleCards).toHaveCount(0);
     await page.locator('#sessions-reset-filters-btn').click();
-    await expect(visibleCards).toHaveCount(15);
+    await expect(visibleCards).toHaveCount(16);
 
     // Expand all outlines and collapse all outlines
     const toggleAllBtn = page.getByTestId('toggle-all-outlines-btn');
@@ -430,7 +430,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await toggleAllBtn.click();
     await expect(toggleAllBtn).toHaveAttribute('aria-expanded', 'true');
     const openDetails = page.locator('details.session-details[open]');
-    await expect(openDetails).toHaveCount(15);
+    await expect(openDetails).toHaveCount(16);
     await toggleAllBtn.click();
     await expect(toggleAllBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(openDetails).toHaveCount(0);
