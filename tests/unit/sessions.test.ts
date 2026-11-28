@@ -6,8 +6,8 @@ import {
 } from '../../src/data/sessionCatalog';
 
 describe('Conference Session Proposals Catalog', () => {
-  it('maintains unique slugs, valid tracks, and complete abstracts across all 14 proposals', () => {
-    expect(SESSION_PROPOSALS).toHaveLength(14);
+  it('maintains unique slugs, valid tracks, and complete abstracts across all 15 proposals', () => {
+    expect(SESSION_PROPOSALS).toHaveLength(15);
 
     const ids = new Set<string>();
     const titles = new Set<string>();
@@ -30,7 +30,7 @@ describe('Conference Session Proposals Catalog', () => {
     }
 
     const workshops = SESSION_PROPOSALS.filter((s) => s.formats.includes('Workshop'));
-    expect(workshops).toHaveLength(3);
+    expect(workshops).toHaveLength(4);
   });
 
   it('formats CFP copy payloads cleanly with title, abstract, takeaways, audience, and topics', () => {

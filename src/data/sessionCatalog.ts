@@ -491,6 +491,40 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
       'Google Cloud',
     ],
   },
+  {
+    id: 'gitops-cicd-kubernetes-argocd-kargo',
+    title: 'GitOps CI/CD at Scale on Kubernetes: Best Practices with Argo CD and Kargo',
+    trackId: 'gke-platform',
+    trackLabel: 'Kubernetes & GKE',
+    formats: ['Talk', 'Workshop'],
+    durationLabel: '35–45 min talk / 90–120 min workshop',
+    participation: 'In-person, Virtual',
+    audienceLevels: 'Intermediate, Advanced',
+    abstract: [
+      'GitOps with Argo CD solved continuous reconciliation inside Kubernetes clusters, yet most engineering teams still struggle with the "last mile" between CI image builds and multi-environment promotion. Hand-rolled scripts, brittle PR bots, and ad-hoc Helm value overrides often creep back in—reintroducing configuration drift, broken promotion ordering, and snowflake environments.',
+      'This session presents a production-proven blueprint for end-to-end Kubernetes CI/CD using Argo CD and Kargo. We walk through cleanly separating CI artifact production from GitOps promotion, modeling Freight and Stages in Kargo to orchestrate promotions across dev, staging, and production, gating rollouts with automated verification and health checks, managing multi-cluster fleets with ApplicationSets, and applying day-two best practices around RBAC, secrets management, and sync-wave hygiene.',
+    ],
+    keyTakeaways: [
+      'Separate CI build pipelines from GitOps CD promotion so container builds, manifest rendering, and environment rollouts stay auditable and decoupled.',
+      'Use Kargo Freight, Warehouses, and Stages to automate and verify multi-environment promotions without fragile custom scripts.',
+      'Structure Argo CD repositories, ApplicationSets, sync waves, and drift policies for predictable multi-team and multi-cluster operations.',
+      'Avoid common GitOps anti-patterns around Helm/Kustomize layering, secret injection, and manual hotfixes in production clusters.',
+    ],
+    whoShouldAttend: [
+      'Platform engineers, DevOps practitioners, and SREs building or scaling GitOps delivery pipelines on Kubernetes.',
+      'Application and infrastructure teams moving beyond manual kubectl/Helm deployments to automated multi-stage promotion.',
+    ],
+    prerequisites: 'Working familiarity with Kubernetes fundamentals (Deployments, Services, Helm/Kustomize) and Git workflows.',
+    topics: [
+      'Kubernetes',
+      'Argo CD',
+      'Kargo',
+      'GitOps',
+      'CI/CD',
+      'Progressive Delivery',
+      'Platform Engineering',
+    ],
+  },
 ];
 
 export function formatProposalCopyPayload(session: SessionProposal): string {
