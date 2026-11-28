@@ -1,5 +1,22 @@
 [
   {
+    "id": "devfest-damanhour-2026",
+    "date": "2026-11-21",
+    "event": "Damanhour DevFest 2026",
+    "city": "Damanhour, Egypt",
+    "talk": "From AI Agents to AI at Scale with GKE",
+    "photos": [],
+    "description": "Moving AI agents from single-developer prototypes to production platforms exposes a fundamental infrastructure gap. Autonomous agents execute untrusted code, maintain multi-step workspace state, invoke external tools, and trigger bursty, token-heavy model inference—breaking the stateless microservice assumptions traditional Kubernetes clusters were designed around.\n\nThis talk traces the full architectural journey from running individual AI agents safely to operating high-scale AI workloads on Google Kubernetes Engine (GKE). Starting at the agent execution layer, we examine how kernel-level workload isolation pairs with pre-warmed execution pools and state snapshotting for sub-second, resumable agent runtimes. From there, we scale out across the compute and inference layers—connecting live in-place resource resizing without container restarts, topology- and hardware-aware accelerator scheduling, distributed large-language-model serving, and cache- and prefix-aware inference traffic routing into a unified production architecture.",
+    "topics": [
+      "Kubernetes",
+      "GKE",
+      "AI Agents",
+      "AI Infrastructure",
+      "Google Cloud"
+    ],
+    "eventUrl": "https://gdg.community.dev/events/details/google-gdg-damanhour-presents-damanhour-devfest-2026/"
+  },
+  {
     "id": "devfest-atyrau-2026",
     "date": "2026-11-11",
     "event": "DevFest Atyrau 2026",

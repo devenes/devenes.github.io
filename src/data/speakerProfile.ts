@@ -63,10 +63,24 @@ export const SPEAKER_PROFILE = {
       category: 'social',
     },
     {
+      id: 'bluesky',
+      platform: 'Bluesky',
+      handle: '@devenes.bsky.social',
+      url: 'https://bsky.app/profile/devenes.bsky.social',
+      category: 'social',
+    },
+    {
       id: 'facebook',
       platform: 'Facebook',
       handle: 'Enes Turan',
       url: 'https://www.facebook.com/profile.php?id=100087441315629',
+      category: 'social',
+    },
+    {
+      id: 'gde',
+      platform: 'Google Developer Expert',
+      handle: 'me.developers.google.com/u/enesturan',
+      url: 'https://me.developers.google.com/u/enesturan',
       category: 'social',
     },
     {

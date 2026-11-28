@@ -267,6 +267,18 @@
     "lon": 29.9187
   },
   {
+    "id": "damanhour-eg",
+    "cityKey": "Damanhour, Egypt",
+    "city": "Damanhour",
+    "country": "Egypt",
+    "countryCode": "EG",
+    "flag": "🇪🇬",
+    "regionId": "mena",
+    "regionName": "Middle East & North Africa",
+    "lat": 31.0364,
+    "lon": 30.4682
+  },
+  {
     "id": "sousse-tn",
     "cityKey": "Sousse, Tunisia",
     "city": "Sousse",
