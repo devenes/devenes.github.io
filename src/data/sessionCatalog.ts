@@ -34,6 +34,41 @@ export const SESSION_TRACKS: Array<{ id: SessionTrackId; label: string }> = [
 
 export const SESSION_PROPOSALS: SessionProposal[] = [
   {
+    id: 'from-ai-agents-to-ai-at-scale-gke',
+    title: 'From AI Agents to AI at Scale with GKE',
+    trackId: 'gke-platform',
+    trackLabel: 'Kubernetes & GKE',
+    formats: ['Talk'],
+    durationLabel: '35–45 min',
+    participation: 'In-person, Virtual',
+    audienceLevels: 'Intermediate',
+    abstract: [
+      'Moving AI agents from single-developer prototypes to production platforms exposes a fundamental infrastructure gap. Autonomous agents execute untrusted code, maintain multi-step workspace state, invoke external tools, and trigger bursty, token-heavy model inference—breaking the stateless microservice assumptions traditional Kubernetes clusters were designed around.',
+      'This talk traces the full architectural journey from running individual AI agents safely to operating high-scale AI workloads on Google Kubernetes Engine (GKE). Starting at the agent execution layer, we examine how GKE Agent Sandbox pairs gVisor kernel isolation with warm pools and pod snapshots for sub-second, resumable agent runtimes. From there, we scale out across the compute and inference layers—connecting in-place vertical pod resizing, hardware-aware GPU/TPU scheduling via Dynamic Resource Allocation (DRA), distributed LLM serving with vLLM and llm-d, and KV-cache-aware traffic routing through GKE Inference Gateway into a unified production architecture.',
+    ],
+    keyTakeaways: [
+      'Bridge the gap between agent frameworks (ADK, MCP) and production-grade Kubernetes infrastructure on GKE.',
+      'Run untrusted agent code and stateful tool environments safely using GKE Agent Sandbox, gVisor isolation, warm pools, and snapshot restoration.',
+      'Scale accelerator-backed inference efficiently with Dynamic Resource Allocation (DRA), in-place vertical pod resizing, and vLLM / llm-d serving pools.',
+      'Reduce tail latency and maximize GPU/TPU utilization with prefix- and KV-cache-aware routing via GKE Inference Gateway.',
+    ],
+    whoShouldAttend: [
+      'Platform engineers, cloud architects, and Kubernetes operators building infrastructure for AI agents and LLM inference.',
+      'AI and backend engineers transitioning agentic applications from local prototypes to scalable GKE clusters.',
+      'DevOps and SRE teams responsible for multi-tenant isolation, accelerator efficiency, and inference latency at scale.',
+    ],
+    topics: [
+      'Google Kubernetes Engine (GKE)',
+      'AI Agents',
+      'Agent Sandbox',
+      'gVisor & Warm Pools',
+      'Dynamic Resource Allocation (DRA)',
+      'GKE Inference Gateway',
+      'vLLM & llm-d',
+      'Google Cloud',
+    ],
+  },
+  {
     id: 'gke-ai-infrastructure-next-gen',
     title: 'Kubernetes for AI at Scale: Building the Next Generation of AI Infrastructure',
     trackId: 'gke-platform',
