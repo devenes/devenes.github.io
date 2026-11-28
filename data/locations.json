@@ -109,6 +109,18 @@
     "lon": 37.3833
   },
   {
+    "id": "hatay-tr",
+    "cityKey": "Hatay, Türkiye",
+    "city": "Hatay",
+    "country": "Türkiye",
+    "countryCode": "TR",
+    "flag": "🇹🇷",
+    "regionId": "turkiye",
+    "regionName": "Türkiye",
+    "lat": 36.2028,
+    "lon": 36.1604
+  },
+  {
     "id": "almaty-kz",
     "cityKey": "Almaty, Kazakhstan",
     "city": "Almaty",

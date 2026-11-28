@@ -266,6 +266,24 @@
     "eventUrl": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2025/"
   },
   {
+    "id": "devfest-hatay-2025",
+    "date": "2025-12-13",
+    "event": "DevFest Hatay 2025",
+    "city": "Hatay, Türkiye",
+    "talk": "AI Agent Architecture Design and Deployment with Google ADK",
+    "photos": [],
+    "description": "Moving an AI agent from a local prototype to a reliable production system requires deliberate architecture, structured orchestration, and scalable infrastructure.\n\nThis session at DevFest Hatay 2025 explored how to design, build, and deploy production-ready agentic applications using Google's open-source Agent Development Kit (ADK) and Gemini models—covering specialized multi-agent composition, external tool integration, local evaluation, and scalable cloud deployment on Cloud Run and Google Kubernetes Engine (GKE).",
+    "topics": [
+      "AI Agents",
+      "Google ADK",
+      "Gemini",
+      "Cloud Run",
+      "GKE",
+      "Google Cloud"
+    ],
+    "eventUrl": "https://gdg.community.dev/events/details/google-gdg-hatay-presents-devfest-hatay-2025/"
+  },
+  {
     "id": "devfest-denizli-2025",
     "date": "2025-11-29",
     "event": "DevFest Denizli 2025",
