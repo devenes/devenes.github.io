@@ -6,8 +6,8 @@ import {
 } from '../../src/data/sessionCatalog';
 
 describe('Conference Session Proposals Catalog', () => {
-  it('maintains unique slugs, valid tracks, and complete abstracts across all 17 proposals', () => {
-    expect(SESSION_PROPOSALS).toHaveLength(17);
+  it('maintains unique slugs, valid tracks, and complete abstracts across all 20 proposals', () => {
+    expect(SESSION_PROPOSALS).toHaveLength(20);
 
     const ids = new Set<string>();
     const titles = new Set<string>();
