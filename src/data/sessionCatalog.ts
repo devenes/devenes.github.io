@@ -177,7 +177,7 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     trackId: 'ai-agents',
     trackLabel: 'AI Agents, ADK & MCP',
     formats: ['Talk'],
-    durationLabel: '40–60 min',
+    durationLabel: '30–40 min',
     participation: 'In-person, Virtual',
     audienceLevels: 'Beginner, Intermediate',
     abstract: [
