@@ -77,7 +77,7 @@ This document describes how to fetch GDE speaking and workshop activities from t
 ## 3. Mapping Rules (`Advocu` → `data/events.json`)
 
 1. **Activity Types:**
-   - **Include:** `public-speaking` and `workshop`.
+   - **Include:** `public-speaking`, `workshop`, and `mentoring` (set `"format": "mentor-judge"` for mentoring/hackathon jury activities).
    - **Exclude:** `content-creation` (articles/blogs) and `youtube-video` (standalone recordings).
 2. **Excluded Fields:**
    - Do **not** store `metrics.attendees` or `eventFormat` as fields in `data/events.json`.

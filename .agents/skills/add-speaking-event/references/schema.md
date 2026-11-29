@@ -19,6 +19,7 @@ Each event in `data/events.json` is a JSON object with the following fields:
 | `description` | `string` | **Yes** | Abstract / agenda (supports `\n\n` paragraphs) | Full session abstract and syllabus |
 | `topics` | `string[]` | **Yes** | Array of technical tags | `["AI Agents", "Healthcare AI", "Computer Vision"]` |
 | `slidesUrl` | `string` | No | Link to presentation deck | `"https://speakerdeck.com/example"` |
+| `format` | `string` | No | Explicit format override: `"keynote"`, `"conference"`, `"workshop"`, or `"mentor-judge"` | `"mentor-judge"` |
 | `recordingUrl` | `string` | No | Link to recorded talk / session | `"https://youtube.com/watch?v=..."` |
 | `eventUrl` | `string` | No | Link to official event website | `"https://example.com/event"` |
 | `linkedinUrl` | `string` | No | Link to post or announcement | `"https://linkedin.com/posts/..."` |

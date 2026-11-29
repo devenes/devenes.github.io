@@ -24,7 +24,7 @@ BASE_URL = "https://api.advocu.com/personal-api/v1/gde/activities"
 REPO_ROOT = Path(__file__).resolve().parents[4]
 EVENTS_JSON_PATH = REPO_ROOT / "data" / "events.json"
 DEFAULT_OUT_PATH = Path("/tmp/advocu_activities.json")
-EVENT_TYPES = ("public-speaking", "workshop")
+EVENT_TYPES = ("public-speaking", "workshop", "mentoring")
 
 
 def load_token(repo_root: Path) -> str:

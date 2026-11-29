@@ -1,7 +1,8 @@
-import type {
-  EnrichedSpeakingEvent,
-  SpeakingAtlasData,
-  TopicCategoryId,
+import {
+  formatSessionTypeLabel,
+  type EnrichedSpeakingEvent,
+  type SpeakingAtlasData,
+  type TopicCategoryId,
 } from '../utils/atlasClient';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 import { AmbientGlobeBackground } from './ambientGlobe';
@@ -266,7 +267,7 @@ export class HomePageController {
     ) as HTMLAnchorElement | null;
     const connectedEl = document.getElementById('drawer-connected');
 
-    if (typeEl) typeEl.textContent = ev.sessionType;
+    if (typeEl) typeEl.textContent = formatSessionTypeLabel(ev.sessionType, 'full');
     if (dateEl) dateEl.textContent = formatSignalDate(ev.date);
     if (locEl) locEl.textContent = `${ev.flag} ${ev.city}`;
     if (coordsEl) {

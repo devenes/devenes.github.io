@@ -1,5 +1,21 @@
 export type TopicCategoryId = 'ai' | 'kubernetes' | 'cloud' | 'mlops';
-export type SessionFormatType = 'keynote' | 'workshop' | 'conference';
+export type SessionFormatType = 'keynote' | 'workshop' | 'conference' | 'mentor-judge';
+
+export function formatSessionTypeLabel(
+  sessionType: SessionFormatType,
+  style: 'short' | 'full' = 'short'
+): string {
+  switch (sessionType) {
+    case 'keynote':
+      return 'Keynote';
+    case 'workshop':
+      return 'Workshop';
+    case 'mentor-judge':
+      return 'Mentor / Judge';
+    case 'conference':
+      return style === 'full' ? 'Conference' : 'Talk';
+  }
+}
 
 export interface RawSpeakingEvent {
   id: string;
@@ -7,6 +23,7 @@ export interface RawSpeakingEvent {
   event: string;
   city: string;
   talk: string;
+  format?: SessionFormatType;
   photos: string[];
   description: string;
   topics: string[];
@@ -116,6 +133,7 @@ export interface SpeakingAtlasData {
     keynotesCount: number;
     workshopsCount: number;
     conferencesCount: number;
+    mentorJudgeCount: number;
   };
   events: EnrichedSpeakingEvent[];
   cities: CityDestination[];

@@ -1,5 +1,5 @@
 ---
-import type { SpeakingAtlasData } from '../utils/geography';
+import { formatSessionTypeLabel, type SpeakingAtlasData } from '../utils/geography';
 import { formatSignalDate } from '../utils/paths';
 
 interface Props {
@@ -105,6 +105,7 @@ const { events, cities, topics, years, metrics } = atlas;
           <option value="keynote">Keynote ({metrics.keynotesCount})</option>
           <option value="conference">Conference ({metrics.conferencesCount})</option>
           <option value="workshop">Workshop ({metrics.workshopsCount})</option>
+          <option value="mentor-judge">Mentor / Judge ({metrics.mentorJudgeCount})</option>
         </select>
       </div>
 
@@ -150,15 +151,15 @@ const { events, cities, topics, years, metrics } = atlas;
       <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by session format">
         <span class="text-xs text-[#9C978C] mr-1">Format:</span>
         {
-          (['all', 'keynote', 'conference', 'workshop'] as const).map((typeKey) => (
+          (['all', 'keynote', 'conference', 'workshop', 'mentor-judge'] as const).map((typeKey) => (
             <button
               type="button"
               data-archive-type={typeKey}
               data-testid={`archive-type-btn-${typeKey}`}
               aria-pressed={typeKey === 'all' ? 'true' : 'false'}
-              class="filter-pill rounded-md px-2.5 py-1 text-xs capitalize transition-colors cursor-pointer border"
+              class="filter-pill rounded-md px-2.5 py-1 text-xs transition-colors cursor-pointer border"
             >
-              {typeKey}
+              {typeKey === 'all' ? 'All' : formatSessionTypeLabel(typeKey, 'full')}
             </button>
           ))
         }
@@ -248,13 +249,15 @@ const { events, cities, topics, years, metrics } = atlas;
                   <td class="py-3.5 px-4 text-right whitespace-nowrap">
                     <span
                       data-testid="archive-row-type"
-                      class={`inline-block rounded px-2 py-0.5 text-xs capitalize border ${
-                        ev.sessionType === 'keynote' || ev.sessionType === 'workshop'
-                          ? 'bg-[#E2A84B]/12 text-[#F3D08A] border-[#E2A84B]/35'
-                          : 'bg-[#181B20] text-[#C6C2B8] border-[#F4F1EA]/12'
+                      class={`inline-block rounded px-2 py-0.5 text-xs border ${
+                        ev.sessionType === 'mentor-judge'
+                          ? 'bg-sky-400/12 text-sky-300 border-sky-400/35'
+                          : ev.sessionType === 'keynote' || ev.sessionType === 'workshop'
+                            ? 'bg-[#E2A84B]/12 text-[#F3D08A] border-[#E2A84B]/35'
+                            : 'bg-[#181B20] text-[#C6C2B8] border-[#F4F1EA]/12'
                       }`}
                     >
-                      {ev.sessionType}
+                      {formatSessionTypeLabel(ev.sessionType, 'full')}
                     </span>
                   </td>
                 </tr>

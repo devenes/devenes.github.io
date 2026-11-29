@@ -1,5 +1,5 @@
 ---
-import type { EnrichedSpeakingEvent } from '../utils/geography';
+import { formatSessionTypeLabel, type EnrichedSpeakingEvent } from '../utils/geography';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 
 interface Props {
@@ -62,8 +62,8 @@ const initialMapHref = initialEvent.locationId
       </div>
       <div>
         <span class="text-[#9C978C] block">Format</span>
-        <span id="drawer-type" class="mt-0.5 block font-medium capitalize text-[#F4F1EA]">
-          {initialEvent.sessionType}
+        <span id="drawer-type" class="mt-0.5 block font-medium text-[#F4F1EA]">
+          {formatSessionTypeLabel(initialEvent.sessionType, 'full')}
         </span>
       </div>
       <div>

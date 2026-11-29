@@ -17,6 +17,25 @@
     "eventUrl": "https://gdg.community.dev/events/details/google-gdg-skopje-presents-devfest-skopje-2026-1/"
   },
   {
+    "id": "devfest-skopje-vibe-lounge-2026",
+    "date": "2026-11-28",
+    "event": "DevFest Skopje 2026 — The Vibe Lounge",
+    "city": "Skopje, North Macedonia",
+    "talk": "The Vibe Lounge: AI App Building Jury & Mentor",
+    "format": "mentor-judge",
+    "photos": [],
+    "description": "Served as a judge and technical mentor at The Vibe Lounge during DevFest Skopje 2026, an interactive build-and-pitch track enabling participants—from students and founders to engineers—to turn ideas into working apps in a single day using Google AI Studio and Gemini.\n\nEvaluated live finalist pitches on the main DevFest stage, scored prototypes across practicality, UX, and cloud readiness (including Firebase and Google Cloud Run integrations), and provided actionable feedback to help builders take their projects forward.",
+    "topics": [
+      "AI",
+      "Google AI Studio",
+      "Gemini",
+      "Firebase",
+      "Cloud Run",
+      "Mentor & Judge"
+    ],
+    "eventUrl": "https://devfestskopje.com/vibe-lounge"
+  },
+  {
     "id": "devfest-damanhour-2026",
     "date": "2026-11-21",
     "event": "Damanhour DevFest 2026",
@@ -190,12 +209,14 @@
     "event": "Build with AI Prishtina Hackathon 2026",
     "city": "Pristina, Kosovo",
     "talk": "Build with AI: Architecting Intelligent Systems",
+    "format": "mentor-judge",
     "photos": [],
-    "description": "Opening keynote and hands-on technical architecture mentoring at the two-day hybrid Build with AI Prishtina Hackathon hosted at Gjirafa.\n\nGuided developers, students, and startup teams on designing tool-using AI agents with Google ADK, integrating Gemini APIs cleanly, and shipping working cloud prototypes for the final demo showcase.",
+    "description": "Technical mentor and hackathon jury member at the two-day hybrid Build with AI Prishtina Hackathon hosted at Gjirafa, alongside opening remarks for participating builders.\n\nMentored developers, students, and startup teams on designing tool-using AI agents with Google ADK and Gemini APIs, and served on the jury evaluating final live demos and cloud prototypes.",
     "topics": [
       "Build with AI",
       "AI Agents",
       "Hackathon",
+      "Mentor & Judge",
       "Google Cloud"
     ],
     "eventUrl": "https://gdg.community.dev/events/details/google-gdg-prishtina-presents-build-with-ai-prishtina-from-ideas-to-impact/"
@@ -898,6 +919,23 @@
     "topics": [
       "Cloud Architecture",
       "Scaling",
+      "Google Cloud"
+    ],
+    "recordingUrl": "https://www.youtube.com/live/AuzxRNH1ONg?si=84efVjgsqy6HJkdN"
+  },
+  {
+    "id": "president-tech-award-jury-tashkent-2023",
+    "date": "2023-11-23",
+    "event": "President Tech Award Finals",
+    "city": "Tashkent, Uzbekistan",
+    "talk": "Startup Finals Jury Board & Technical Evaluation",
+    "format": "mentor-judge",
+    "photos": [],
+    "description": "Served on the technical jury board for the President Tech Award Finals in Tashkent, organized in collaboration with Google and IT Park Uzbekistan.\n\nEvaluated finalist startup teams pitching cloud-native products and AI solutions, assessing system architecture, scalability, cloud readiness, and engineering execution.",
+    "topics": [
+      "Startup Jury",
+      "Cloud Architecture",
+      "Mentor & Judge",
       "Google Cloud"
     ],
     "recordingUrl": "https://www.youtube.com/live/AuzxRNH1ONg?si=84efVjgsqy6HJkdN"

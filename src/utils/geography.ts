@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   computeGreatCircleArcPoints,
+  formatSessionTypeLabel,
   GLOBE_RADIUS,
   haversineDistanceKm,
   hydrateClientAtlas,
@@ -23,6 +24,7 @@ import {
 
 export {
   computeGreatCircleArcPoints,
+  formatSessionTypeLabel,
   GLOBE_RADIUS,
   haversineDistanceKm,
   hydrateClientAtlas,
@@ -49,6 +51,7 @@ export const SpeakingEventSchema = z.object({
   event: z.string().min(1),
   city: z.string().min(1),
   talk: z.string().min(1),
+  format: z.enum(['keynote', 'workshop', 'conference', 'mentor-judge']).optional(),
   photos: z.array(z.string()),
   description: z.string(),
   topics: z.array(z.string()).min(1),
@@ -74,9 +77,18 @@ export const VerifiedLocationSchema = z.object({
 });
 
 /**
- * Infers session format (keynote, workshop, conference) from authentic event metadata.
+ * Infers session format (keynote, workshop, conference, mentor-judge) from authentic event metadata.
  */
 export function inferSessionFormat(ev: RawSpeakingEvent): SessionFormatType {
+  if (ev.format) return ev.format;
+  const titleAndTopics = `${ev.talk} ${ev.topics.join(' ')}`.toLowerCase();
+  if (
+    titleAndTopics.includes('mentor') ||
+    titleAndTopics.includes('judge') ||
+    titleAndTopics.includes('jury')
+  ) {
+    return 'mentor-judge';
+  }
   const combined = `${ev.talk} ${ev.event} ${ev.description} ${ev.topics.join(' ')}`.toLowerCase();
   if (combined.includes('keynote')) return 'keynote';
   if (
@@ -184,6 +196,7 @@ export function buildSpeakingAtlas(
   let keynotesCount = 0;
   let workshopsCount = 0;
   let conferencesCount = 0;
+  let mentorJudgeCount = 0;
   let onlineTalks = 0;
   let physicalTalks = 0;
 
@@ -197,6 +210,7 @@ export function buildSpeakingAtlas(
 
     if (sessionType === 'keynote') keynotesCount += 1;
     else if (sessionType === 'workshop') workshopsCount += 1;
+    else if (sessionType === 'mentor-judge') mentorJudgeCount += 1;
     else conferencesCount += 1;
 
     if (isOnline) {
@@ -519,6 +533,7 @@ export function buildSpeakingAtlas(
       keynotesCount,
       workshopsCount,
       conferencesCount,
+      mentorJudgeCount,
     },
     events: enrichedEvents,
     cities,

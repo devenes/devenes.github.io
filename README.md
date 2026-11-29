@@ -31,7 +31,7 @@ The website combines an interactive 3D WebGL Earth globe with a structured multi
 ├── README.md                       # Site documentation & maintenance guide
 │
 ├── data/
-│   ├── events.json                 # Authoritative speaking event database (66 talks)
+│   ├── events.json                 # Authoritative speaking event database (68 events)
 │   ├── locations.json              # Verified city coordinates, country codes & regional notes (32 physical cities)
 │   └── land.json                   # Public-domain Natural Earth 110m vector land geometry
 │
@@ -121,7 +121,7 @@ All speaking history is maintained in [`data/events.json`](data/events.json):
 
 ### Syncing Events from Advocu
 
-To check for new `public-speaking` or `workshop` activities from the Advocu Personal API without exposing credentials:
+To check for new `public-speaking`, `workshop`, or `mentoring` activities from the Advocu Personal API without exposing credentials:
 
 1. Copy `.env.example` to `.env` (already ignored by `.gitignore`) and set `ADVOCU_API_TOKEN`:
    ```bash

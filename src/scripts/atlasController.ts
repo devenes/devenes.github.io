@@ -1,8 +1,9 @@
-import type {
-  CityDestination,
-  EnrichedSpeakingEvent,
-  SpeakingAtlasData,
-  TopicCategoryId,
+import {
+  formatSessionTypeLabel,
+  type CityDestination,
+  type EnrichedSpeakingEvent,
+  type SpeakingAtlasData,
+  type TopicCategoryId,
 } from '../utils/atlasClient';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 import { initCopyButtons } from './copyButton';
@@ -386,12 +387,7 @@ export class SpeakingAtlasController {
     if (eventsListEl) {
       eventsListEl.innerHTML = city.events
         .map((ev) => {
-          const formatLabel =
-            ev.sessionType === 'keynote'
-              ? 'Keynote'
-              : ev.sessionType === 'workshop'
-                ? 'Workshop'
-                : 'Talk';
+          const formatLabel = formatSessionTypeLabel(ev.sessionType, 'short');
           return `
           <button
             type="button"
@@ -674,7 +670,7 @@ export class SpeakingAtlasController {
     const inspectCityBtn = document.getElementById('drawer-inspect-city-btn');
     const connectedEl = document.getElementById('drawer-connected');
 
-    if (typeEl) typeEl.textContent = ev.sessionType;
+    if (typeEl) typeEl.textContent = formatSessionTypeLabel(ev.sessionType, 'full');
     if (dateEl) dateEl.textContent = formatSignalDate(ev.date);
     if (locEl) locEl.textContent = `${ev.flag} ${ev.city}`;
     if (coordsEl) {

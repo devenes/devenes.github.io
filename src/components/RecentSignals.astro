@@ -1,5 +1,5 @@
 ---
-import type { SpeakingAtlasData } from '../utils/geography';
+import { formatSessionTypeLabel, type SpeakingAtlasData } from '../utils/geography';
 import { formatSignalDate, withBase } from '../utils/paths';
 
 interface Props {
@@ -132,12 +132,7 @@ const isHome = variant === 'home';
       {
         events.map((ev) => {
           const hasAuthenticPhoto = Array.isArray(ev.photos) && ev.photos.length > 0;
-          const formatLabel =
-            ev.sessionType === 'keynote'
-              ? 'Keynote'
-              : ev.sessionType === 'workshop'
-                ? 'Workshop'
-                : 'Talk';
+          const formatLabel = formatSessionTypeLabel(ev.sessionType, 'short');
           return (
             <article
               data-timeline-card
@@ -170,9 +165,11 @@ const isHome = variant === 'home';
                   </span>
                   <span
                     class={`shrink-0 font-medium ${
-                      ev.sessionType === 'keynote' || ev.sessionType === 'workshop'
-                        ? 'text-[#E2A84B]'
-                        : 'text-[#9C978C]'
+                      ev.sessionType === 'mentor-judge'
+                        ? 'text-sky-300'
+                        : ev.sessionType === 'keynote' || ev.sessionType === 'workshop'
+                          ? 'text-[#E2A84B]'
+                          : 'text-[#9C978C]'
                     }`}
                   >
                     {formatLabel}

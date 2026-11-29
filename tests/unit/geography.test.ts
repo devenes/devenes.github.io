@@ -15,12 +15,22 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
   it('computes exact metrics from authoritative data/events.json and data/locations.json', () => {
     const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
 
-    expect(atlas.metrics.totalTalks).toBe(66);
-    expect(atlas.metrics.physicalTalks).toBe(55);
+    expect(atlas.metrics.totalTalks).toBe(68);
+    expect(atlas.metrics.physicalTalks).toBe(57);
     expect(atlas.metrics.onlineTalks).toBe(11);
     expect(atlas.metrics.uniqueCountries).toBe(14);
     expect(atlas.metrics.uniqueCities).toBe(32);
+    expect(atlas.metrics.mentorJudgeCount).toBe(3);
     expect(atlas.unverifiedLocations).toHaveLength(0);
+
+    const vibeLounge = atlas.events.find((e) => e.id === 'devfest-skopje-vibe-lounge-2026');
+    expect(vibeLounge?.sessionType).toBe('mentor-judge');
+    const prishtina = atlas.events.find((e) => e.id === 'build-with-ai-prishtina-hackathon-2026');
+    expect(prishtina?.sessionType).toBe('mentor-judge');
+    const tashkentJury = atlas.events.find((e) => e.id === 'president-tech-award-jury-tashkent-2023');
+    expect(tashkentJury?.sessionType).toBe('mentor-judge');
+    const caucasusKeynote = atlas.events.find((e) => e.id === 'build-with-ai-hackathon-caucasus-2024');
+    expect(caucasusKeynote?.sessionType).toBe('keynote');
   });
 
   it('aggregates multiple appearances in the same city into a single CityDestination without duplicating markers', () => {
@@ -125,7 +135,7 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
 
     const hydrated = hydrateClientAtlas(slimPayload);
     expect(hydrated.metrics).toEqual(fullAtlas.metrics);
-    expect(hydrated.events).toHaveLength(66);
+    expect(hydrated.events).toHaveLength(68);
     expect(hydrated.cities).toHaveLength(32);
 
     const istanbul = hydrated.cities.find((c) => c.id === 'istanbul-tr');
