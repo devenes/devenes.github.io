@@ -605,16 +605,16 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     audienceLevels: 'All Levels',
     abstract: [
       'Ask today’s standard AI “How do I find the cheapest flight to Tokyo?” and it will happily write a polished 500-word travel guide. Ask it “Great—book that ticket for me,” and it stops cold. While modern language models excel at writing essays, summarizing documents, and generating code, they remain trapped in one-shot conversations, bounded by static training data and unable to act on the real world.',
-      'In this presentation and live architectural walkthrough, we unpack how engineers give AI models “hands and eyes”—evolving from simple prompts to autonomous systems that think, plan, and act. Accessible to everyone at the start and packed with architectural depth for builders, the session traces the five stages of modern AI systems: Prompt → RAG → Tools → Reasoning Loops → Multi-Agent Collaboration. Through live stage demos with Google AI Studio, Gemini, and Google’s open-source Agent Development Kit (ADK), attendees see how agents inspect live external data, execute multi-step reasoning, and run reliably in the cloud—with no laptop or coding setup required.',
+      'In this presentation and architectural walkthrough, we unpack how engineers give AI models “hands and eyes”—evolving from simple prompts to autonomous systems that think, plan, and act. Accessible to everyone at the start and packed with architectural depth for builders, the session traces the five stages of modern AI systems: Prompt → RAG → Tools → Reasoning Loops → Multi-Agent Collaboration. Through concrete examples powered by Google AI Studio, Gemini, and Google’s open-source Agent Development Kit (ADK), attendees see how agents access external data, execute multi-step reasoning, and run reliably in the cloud.',
     ],
     keyTakeaways: [
       'Understand the three fundamental limits of standalone LLMs—static knowledge, one-shot interaction, and lack of execution—and how agentic architectures overcome them.',
       'Follow the five-stage progression from basic chatbots and RAG to tool-using, multi-step reasoning systems and multi-agent collaboration.',
-      'Get a live, behind-the-scenes look at how Google AI Studio and Google ADK connect Gemini models to real-world tools, APIs, and execution traces.',
+      'Explore a behind-the-scenes architectural breakdown of how Google AI Studio and Google ADK connect Gemini models to real-world tools, APIs, and execution traces.',
     ],
     whoShouldAttend: [
       'Conference and DevFest audiences across all experience levels curious about how chatbots evolve into autonomous AI agents.',
-      'Software engineers, product builders, and technical leads exploring Gemini, Google AI Studio, and Google ADK through live demos.',
+      'Software engineers, product builders, and technical leads exploring Gemini, Google AI Studio, and Google ADK from mental model to architecture.',
     ],
     topics: [
       'AI Agents',
@@ -637,12 +637,12 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     audienceLevels: 'All Levels',
     abstract: [
       'In any successful company, you would never ask one person to run accounting, conduct market research, coordinate logistics, and handle customer support all at once—because overloading a single generalist makes mistakes inevitable. Yet when teams start building with AI, they make that exact mistake: cramming every rule, instruction, and edge case into one giant prompt and watching it break under real-world complexity.',
-      'This talk explores how to transform AI from a single overworked assistant into a coordinated team of specialized digital agents built around three timeless principles: Modularity, Specialization, and Collaboration. Using clear architectural diagrams, a practical “When should you skip agents?” decision framework, and a live stage demo built with Gemini and Google’s Agent Development Kit (ADK), we show how an Orchestrator Agent delegates work to focused researchers, planners, and tool operators to verify external facts and achieve multi-step goals.',
+      'This talk explores how to transform AI from a single overworked assistant into a coordinated team of specialized digital agents built around three timeless principles: Modularity, Specialization, and Collaboration. Using clear architectural diagrams, a practical “When should you skip agents?” decision framework, and concrete workflow patterns built around Gemini and Google’s Agent Development Kit (ADK), we walk through how an Orchestrator Agent delegates work to focused researchers, planners, and tool operators to verify external facts and achieve multi-step goals.',
     ],
     keyTakeaways: [
       'Learn why monolithic prompts fail under real-world complexity and how modularity, specialization, and orchestration fix them.',
       'Discover when you actually need a multi-agent architecture—and when a simpler prompt or RAG pipeline is the faster, smarter choice.',
-      'Watch a live multi-agent workflow coordinate external tools, cross-check information, and complete a multi-step goal on stage.',
+      'Walk through an end-to-end multi-agent workflow showing how specialist agents coordinate external tools, verify external data, and complete multi-step goals.',
     ],
     whoShouldAttend: [
       'Founders, product leaders, and engineering managers spotting practical automation patterns for specialized AI workflows.',
@@ -669,13 +669,13 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     participation: 'In-person, Virtual',
     audienceLevels: 'Beginner, Intermediate',
     abstract: [
-      'Getting an AI idea working in a browser takes three minutes. The real challenge is turning that fragile prototype into a production system—one that connects to live maps and external APIs, catches and recovers from its own mistakes, and scales reliably for thousands of concurrent users.',
-      'Fortunately, builders no longer have to choose between zero-setup playgrounds and heavy backend boilerplate. In this live-demo talk (with no laptop or local setup required for attendees), we bridge rapid prototyping and cloud architecture on a single real-world problem. First, we test multimodal reasoning live in Google AI Studio with zero infrastructure setup. Next, we step up one level of abstraction into Google’s Agent Development Kit (ADK) and Cloud Run—showing how developers attach reusable skills, wire live APIs, inspect step-by-step reasoning loops, and ship a production-ready agent.',
+      'Getting an AI idea working in a browser takes three minutes. The real challenge is turning that fragile prototype into a production system—one that connects to real-time maps and external APIs, catches and recovers from its own mistakes, and scales reliably for thousands of concurrent users.',
+      'Fortunately, builders no longer have to choose between zero-setup playgrounds and heavy backend boilerplate. In this technical talk, we bridge rapid prototyping and cloud architecture using a single real-world scenario. First, we examine how builders explore multimodal reasoning and iterate quickly in Google AI Studio without infrastructure overhead. Next, we step up one level of abstraction into Google’s Agent Development Kit (ADK) and Cloud Run—walking through how developers attach reusable skills, connect external APIs, inspect step-by-step reasoning loops, and ship a production-ready agent.',
     ],
     keyTakeaways: [
-      'See how Google AI Studio accelerates rapid prototyping, multimodal testing, and clean code handoff without infrastructure setup.',
-      'Understand the architectural leap from prompt experimentation to structured, tool-using agents with observable reasoning loops in Google ADK.',
-      'Gain an end-to-end blueprint for taking an AI idea from a personal browser prototype to a scalable service on Google Cloud and Cloud Run.',
+      'Understand how Google AI Studio accelerates rapid prototyping, multimodal testing, and clean code handoff without infrastructure setup.',
+      'Follow the architectural leap from prompt experimentation to structured, tool-using agents with observable reasoning loops in Google ADK.',
+      'Gain an end-to-end blueprint for taking an AI idea from an early browser prototype to a scalable service on Google Cloud and Cloud Run.',
     ],
     whoShouldAttend: [
       'Students, hackathon builders, and developers asking “How do I take my AI prototype into real production?”',
