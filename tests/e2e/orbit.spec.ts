@@ -469,25 +469,37 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page).toHaveURL(/\/sessions\/?$/);
     await expect(page.locator('body')).toHaveAttribute('data-copy-ready', 'true');
 
-    // Verify all 20 session proposal cards are rendered and visible initially
+    // Verify all 21 session proposal cards are rendered and visible initially
     const visibleCards = page.locator('[data-session-card]:not([hidden])');
-    await expect(visibleCards).toHaveCount(20);
-    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 20 of 20');
+    await expect(visibleCards).toHaveCount(21);
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 21 of 21');
     await expect(
       page.getByTestId('session-card-from-ai-agents-to-ai-at-scale-gke')
     ).toContainText('From AI Agents to AI at Scale with GKE');
+    await expect(visibleCards.nth(10)).toHaveAttribute(
+      'id',
+      'global-tech-careers-beyond-the-hoodie'
+    );
 
     // Filter by AI Agents track chip -> 7 proposals
     await page.getByTestId('track-chip-ai-agents').click();
     await expect(visibleCards).toHaveCount(7);
-    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 7 of 20');
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 7 of 21');
+
+    // Filter by Tech Careers & Community track chip -> 1 proposal
+    await page.getByTestId('track-chip-tech-careers').click();
+    await expect(visibleCards).toHaveCount(1);
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 1 of 21');
+    await expect(
+      page.getByTestId('session-card-global-tech-careers-beyond-the-hoodie')
+    ).toContainText('Global Tech Careers: Beyond the Hoodie');
 
     // Reset back to All tracks and filter by Workshop format -> 4 hands-on workshops
     await page.locator('[data-track-filter="all"]').click();
-    await expect(visibleCards).toHaveCount(20);
+    await expect(visibleCards).toHaveCount(21);
     await page.getByTestId('session-format-select').selectOption('Workshop');
     await expect(visibleCards).toHaveCount(4);
-    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 4 of 20');
+    await expect(page.getByTestId('sessions-visible-count')).toHaveText('Showing 4 of 21');
 
     // Search for "Cloud Service Mesh" within Workshops -> 1 card
     await page.getByTestId('session-search-input').fill('Cloud Service Mesh');
@@ -498,7 +510,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.getByTestId('session-search-input').fill('nonexistent-xyz-topic');
     await expect(visibleCards).toHaveCount(0);
     await page.locator('#sessions-reset-filters-btn').click();
-    await expect(visibleCards).toHaveCount(20);
+    await expect(visibleCards).toHaveCount(21);
 
     // Expand all outlines and collapse all outlines
     const toggleAllBtn = page.getByTestId('toggle-all-outlines-btn');
@@ -506,7 +518,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await toggleAllBtn.click();
     await expect(toggleAllBtn).toHaveAttribute('aria-expanded', 'true');
     const openDetails = page.locator('details.session-details[open]');
-    await expect(openDetails).toHaveCount(20);
+    await expect(openDetails).toHaveCount(21);
     await toggleAllBtn.click();
     await expect(toggleAllBtn).toHaveAttribute('aria-expanded', 'false');
     await expect(openDetails).toHaveCount(0);
@@ -694,6 +706,19 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     // Verify back link returns cleanly to /sessions/ catalog
     await page.getByTestId('back-to-sessions-link').click();
     await expect(page).toHaveURL(/\/sessions\/?$/);
+
+    // Verify standalone Global Tech Careers page renders Short Version copy section cleanly
+    await page.goto('/sessions/global-tech-careers-beyond-the-hoodie/');
+    await expect(page.locator('body')).toHaveAttribute('data-copy-ready', 'true');
+    await expect(page.getByTestId('session-detail-title')).toHaveText(
+      'Global Tech Careers: Beyond the Hoodie'
+    );
+    const detailShortBtn = page.getByTestId('detail-copy-short-version-btn');
+    await detailShortBtn.click();
+    await expect(detailShortBtn).toHaveAttribute('data-copied', '');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+      'Think a career in tech only means coding alone in a black hoodie?'
+    );
 
     // Verify mobile responsiveness on standalone session page (320px single-row header, zero overflow)
     await page.setViewportSize({ width: 320, height: 700 });

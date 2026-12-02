@@ -3,7 +3,8 @@ export type SessionTrackId =
   | 'ai-agents'
   | 'mlops-serving'
   | 'genai-serverless'
-  | 'cloud-sre';
+  | 'cloud-sre'
+  | 'tech-careers';
 
 export type SessionFormatKind = 'Talk' | 'Workshop' | 'Keynote';
 
@@ -18,6 +19,7 @@ export interface SessionProposal {
   audienceLevels: string;
   featuredOnKit?: boolean;
   abstract: string[];
+  shortVersion?: string;
   keyTakeaways: string[];
   whoShouldAttend: string[];
   prerequisites?: string;
@@ -30,6 +32,7 @@ export const SESSION_TRACKS: Array<{ id: SessionTrackId; label: string }> = [
   { id: 'mlops-serving', label: 'MLOps & Model Serving' },
   { id: 'genai-serverless', label: 'GenAI & Serverless' },
   { id: 'cloud-sre', label: 'Cloud Architecture & SRE' },
+  { id: 'tech-careers', label: 'Tech Careers & Community' },
 ];
 
 export const SESSION_PROPOSALS: SessionProposal[] = [
@@ -373,6 +376,46 @@ export const SESSION_PROPOSALS: SessionProposal[] = [
     ],
   },
   {
+    id: 'global-tech-careers-beyond-the-hoodie',
+    title: 'Global Tech Careers: Beyond the Hoodie',
+    trackId: 'tech-careers',
+    trackLabel: 'Tech Careers & Community',
+    formats: ['Talk'],
+    durationLabel: '40–50 min',
+    participation: 'In-person, Virtual',
+    audienceLevels: 'All Levels',
+    abstract: [
+      'Forget the cliché of a lone programmer sitting in a dark room staring at green lines of code at 2 AM. Modern technology is one of the biggest, most creative team sports in the world, and there is far more room in it than most students realize. In this energetic, interactive session, we pull back the curtain on how global tech teams really work and how you can build an international career from right where you are today.',
+      'First, we break the IT stereotype—exploring why tech is an entire ecosystem rather than a single job title, and what actually happens behind the scenes of everyday apps like Spotify, Uber, Instagram, and Netflix. From there, we map out the 5 Tech Career Clusters in clear, jargon-free terms: Product Building (UI/UX, Frontend, Backend, Mobile), Data & AI, Cloud & Security, Product & Management, and QA & Reliability, so you can discover where your natural strengths fit best.',
+      'We then bring those roles to life through a Live Team Challenge—an interactive game built around real-world app crises where participants decide which roles step in to save the day—before closing with a practical Global Student Roadmap on using English as a career multiplier, building a portfolio that stands out more than grades, tapping into tech communities, and staying relevant in the AI era. Whether you love writing code, designing experiences, spotting patterns in data, or organizing teams, you will walk away with a clear map, concrete next steps, and dedicated time for live Q&A.',
+    ],
+    shortVersion:
+      'Think a career in tech only means coding alone in a black hoodie? Think again! Join Global Tech Careers: Beyond the Hoodie for a fast-paced, behind-the-scenes look at the teams powering apps like Spotify, Uber, and Netflix. We will unpack the 5 major career paths in tech (from UI/UX and Product Management to Data, AI, Cloud, and QA), play a live problem-solving game, and share a practical roadmap for landing international opportunities in the AI era. Bring your questions and let’s find your place in global tech!',
+    keyTakeaways: [
+      'Breaking the IT Stereotype: See why modern tech is a collaborative ecosystem—not a lone coder in a dark room—by looking behind the scenes of everyday apps like Spotify, Uber, Instagram, and Netflix.',
+      'The 5 Tech Career Clusters: Get a clear, jargon-free map across Product Building (UI/UX, Frontend, Backend, Mobile), Data & AI, Cloud & Security, Product & Management, and QA & Reliability.',
+      'Live Team Challenge: Step into real-world app crisis scenarios in an interactive audience game to decide which engineering and product roles save the day.',
+      'Your Global Student Roadmap: Learn practical strategies for using English as a career multiplier, building a portfolio that outshines grades, tapping into tech communities, and staying relevant in the AI era.',
+    ],
+    whoShouldAttend: [
+      'University students, recent graduates, and early-career builders exploring where their natural strengths fit in the global tech ecosystem.',
+      'Student developer clubs (such as GDG on Campus), hackathon participants, and career switchers looking beyond traditional coding stereotypes.',
+      'Anyone curious about how product, design, data, AI, cloud, security, and reliability teams collaborate on international products.',
+    ],
+    prerequisites:
+      'No prior coding experience or laptop required—bring your curiosity and questions for the live Q&A.',
+    topics: [
+      'Global Tech Careers',
+      'Student Roadmap',
+      'Product & UI/UX',
+      'Data & AI',
+      'Cloud & Security',
+      'QA & Reliability',
+      'Tech Communities',
+      'Interactive Session',
+    ],
+  },
+  {
     id: 'architecting-scalable-mlops-gke',
     title: 'Architecting Scalable MLOps Platforms on Google Kubernetes Engine',
     trackId: 'mlops-serving',
@@ -709,6 +752,10 @@ export function formatProposalCopyPayload(session: SessionProposal): string {
     'Who Should Attend:',
     ...session.whoShouldAttend.map((w) => `- ${w}`),
   ];
+
+  if (session.shortVersion) {
+    lines.push('', 'Short Version (Posters, Telegram & Announcements):', session.shortVersion);
+  }
 
   if (session.prerequisites) {
     lines.push('', `Prerequisites: ${session.prerequisites}`);

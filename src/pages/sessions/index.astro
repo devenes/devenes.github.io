@@ -251,9 +251,9 @@ const jsonLd = {
         </h1>
         <p class="max-w-[66ch] text-sm sm:text-[0.9375rem] leading-[1.65] text-[#C6C2B8]">
           Current ready-to-deliver sessions on Google Kubernetes Engine, autonomous AI agents with
-          ADK &amp; MCP, MLOps platforms, serverless GPUs, and AI systems reliability. Any talk or
-          lab can be tailored to a 25-minute track slot, a 45-minute technical deep dive, or a
-          90–120 minute hands-on workshop.
+          ADK &amp; MCP, MLOps platforms, serverless GPUs, AI systems reliability, and global tech
+          careers. Any talk or lab can be tailored to a 25-minute track slot, a 45-minute technical
+          deep dive, or a 90–120 minute hands-on workshop.
         </p>
 
         <!-- Summary Ledger + Cross-Link to Speaker Bio -->
@@ -299,7 +299,7 @@ const jsonLd = {
               id="session-search-input"
               data-testid="session-search-input"
               type="search"
-              placeholder="Search GKE, ADK, MCP, Cloud Run, vLLM, Istio, SRE…"
+              placeholder="Search GKE, ADK, MCP, Cloud Run, vLLM, Istio, SRE, Careers…"
               class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs sm:text-sm text-[#F4F1EA] placeholder:text-[#6E6A61] focus:border-[#E2A84B]"
             />
           </div>
@@ -334,7 +334,7 @@ const jsonLd = {
 
         <!-- Track Filter Chips + Expand/Collapse Outlines -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by technical track">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by session track">
             <button
               type="button"
               data-track-filter="all"
@@ -402,6 +402,7 @@ const jsonLd = {
               session.audienceLevels,
               session.participation,
               ...session.abstract,
+              ...(session.shortVersion ? [session.shortVersion] : []),
               ...session.keyTakeaways,
               ...session.topics,
             ]
@@ -410,6 +411,7 @@ const jsonLd = {
 
             const titleId = `title-${session.id}`;
             const abstractId = `abstract-${session.id}`;
+            const shortVersionId = `short-version-${session.id}`;
             const fullPayloadId = `proposal-${session.id}`;
             const shareUrlId = `share-url-${session.id}`;
             const isVirtualCapable = session.participation.includes('Virtual');
@@ -530,6 +532,27 @@ const jsonLd = {
                           </div>
                         )}
                       </div>
+                      {session.shortVersion && (
+                        <div class="pt-3 border-t border-[#F4F1EA]/10 space-y-2 md:col-span-2">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="font-semibold text-[#E2A84B]">
+                              Short Version (Posters, Telegram &amp; Announcements)
+                            </div>
+                            <CopyButton
+                              targetId={shortVersionId}
+                              label="Copy short version"
+                              testId={`copy-short-version-${session.id}`}
+                            />
+                          </div>
+                          <p
+                            id={shortVersionId}
+                            data-copy-value={session.shortVersion}
+                            class="text-[#E6E2D8] leading-[1.65]"
+                          >
+                            {session.shortVersion}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   </details>
                 </div>

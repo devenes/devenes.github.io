@@ -6,8 +6,9 @@ import {
 } from '../../src/data/sessionCatalog';
 
 describe('Conference Session Proposals Catalog', () => {
-  it('maintains unique slugs, valid tracks, and complete abstracts across all 20 proposals', () => {
-    expect(SESSION_PROPOSALS).toHaveLength(20);
+  it('maintains unique slugs, valid tracks, and complete abstracts across all 21 proposals', () => {
+    expect(SESSION_PROPOSALS).toHaveLength(21);
+    expect(SESSION_PROPOSALS[10].id).toBe('global-tech-careers-beyond-the-hoodie');
 
     const ids = new Set<string>();
     const titles = new Set<string>();
@@ -42,5 +43,13 @@ describe('Conference Session Proposals Catalog', () => {
     expect(payload).toContain('Key Takeaways:');
     expect(payload).toContain('Who Should Attend:');
     expect(payload).toContain(`Topics: ${sample.topics.join(', ')}`);
+
+    const careerSession = SESSION_PROPOSALS.find(
+      (s) => s.id === 'global-tech-careers-beyond-the-hoodie'
+    );
+    expect(careerSession).toBeDefined();
+    const careerPayload = formatProposalCopyPayload(careerSession!);
+    expect(careerPayload).toContain('Short Version (Posters, Telegram & Announcements):');
+    expect(careerPayload).toContain(careerSession!.shortVersion!);
   });
 });
