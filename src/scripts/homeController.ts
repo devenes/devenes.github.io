@@ -4,6 +4,7 @@ import {
   type SpeakingAtlasData,
   type TopicCategoryId,
 } from '../utils/atlasClient';
+import { trackUmamiEvent } from '../utils/analytics';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 import { AmbientGlobeBackground } from './ambientGlobe';
 import { initCopyButtons } from './copyButton';
@@ -237,7 +238,7 @@ export class HomePageController {
     nextBtn?.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
   }
 
-  public openEventDrawer(eventId: string): void {
+  public openEventDrawer(eventId: string, source?: string): void {
     const ev = this.atlas.events.find((e) => e.id === eventId);
     if (!ev) return;
 
@@ -248,6 +249,14 @@ export class HomePageController {
     const drawer = document.getElementById('signal-drawer') as HTMLDialogElement | null;
     this.openDialogElement(drawer, false);
     this.setUrlHash(ev.id);
+
+    if (source) {
+      trackUmamiEvent('Talk: Open Details', {
+        talk: ev.id,
+        city: ev.cityName,
+        source,
+      });
+    }
   }
 
   private populateEventDrawerDOM(ev: EnrichedSpeakingEvent): void {
@@ -306,24 +315,25 @@ export class HomePageController {
 
     if (linksEl) {
       const linkItems: string[] = [];
+      const safeEventId = escapeHtml(ev.id);
       if (ev.eventUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors">Event page ↗</a>`
+          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="event" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors">Event page ↗</a>`
         );
       }
       if (ev.slidesUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Slides ↗</a>`
+          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="slides" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Slides ↗</a>`
         );
       }
       if (ev.recordingUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Recording ↗</a>`
+          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="recording" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Recording ↗</a>`
         );
       }
       if (ev.linkedinUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">LinkedIn post ↗</a>`
+          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="linkedin" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">LinkedIn post ↗</a>`
         );
       }
       linksEl.innerHTML = linkItems.join('');
@@ -373,7 +383,7 @@ export class HomePageController {
         .forEach((btn) => {
           btn.addEventListener('click', () => {
             const targetId = btn.dataset.connectedEvent;
-            if (targetId) this.openEventDrawer(targetId);
+            if (targetId) this.openEventDrawer(targetId, 'related');
           });
         });
     }
@@ -389,7 +399,7 @@ export class HomePageController {
     this.setUrlHash(null);
   }
 
-  public openArchive(options?: { cityId?: string; topicId?: string }): void {
+  public openArchive(options?: { cityId?: string; topicId?: string; source?: string }): void {
     this.closeEventDrawerInternal();
     this.closeAboutModalInternal();
 
@@ -433,6 +443,14 @@ export class HomePageController {
     this.setActiveNavLink('talks');
     this.setUrlHash('talks');
 
+    if (options?.source) {
+      trackUmamiEvent('Archive: Open', {
+        source: options.source,
+        page: 'home',
+        ...(options.cityId ? { city: options.cityId } : {}),
+      });
+    }
+
     searchInput?.focus();
   }
 
@@ -462,13 +480,17 @@ export class HomePageController {
     this.clearModalHashIfMatches(['talks', 'archive']);
   }
 
-  public openAboutModal(): void {
+  public openAboutModal(source?: string): void {
     this.closeEventDrawerInternal();
     this.closeArchiveInternal();
     const modal = document.getElementById('about-modal') as HTMLDialogElement | null;
     this.openDialogElement(modal, false);
     this.setActiveNavLink('about');
     this.setUrlHash('about');
+
+    if (source) {
+      trackUmamiEvent('About: Open', { source, page: 'home' });
+    }
   }
 
   public closeAboutModal(): void {
@@ -674,6 +696,7 @@ export class HomePageController {
       btn.addEventListener('click', () => {
         const yr = btn.dataset.year ?? 'all';
         this.selectYear(yr);
+        trackUmamiEvent('Filter: Year', { year: yr, page: 'home' });
       });
     });
 
@@ -699,7 +722,7 @@ export class HomePageController {
       .forEach((btn) => {
         btn.addEventListener('click', () => {
           const cityId = btn.dataset.cityId;
-          this.openArchive(cityId ? { cityId } : undefined);
+          this.openArchive({ ...(cityId ? { cityId } : {}), source: 'city-card' });
         });
       });
 
@@ -710,12 +733,12 @@ export class HomePageController {
         if (card.tagName === 'BUTTON') {
           card.addEventListener('click', () => {
             const evId = card.dataset.eventId;
-            if (evId) this.openEventDrawer(evId);
+            if (evId) this.openEventDrawer(evId, 'timeline');
           });
         } else {
           this.bindAccessibleButtonRow(card, () => {
             const evId = card.dataset.eventId;
-            if (evId) this.openEventDrawer(evId);
+            if (evId) this.openEventDrawer(evId, 'timeline');
           });
         }
       });
@@ -754,7 +777,7 @@ export class HomePageController {
         if (!this.isPlainLeftClick(e)) return;
         e.preventDefault();
         const topicId = el.dataset.topicId;
-        this.openArchive(topicId ? { topicId } : undefined);
+        this.openArchive({ ...(topicId ? { topicId } : {}), source: 'trigger' });
       });
     });
     document.querySelectorAll<HTMLElement>('[data-action="close-archive"]').forEach((el) => {
@@ -769,7 +792,7 @@ export class HomePageController {
       el.addEventListener('click', (e) => {
         if (!this.isPlainLeftClick(e)) return;
         e.preventDefault();
-        this.openAboutModal();
+        this.openAboutModal('trigger');
       });
     });
     document.querySelectorAll<HTMLElement>('[data-action="close-about"]').forEach((el) => {
@@ -847,7 +870,7 @@ export class HomePageController {
     document.querySelectorAll<HTMLElement>('[data-archive-row]').forEach((row) => {
       this.bindAccessibleButtonRow(row, () => {
         const evId = row.dataset.eventId;
-        if (evId) this.openEventDrawer(evId);
+        if (evId) this.openEventDrawer(evId, 'archive');
       });
     });
 
@@ -862,7 +885,7 @@ export class HomePageController {
         if (this.isDialogOpen('archive-matrix-modal')) {
           this.closeArchive();
         } else {
-          this.openArchive();
+          this.openArchive({ source: 'shortcut' });
         }
         return;
       }
@@ -877,7 +900,7 @@ export class HomePageController {
             activeEl.isContentEditable);
         if (!isEditable) {
           e.preventDefault();
-          this.openArchive();
+          this.openArchive({ source: 'shortcut' });
           return;
         }
       }

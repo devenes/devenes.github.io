@@ -731,4 +731,130 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     );
     expect(detailOverflow).toBe(false);
   });
+
+  test('11. Umami Cloud Cookieless Analytics Across All Routes & Safe Event Instrumentation', async ({
+    page,
+  }) => {
+    const routes = [
+      '/',
+      '/map/',
+      '/sessions/',
+      '/sessions/from-ai-agents-to-ai-at-scale-gke/',
+      '/speaker/',
+    ];
+
+    for (const route of routes) {
+      await page.goto(route);
+
+      const umamiScripts = page.locator(
+        'head script[src="https://cloud.umami.is/script.js"]'
+      );
+      await expect(umamiScripts).toHaveCount(1);
+      await expect(umamiScripts).toHaveAttribute(
+        'data-website-id',
+        '8eaa5053-0b42-46dd-b582-fd6fd47691db'
+      );
+      await expect(umamiScripts).toHaveAttribute('data-domains', 'devenes.github.io');
+      await expect(umamiScripts).toHaveAttribute('fetchpriority', 'low');
+      await expect(page.locator('head meta[name="referrer"]')).toHaveAttribute(
+        'content',
+        'strict-origin-when-cross-origin'
+      );
+
+      // Verify all declarative data-umami-event attributes respect Umami's 50-char limit
+      // and never attach to same-tab anchors or <a download> links (preventing hijack bugs)
+      const eventAudit = await page.evaluate(() => {
+        const nodes = Array.from(document.querySelectorAll('[data-umami-event]'));
+        const invalidNames: string[] = [];
+        const unsafeAnchors: string[] = [];
+        for (const node of nodes) {
+          const name = (node.getAttribute('data-umami-event') || '').trim();
+          if (!name || name.length > 50) {
+            invalidNames.push(name);
+          }
+          if (node.tagName === 'A') {
+            const target = node.getAttribute('target');
+            const isDownload = node.hasAttribute('download');
+            if (isDownload || target !== '_blank') {
+              unsafeAnchors.push(node.getAttribute('href') || name);
+            }
+          }
+        }
+        return { count: nodes.length, invalidNames, unsafeAnchors };
+      });
+
+      expect(eventAudit.count, `Expected tracked elements on ${route}`).toBeGreaterThan(0);
+      expect(eventAudit.invalidNames).toEqual([]);
+      expect(eventAudit.unsafeAnchors).toEqual([]);
+    }
+
+    // Verify programmatic Umami tracking calls fire cleanly without interrupting UX
+    await page.addInitScript(() => {
+      const tracked: Array<{ name: string; data?: Record<string, unknown> }> = [];
+      (window as unknown as Record<string, unknown>).__trackedUmami = tracked;
+      (window as unknown as Record<string, unknown>).umami = {
+        track: (name: string, data?: Record<string, unknown>) => {
+          tracked.push({ name, data });
+        },
+      };
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByTestId('timeline-card-devfest-dubai-2026').click();
+    await page.keyboard.press('Escape');
+    await page.getByTestId('browse-all-talks-btn').click();
+    await page.keyboard.press('Escape');
+
+    const homeTracked = await page.evaluate(
+      () =>
+        (window as unknown as { __trackedUmami: Array<{ name: string; data?: Record<string, unknown> }> })
+          .__trackedUmami
+    );
+    expect(homeTracked).toContainEqual({
+      name: 'Talk: Open Details',
+      data: { talk: 'devfest-dubai-2026', city: 'Dubai', source: 'timeline' },
+    });
+    expect(homeTracked).toContainEqual({
+      name: 'Archive: Open',
+      data: { source: 'trigger', page: 'home' },
+    });
+
+    await page.goto('/map/');
+    await page.getByTestId('prominent-city-istanbul-tr').click();
+    const mapTracked = await page.evaluate(
+      () =>
+        (window as unknown as { __trackedUmami: Array<{ name: string; data?: Record<string, unknown> }> })
+          .__trackedUmami
+    );
+    expect(mapTracked).toContainEqual({
+      name: 'Map: Select City',
+      data: { city: 'istanbul-tr', country: 'Türkiye', source: 'pin' },
+    });
+
+    await page.goto('/sessions/');
+    await expect(
+      page.getByTestId('copy-proposal-gke-ai-infrastructure-next-gen')
+    ).toHaveAttribute('data-umami-event', 'Session: Copy Proposal');
+    await page.getByTestId('session-format-select').selectOption('Workshop');
+    const sessionsTracked = await page.evaluate(
+      () =>
+        (window as unknown as { __trackedUmami: Array<{ name: string; data?: Record<string, unknown> }> })
+          .__trackedUmami
+    );
+    expect(sessionsTracked).toContainEqual({
+      name: 'Session: Filter Format',
+      data: { format: 'Workshop' },
+    });
+
+    await page.goto('/speaker/');
+    await expect(page.getByTestId('copy-standard-bio-btn')).toHaveAttribute(
+      'data-umami-event',
+      'Speaker: Copy Bio'
+    );
+    await expect(page.getByTestId('download-photo-portrait-studio')).toHaveAttribute(
+      'data-umami-download',
+      'portrait-studio'
+    );
+  });
 });

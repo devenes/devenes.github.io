@@ -5,6 +5,7 @@ import {
   type SpeakingAtlasData,
   type TopicCategoryId,
 } from '../utils/atlasClient';
+import { trackUmamiEvent } from '../utils/analytics';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
 import { initCopyButtons } from './copyButton';
 import type { EarthGlobeController } from './earthGlobe';
@@ -243,7 +244,7 @@ export class SpeakingAtlasController {
     }
   }
 
-  public setViewMode(mode: AtlasViewMode): void {
+  public setViewMode(mode: AtlasViewMode, track = false): void {
     this.viewMode = mode;
 
     document.querySelectorAll<HTMLButtonElement>('[data-view-mode]').forEach((btn) => {
@@ -265,9 +266,13 @@ export class SpeakingAtlasController {
 
     this.syncBodyAttributes();
     this.globe.invalidatePanelRects();
+
+    if (track) {
+      trackUmamiEvent('Map: Switch Mode', { mode });
+    }
   }
 
-  public selectCity(cityId: string | null): void {
+  public selectCity(cityId: string | null, source?: string): void {
     if (!cityId) {
       this.selectedCityId = null;
       this.activeRegion = 'all';
@@ -310,15 +315,27 @@ export class SpeakingAtlasController {
       this.setUrlHash(city.id);
     }
     this.globe.invalidatePanelRects();
+
+    if (source) {
+      trackUmamiEvent('Map: Select City', {
+        city: city.id,
+        country: city.country,
+        source,
+      });
+    }
   }
 
-  public selectRegion(regionId: string): void {
+  public selectRegion(regionId: string, track = false): void {
     const nextRegion =
       this.activeRegion === regionId && regionId !== 'all' ? 'all' : regionId;
     this.activeRegion = nextRegion;
     this.syncRegionCards();
     this.globe.applyFilters({ region: nextRegion });
     this.syncBodyAttributes();
+
+    if (track) {
+      trackUmamiEvent('Map: Filter Region', { region: nextRegion });
+    }
   }
 
   private syncRegionCards(): void {
@@ -380,7 +397,7 @@ export class SpeakingAtlasController {
     if (archiveBtn) {
       archiveBtn.textContent = `View all talks in ${city.city} →`;
       archiveBtn.onclick = () => {
-        this.openArchive({ cityId: city.id });
+        this.openArchive({ cityId: city.id, source: 'city-panel' });
       };
     }
 
@@ -419,7 +436,7 @@ export class SpeakingAtlasController {
         .forEach((btn) => {
           btn.addEventListener('click', () => {
             const evId = btn.dataset.cityEventId;
-            if (evId) this.openEventDrawer(evId);
+            if (evId) this.openEventDrawer(evId, 'city-panel');
           });
         });
     }
@@ -512,7 +529,7 @@ export class SpeakingAtlasController {
     this.globe.invalidatePanelRects();
   }
 
-  public selectYear(year: string): void {
+  public selectYear(year: string, track = false): void {
     this.activeYear = year;
     this.globe.applyFilters({ year });
 
@@ -528,9 +545,13 @@ export class SpeakingAtlasController {
 
     this.filterTimelineStrip();
     this.syncBodyAttributes();
+
+    if (track) {
+      trackUmamiEvent('Filter: Year', { year, page: 'map' });
+    }
   }
 
-  public selectTopic(topic: TopicCategoryId | 'all'): void {
+  public selectTopic(topic: TopicCategoryId | 'all', track = false): void {
     const nextTopic =
       this.activeTopic === topic && topic !== 'all' ? 'all' : topic;
     this.activeTopic = nextTopic;
@@ -559,6 +580,10 @@ export class SpeakingAtlasController {
 
     this.filterTimelineStrip();
     this.syncBodyAttributes();
+
+    if (track) {
+      trackUmamiEvent('Map: Filter Topic', { topic: nextTopic });
+    }
   }
 
   private filterTimelineStrip(): void {
@@ -637,7 +662,7 @@ export class SpeakingAtlasController {
     nextBtn?.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
   }
 
-  public openEventDrawer(eventId: string): void {
+  public openEventDrawer(eventId: string, source?: string): void {
     const ev = this.atlas.events.find((e) => e.id === eventId);
     if (!ev) return;
 
@@ -653,6 +678,14 @@ export class SpeakingAtlasController {
     const drawer = document.getElementById('signal-drawer') as HTMLDialogElement | null;
     this.openDialogElement(drawer, false);
     this.setUrlHash(ev.id);
+
+    if (source) {
+      trackUmamiEvent('Talk: Open Details', {
+        talk: ev.id,
+        city: ev.cityName,
+        source,
+      });
+    }
   }
 
   private populateEventDrawerDOM(ev: EnrichedSpeakingEvent): void {
@@ -709,24 +742,25 @@ export class SpeakingAtlasController {
 
     if (linksEl) {
       const linkItems: string[] = [];
+      const safeEventId = escapeHtml(ev.id);
       if (ev.eventUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors">Event page ↗</a>`
+          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="event" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors">Event page ↗</a>`
         );
       }
       if (ev.slidesUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Slides ↗</a>`
+          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="slides" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Slides ↗</a>`
         );
       }
       if (ev.recordingUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Recording ↗</a>`
+          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="recording" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Recording ↗</a>`
         );
       }
       if (ev.linkedinUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">LinkedIn post ↗</a>`
+          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="linkedin" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">LinkedIn post ↗</a>`
         );
       }
       linksEl.innerHTML = linkItems.join('');
@@ -779,7 +813,7 @@ export class SpeakingAtlasController {
         .forEach((btn) => {
           btn.addEventListener('click', () => {
             const targetId = btn.dataset.connectedEvent;
-            if (targetId) this.openEventDrawer(targetId);
+            if (targetId) this.openEventDrawer(targetId, 'related');
           });
         });
     }
@@ -795,7 +829,7 @@ export class SpeakingAtlasController {
     this.setUrlHash(this.selectedCityId);
   }
 
-  public openArchive(options?: { cityId?: string; topicId?: string }): void {
+  public openArchive(options?: { cityId?: string; topicId?: string; source?: string }): void {
     this.closeEventDrawerInternal();
     this.closeAboutModalInternal();
 
@@ -839,6 +873,14 @@ export class SpeakingAtlasController {
     this.setActiveNavLink('talks');
     this.setUrlHash('talks');
 
+    if (options?.source) {
+      trackUmamiEvent('Archive: Open', {
+        source: options.source,
+        page: 'map',
+        ...(options.cityId ? { city: options.cityId } : {}),
+      });
+    }
+
     searchInput?.focus();
   }
 
@@ -868,13 +910,17 @@ export class SpeakingAtlasController {
     this.clearModalHashIfMatches(['talks', 'archive']);
   }
 
-  public openAboutModal(): void {
+  public openAboutModal(source?: string): void {
     this.closeEventDrawerInternal();
     this.closeArchiveInternal();
     const modal = document.getElementById('about-modal') as HTMLDialogElement | null;
     this.openDialogElement(modal, false);
     this.setActiveNavLink('about');
     this.setUrlHash('about');
+
+    if (source) {
+      trackUmamiEvent('About: Open', { source, page: 'map' });
+    }
   }
 
   public closeAboutModal(): void {
@@ -1049,7 +1095,7 @@ export class SpeakingAtlasController {
     viewModeButtons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const mode = (btn.dataset.viewMode ?? 'globe') as AtlasViewMode;
-        this.setViewMode(mode);
+        this.setViewMode(mode, true);
       });
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -1060,7 +1106,7 @@ export class SpeakingAtlasController {
           const nextBtn = viewModeButtons[nextIdx];
           nextBtn?.focus();
           const mode = (nextBtn?.dataset.viewMode ?? 'globe') as AtlasViewMode;
-          this.setViewMode(mode);
+          this.setViewMode(mode, true);
         }
       });
     });
@@ -1069,7 +1115,7 @@ export class SpeakingAtlasController {
     document.querySelectorAll<HTMLElement>('[data-action="select-city"]').forEach((el) => {
       el.addEventListener('click', () => {
         const cid = el.dataset.cityId ?? null;
-        this.selectCity(cid);
+        this.selectCity(cid, 'pin');
       });
     });
 
@@ -1078,7 +1124,7 @@ export class SpeakingAtlasController {
       'city-selector-dropdown'
     ) as HTMLSelectElement | null;
     cityDropdown?.addEventListener('change', () => {
-      this.selectCity(cityDropdown.value || null);
+      this.selectCity(cityDropdown.value || null, 'dropdown');
     });
 
     // Reset City / Overview
@@ -1098,7 +1144,7 @@ export class SpeakingAtlasController {
     // Istanbul hub button
     document.querySelectorAll<HTMLElement>('[data-action="explore-world"]').forEach((el) => {
       el.addEventListener('click', () => {
-        this.selectCity('istanbul-tr');
+        this.selectCity('istanbul-tr', 'hub');
       });
     });
 
@@ -1171,7 +1217,7 @@ export class SpeakingAtlasController {
     document.querySelectorAll<HTMLElement>('[data-action="select-year"]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const yr = btn.dataset.year ?? 'all';
-        this.selectYear(yr);
+        this.selectYear(yr, true);
       });
     });
 
@@ -1179,7 +1225,7 @@ export class SpeakingAtlasController {
     document.querySelectorAll<HTMLElement>('[data-action="select-topic"]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const topic = (btn.dataset.topic ?? 'all') as TopicCategoryId | 'all';
-        this.selectTopic(topic);
+        this.selectTopic(topic, true);
       });
     });
 
@@ -1196,7 +1242,7 @@ export class SpeakingAtlasController {
     document.querySelectorAll<HTMLElement>('[data-action="filter-region"]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const regId = btn.dataset.regionId ?? 'all';
-        this.selectRegion(regId);
+        this.selectRegion(regId, true);
       });
     });
 
@@ -1207,12 +1253,12 @@ export class SpeakingAtlasController {
         if (card.tagName === 'BUTTON') {
           card.addEventListener('click', () => {
             const evId = card.dataset.eventId;
-            if (evId) this.openEventDrawer(evId);
+            if (evId) this.openEventDrawer(evId, 'timeline-panel');
           });
         } else {
           this.bindAccessibleButtonRow(card, () => {
             const evId = card.dataset.eventId;
-            if (evId) this.openEventDrawer(evId);
+            if (evId) this.openEventDrawer(evId, 'timeline');
           });
         }
       });
@@ -1250,7 +1296,7 @@ export class SpeakingAtlasController {
       el.addEventListener('click', (e) => {
         if (!this.isPlainLeftClick(e)) return;
         e.preventDefault();
-        this.openArchive();
+        this.openArchive({ source: 'trigger' });
       });
     });
     document.querySelectorAll<HTMLElement>('[data-action="close-archive"]').forEach((el) => {
@@ -1265,7 +1311,7 @@ export class SpeakingAtlasController {
       el.addEventListener('click', (e) => {
         if (!this.isPlainLeftClick(e)) return;
         e.preventDefault();
-        this.openAboutModal();
+        this.openAboutModal('trigger');
       });
     });
     document.querySelectorAll<HTMLElement>('[data-action="close-about"]').forEach((el) => {
@@ -1343,7 +1389,7 @@ export class SpeakingAtlasController {
     document.querySelectorAll<HTMLElement>('[data-archive-row]').forEach((row) => {
       this.bindAccessibleButtonRow(row, () => {
         const evId = row.dataset.eventId;
-        if (evId) this.openEventDrawer(evId);
+        if (evId) this.openEventDrawer(evId, 'archive');
       });
     });
 
@@ -1359,7 +1405,7 @@ export class SpeakingAtlasController {
         if (this.isDialogOpen('archive-matrix-modal')) {
           this.closeArchive();
         } else {
-          this.openArchive();
+          this.openArchive({ source: 'shortcut' });
         }
         return;
       }
@@ -1374,7 +1420,7 @@ export class SpeakingAtlasController {
             activeEl.isContentEditable);
         if (!isEditable) {
           e.preventDefault();
-          this.openArchive();
+          this.openArchive({ source: 'shortcut' });
           return;
         }
       }
@@ -1418,7 +1464,7 @@ export function initSpeakingAtlasApp(
       .then(({ EarthGlobeController }) => {
         const globe = new EarthGlobeController(globeContainer, atlas, landGeoJson, {
           onSelectCity: (cityId) => {
-            controller.selectCity(cityId);
+            controller.selectCity(cityId, 'globe');
           },
         });
         window.__earthGlobe = globe;

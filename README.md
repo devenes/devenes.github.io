@@ -159,3 +159,4 @@ npm test
 - **Keyboard Navigation**: Arrow-key navigation across `tablist` controls (`Globe · Regions · Timeline · Topics` and `Talks · Photos · About`), global `⌘K` / `Ctrl+K` and `/` archive shortcuts, and `Escape` dismissal.
 - **Typography & Layout Stability**: Metric-adjusted `@font-face` fallbacks (`size-adjust`, `ascent-override`, `descent-override`), `text-wrap: balance` on headings, `text-wrap: pretty` on body copy, and `tabular-nums` on telemetry counters.
 - **Reduced Motion**: Respects `@media (prefers-reduced-motion: reduce)` and provides explicit Pause/Resume motion controls on both desktop and mobile viewports.
+- **Privacy-First Cookieless Telemetry**: Tracks pageviews and key interactions across all routes via Umami Cloud (`src/data/analytics.ts` and `src/components/UmamiAnalytics.astro`), scoped strictly to `devenes.github.io` with zero cookies or consent banners.

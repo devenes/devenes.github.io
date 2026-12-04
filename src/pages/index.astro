@@ -11,6 +11,7 @@ import RecentSignals from '../components/RecentSignals.astro';
 import SignalDrawer from '../components/SignalDrawer.astro';
 import ArchiveMatrix from '../components/ArchiveMatrix.astro';
 import AboutModal from '../components/AboutModal.astro';
+import UmamiAnalytics from '../components/UmamiAnalytics.astro';
 
 const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
 const clientAtlasPayload = serializeClientAtlas(atlas);
@@ -83,6 +84,7 @@ const jsonLd = {
     />
     <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <UmamiAnalytics />
     <style is:global>
       :root {
         color-scheme: dark;
@@ -451,6 +453,8 @@ const jsonLd = {
                       href={profile.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-umami-event={`Profile: ${profile.platform}`}
+                      data-umami-event-source="home"
                       class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs bg-[#161921]/90 hover:bg-[#20242F] text-[#E6E2D8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 hover:border-[#F4F1EA]/28 transition-colors"
                     >
                       <span>

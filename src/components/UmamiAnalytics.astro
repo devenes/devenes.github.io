@@ -1,0 +1,23 @@
+---
+import { ANALYTICS_CONFIG, getUmamiScriptAttributes } from '../data/analytics';
+
+const attrs = getUmamiScriptAttributes(ANALYTICS_CONFIG);
+const scriptExtraAttrs = {
+  fetchpriority: 'low',
+} as Record<string, string>;
+---
+
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<!-- Privacy-first, cookieless analytics (Umami Cloud) -->
+{
+  attrs && (
+    <script
+      is:inline
+      defer
+      src={attrs.src}
+      data-website-id={attrs.websiteId}
+      data-domains={attrs.domains}
+      {...scriptExtraAttrs}
+    />
+  )
+}

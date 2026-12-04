@@ -11,6 +11,7 @@ import RecentSignals from '../components/RecentSignals.astro';
 import SignalDrawer from '../components/SignalDrawer.astro';
 import ArchiveMatrix from '../components/ArchiveMatrix.astro';
 import AboutModal from '../components/AboutModal.astro';
+import UmamiAnalytics from '../components/UmamiAnalytics.astro';
 
 const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
 const clientAtlasPayload = serializeClientAtlas(atlas);
@@ -78,6 +79,7 @@ const jsonLd = {
     />
     <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <UmamiAnalytics />
     <style is:global>
       :root {
         color-scheme: dark;

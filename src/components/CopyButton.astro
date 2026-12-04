@@ -5,6 +5,8 @@ interface Props {
   ariaLabel?: string;
   testId?: string;
   variant?: 'primary' | 'subtle';
+  umamiEvent?: string;
+  umamiProps?: Record<string, string>;
 }
 
 const {
@@ -13,12 +15,24 @@ const {
   ariaLabel,
   testId,
   variant = 'subtle',
+  umamiEvent,
+  umamiProps,
 } = Astro.props;
 
 const invokerAttrs = {
   command: '--copy',
   commandfor: targetId,
 } as Record<string, string>;
+
+const umamiAttrs: Record<string, string> = {};
+if (umamiEvent) {
+  umamiAttrs['data-umami-event'] = umamiEvent;
+  if (umamiProps) {
+    for (const [key, value] of Object.entries(umamiProps)) {
+      umamiAttrs[`data-umami-event-${key}`] = value;
+    }
+  }
+}
 
 const buttonClasses =
   variant === 'primary'
@@ -33,6 +47,7 @@ const buttonClasses =
     data-testid={testId}
     aria-label={ariaLabel}
     {...invokerAttrs}
+    {...umamiAttrs}
   >
     <svg
       class="copy-icon-idle h-3.5 w-3.5 shrink-0"

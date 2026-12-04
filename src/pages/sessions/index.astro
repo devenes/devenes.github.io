@@ -3,6 +3,7 @@ import rawEvents from '../../../data/events.json';
 import rawLocations from '../../../data/locations.json';
 import CopyButton from '../../components/CopyButton.astro';
 import TopNav from '../../components/TopNav.astro';
+import UmamiAnalytics from '../../components/UmamiAnalytics.astro';
 import {
   formatProposalCopyPayload,
   SESSION_PROPOSALS,
@@ -87,6 +88,7 @@ const jsonLd = {
     />
     <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <UmamiAnalytics />
     <!-- Redirect legacy /sessions/#<id> links directly to the standalone /sessions/<id>/ page -->
     <script is:inline define:vars={{ validSessionIds, sessionsBasePath }}>
       (() => {
@@ -338,6 +340,8 @@ const jsonLd = {
             <button
               type="button"
               data-track-filter="all"
+              data-umami-event="Session: Filter Track"
+              data-umami-event-track="all"
               aria-pressed="true"
               class="track-chip rounded-md px-3 py-1.5 text-xs font-medium bg-[#F4F1EA] text-[#0B0C0E] transition-colors cursor-pointer"
             >
@@ -349,6 +353,8 @@ const jsonLd = {
                   type="button"
                   data-track-filter={track.id}
                   data-testid={`track-chip-${track.id}`}
+                  data-umami-event="Session: Filter Track"
+                  data-umami-event-track={track.id}
                   aria-pressed="false"
                   class="track-chip rounded-md px-3 py-1.5 text-xs font-medium bg-[#181B20] text-[#C6C2B8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 transition-colors cursor-pointer"
                 >
@@ -371,6 +377,7 @@ const jsonLd = {
               type="button"
               id="toggle-all-outlines-btn"
               data-testid="toggle-all-outlines-btn"
+              data-umami-event="Session: Toggle Outlines"
               aria-expanded="false"
               {...({ command: '--toggle-all', commandfor: 'sessions-catalog-list' } as Record<string, string>)}
               class="rounded-md px-2.5 py-1.5 text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/14 transition-colors cursor-pointer whitespace-nowrap"
@@ -542,6 +549,8 @@ const jsonLd = {
                               targetId={shortVersionId}
                               label="Copy short version"
                               testId={`copy-short-version-${session.id}`}
+                              umamiEvent="Session: Copy Short"
+                              umamiProps={{ session: session.id, source: 'catalog' }}
                             />
                           </div>
                           <p
@@ -565,21 +574,29 @@ const jsonLd = {
                       label="Copy full proposal"
                       testId={`copy-proposal-${session.id}`}
                       variant="primary"
+                      umamiEvent="Session: Copy Proposal"
+                      umamiProps={{ session: session.id, source: 'catalog' }}
                     />
                     <CopyButton
                       targetId={shareUrlId}
                       label="Copy share link"
                       testId={`copy-link-${session.id}`}
+                      umamiEvent="Session: Copy Link"
+                      umamiProps={{ session: session.id, source: 'catalog' }}
                     />
                     <CopyButton
                       targetId={titleId}
                       label="Copy title"
                       testId={`copy-title-${session.id}`}
+                      umamiEvent="Session: Copy Title"
+                      umamiProps={{ session: session.id, source: 'catalog' }}
                     />
                     <CopyButton
                       targetId={abstractId}
                       label="Copy abstract"
                       testId={`copy-abstract-${session.id}`}
+                      umamiEvent="Session: Copy Abstract"
+                      umamiProps={{ session: session.id, source: 'catalog' }}
                     />
                   </div>
 
@@ -632,6 +649,8 @@ const jsonLd = {
             href="https://www.linkedin.com/in/devenes/"
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="Profile: LinkedIn"
+            data-umami-event-source="footer"
             class="hover:text-[#F4F1EA] transition-colors"
           >
             Invite via LinkedIn ↗
@@ -838,9 +857,27 @@ const jsonLd = {
             setTrackFilter(chip.getAttribute('data-track-filter') || 'all');
           });
         }
+        function trackFilter(eventName, payload) {
+          if (window.umami && typeof window.umami.track === 'function') {
+            try {
+              window.umami.track(eventName, payload);
+            } catch {
+              // Ignore analytics failures
+            }
+          }
+        }
+
         searchInput && searchInput.addEventListener('input', applyFilters);
-        formatSelect && formatSelect.addEventListener('change', applyFilters);
-        deliverySelect && deliverySelect.addEventListener('change', applyFilters);
+        formatSelect &&
+          formatSelect.addEventListener('change', () => {
+            applyFilters();
+            trackFilter('Session: Filter Format', { format: formatSelect.value });
+          });
+        deliverySelect &&
+          deliverySelect.addEventListener('change', () => {
+            applyFilters();
+            trackFilter('Session: Filter Delivery', { delivery: deliverySelect.value });
+          });
         resetBtn &&
           resetBtn.addEventListener('click', () => {
             if (searchInput) searchInput.value = '';

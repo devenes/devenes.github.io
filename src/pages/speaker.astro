@@ -3,6 +3,7 @@ import rawEvents from '../../data/events.json';
 import rawLocations from '../../data/locations.json';
 import CopyButton from '../components/CopyButton.astro';
 import TopNav from '../components/TopNav.astro';
+import UmamiAnalytics from '../components/UmamiAnalytics.astro';
 import { SESSION_PROPOSALS } from '../data/sessionCatalog';
 import { SPEAKER_PROFILE } from '../data/speakerProfile';
 import { buildSpeakingAtlas } from '../utils/geography';
@@ -99,6 +100,7 @@ const jsonLd = {
     />
     <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <UmamiAnalytics />
     <style is:global>
       :root {
         color-scheme: dark;
@@ -201,6 +203,8 @@ const jsonLd = {
               label="Copy speaker bio"
               testId="hero-copy-bio-btn"
               variant="primary"
+              umamiEvent="Speaker: Copy Bio"
+              umamiProps={{ variant: 'hero' }}
             />
             <a
               href="#photos"
@@ -238,6 +242,7 @@ const jsonLd = {
               <a
                 href={withBase(primaryHeadshot.assetPath)}
                 download={primaryHeadshot.downloadFilename}
+                data-umami-download={primaryHeadshot.id}
                 class="font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors"
               >
                 Download ↓
@@ -275,6 +280,8 @@ const jsonLd = {
                   targetId="speaker-bio-standard"
                   label="Copy standard bio"
                   testId="copy-standard-bio-btn"
+                  umamiEvent="Speaker: Copy Bio"
+                  umamiProps={{ variant: 'standard' }}
                 />
               </div>
               <p
@@ -298,6 +305,8 @@ const jsonLd = {
                   targetId="speaker-bio-short"
                   label="Copy short bio"
                   testId="copy-short-bio-btn"
+                  umamiEvent="Speaker: Copy Bio"
+                  umamiProps={{ variant: 'short' }}
                 />
               </div>
               <p
@@ -409,6 +418,7 @@ const jsonLd = {
                       href={withBase(photo.assetPath)}
                       download={photo.downloadFilename}
                       data-testid={`download-photo-${photo.id}`}
+                      data-umami-download={photo.id}
                       class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors"
                     >
                       <span>Download JPG</span>
@@ -418,6 +428,8 @@ const jsonLd = {
                       href={withBase(photo.assetPath)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-umami-event="Speaker: Open Photo"
+                      data-umami-event-photo={photo.id}
                       class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 transition-colors"
                     >
                       <span>Open full size</span>
@@ -474,6 +486,8 @@ const jsonLd = {
               label="Copy full proposal"
               testId="copy-full-talk-btn"
               variant="primary"
+              umamiEvent="Speaker: Copy Featured Talk"
+              umamiProps={{ part: 'full' }}
             />
           </div>
 
@@ -484,6 +498,8 @@ const jsonLd = {
                 targetId="featured-talk-title"
                 label="Copy title"
                 testId="copy-talk-title-btn"
+                umamiEvent="Speaker: Copy Featured Talk"
+                umamiProps={{ part: 'title' }}
               />
             </div>
             <h3
@@ -502,6 +518,8 @@ const jsonLd = {
                 targetId="featured-talk-description"
                 label="Copy description"
                 testId="copy-talk-desc-btn"
+                umamiEvent="Speaker: Copy Featured Talk"
+                umamiProps={{ part: 'description' }}
               />
             </div>
             <p
@@ -594,6 +612,8 @@ const jsonLd = {
                       href={profile.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-umami-event={`Profile: ${profile.platform}`}
+                      data-umami-event-source="speaker"
                       class="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F4F1EA] hover:text-[#E2A84B] transition-colors truncate max-w-full"
                     >
                       <span class="truncate">{profile.handle}</span>
@@ -606,7 +626,12 @@ const jsonLd = {
                       {profile.url}
                     </div>
                   </div>
-                  <CopyButton targetId={urlElementId} label={`Copy ${profile.platform.split(' ')[0]}`} />
+                  <CopyButton
+                    targetId={urlElementId}
+                    label={`Copy ${profile.platform.split(' ')[0]}`}
+                    umamiEvent="Speaker: Copy Social URL"
+                    umamiProps={{ platform: profile.id }}
+                  />
                 </div>
               );
             })
@@ -625,6 +650,8 @@ const jsonLd = {
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-umami-event={`Profile: ${profile.platform}`}
+                  data-umami-event-source="speaker"
                   class="inline-flex items-center gap-2 rounded-lg bg-[#121417] hover:bg-[#181B20] border border-[#F4F1EA]/14 hover:border-[#F4F1EA]/28 px-3.5 py-2 text-xs text-[#E6E2D8] transition-colors"
                 >
                   <span class="font-semibold text-[#F4F1EA]">{profile.platform}</span>
@@ -658,6 +685,8 @@ const jsonLd = {
             href="https://www.linkedin.com/in/devenes/"
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="Profile: LinkedIn"
+            data-umami-event-source="footer"
             class="hover:text-[#F4F1EA] transition-colors"
           >
             Contact on LinkedIn ↗
@@ -743,6 +772,21 @@ const jsonLd = {
             if (target) void copyFromTarget(button, target);
           });
         }
+
+        // Non-blocking download tracking (avoids intercepting native <a download>)
+        document.addEventListener('click', (event) => {
+          const clickEl = event.target instanceof Element ? event.target : null;
+          const link = clickEl && clickEl.closest('a[data-umami-download]');
+          if (!link) return;
+          const photo = link.getAttribute('data-umami-download');
+          if (photo && window.umami && typeof window.umami.track === 'function') {
+            try {
+              window.umami.track('Speaker: Download Photo', { photo });
+            } catch {
+              // Ignore analytics failures
+            }
+          }
+        });
 
         document.body.dataset.copyReady = 'true';
       })();

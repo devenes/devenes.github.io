@@ -81,6 +81,8 @@ const primaryPhoto = SPEAKER_PROFILE.headshots[0];
           targetId="modal-organizer-bio"
           label="Copy bio"
           testId="modal-copy-bio-btn"
+          umamiEvent="Speaker: Copy Bio"
+          umamiProps={{ variant: 'modal' }}
         />
       </div>
       <p id="modal-organizer-bio" class="text-xs leading-[1.6] text-[#C6C2B8]">
@@ -116,6 +118,8 @@ const primaryPhoto = SPEAKER_PROFILE.headshots[0];
             href={profile.url}
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event={`Profile: ${profile.platform}`}
+            data-umami-event-source="about-modal"
             class={
               idx === 0
                 ? 'rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors'

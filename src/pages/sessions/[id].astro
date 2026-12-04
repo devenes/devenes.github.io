@@ -3,6 +3,7 @@ import rawEvents from '../../../data/events.json';
 import rawLocations from '../../../data/locations.json';
 import CopyButton from '../../components/CopyButton.astro';
 import TopNav from '../../components/TopNav.astro';
+import UmamiAnalytics from '../../components/UmamiAnalytics.astro';
 import {
   formatProposalCopyPayload,
   SESSION_PROPOSALS,
@@ -117,6 +118,7 @@ const jsonLd = {
     />
     <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <UmamiAnalytics />
     <style is:global>
       :root {
         color-scheme: dark;
@@ -255,21 +257,29 @@ const jsonLd = {
               label="Copy full proposal"
               testId="detail-copy-proposal-btn"
               variant="primary"
+              umamiEvent="Session: Copy Proposal"
+              umamiProps={{ session: session.id, source: 'detail' }}
             />
             <CopyButton
               targetId={shareUrlId}
               label="Copy share link"
               testId="detail-copy-link-btn"
+              umamiEvent="Session: Copy Link"
+              umamiProps={{ session: session.id, source: 'detail' }}
             />
             <CopyButton
               targetId={titleId}
               label="Copy title"
               testId="detail-copy-title-btn"
+              umamiEvent="Session: Copy Title"
+              umamiProps={{ session: session.id, source: 'detail' }}
             />
             <CopyButton
               targetId={abstractId}
               label="Copy abstract"
               testId="detail-copy-abstract-btn"
+              umamiEvent="Session: Copy Abstract"
+              umamiProps={{ session: session.id, source: 'detail' }}
             />
           </div>
         </header>
@@ -314,6 +324,8 @@ const jsonLd = {
                 targetId={shortVersionId}
                 label="Copy short version"
                 testId="detail-copy-short-version-btn"
+                umamiEvent="Session: Copy Short"
+                umamiProps={{ session: session.id, source: 'detail' }}
               />
             </div>
             <p
@@ -424,6 +436,8 @@ const jsonLd = {
               targetId={shortBioId}
               label="Copy short bio"
               testId="detail-copy-bio-btn"
+              umamiEvent="Speaker: Copy Bio"
+              umamiProps={{ variant: 'session-detail', session: session.id }}
             />
             <a
               href={withBase('speaker/')}
@@ -435,6 +449,8 @@ const jsonLd = {
               href="https://www.linkedin.com/in/devenes/"
               target="_blank"
               rel="noopener noreferrer"
+              data-umami-event="Profile: LinkedIn"
+              data-umami-event-source="session-detail"
               class="text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
             >
               Invite via LinkedIn ↗
@@ -464,6 +480,8 @@ const jsonLd = {
             href="https://www.linkedin.com/in/devenes/"
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event="Profile: LinkedIn"
+            data-umami-event-source="footer"
             class="hover:text-[#F4F1EA] transition-colors"
           >
             Invite via LinkedIn ↗
