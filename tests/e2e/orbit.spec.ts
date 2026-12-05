@@ -741,6 +741,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
       '/sessions/',
       '/sessions/from-ai-agents-to-ai-at-scale-gke/',
       '/speaker/',
+      '/links/',
     ];
 
     for (const route of routes) {
@@ -856,5 +857,89 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
       'data-umami-download',
       'portrait-studio'
     );
+  });
+
+  test('12. Links Hub (/links/): Original Midnight Aurora Theme, QR Modal & Bottom Personal Site Button', async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    const failedLocalAssets: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    page.on('response', (res) => {
+      const url = res.url();
+      if (url.startsWith('http://localhost:') && res.status() >= 400) {
+        failedLocalAssets.push(`${res.status()} ${url}`);
+      }
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/links/');
+
+    // Verify original Midnight Aurora theme canvas and ambient orbs remain intact
+    const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(bodyBg).toBe('rgb(6, 9, 19)');
+    await expect(page.locator('.aurora-bg')).toBeVisible();
+    await expect(page.locator('.aurora-orb')).toHaveCount(3);
+
+    // Verify profile header and loaded portrait image
+    await expect(page.getByRole('heading', { level: 1, name: 'Enes Turan' })).toBeVisible();
+    await expect(page.locator('#profile-headline')).toHaveText('Software Engineer at JumpCloud');
+    await expect(page.locator('#profile-badges')).toContainText('Google Developer Expert');
+    await expect(page.locator('#profile-location')).toContainText('Istanbul, Türkiye');
+    const avatarLoaded = await page.locator('#profile-avatar').evaluate((img: HTMLImageElement) => {
+      return img.complete && img.naturalWidth > 0;
+    });
+    expect(avatarLoaded).toBe(true);
+
+    // Verify all 6 social link cards from turan-dock render cleanly
+    const linkCards = page.locator('#links-list .link-card');
+    await expect(linkCards).toHaveCount(6);
+    await expect(linkCards.nth(0)).toContainText('LinkedIn');
+    await expect(linkCards.nth(5)).toContainText('GitHub');
+
+    // Verify canonical metadata points to /links/
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://devenes.github.io/links/'
+    );
+
+    // Verify Quick Actions and QR modal render the updated /links/ canonical URL
+    const quickActions = page.locator('#quick-actions');
+    await expect(quickActions).toBeVisible();
+    await page.locator('#open-qr-btn').click();
+    const qrDialog = page.locator('#qr-dialog');
+    await expect(qrDialog).toBeVisible();
+    await expect(page.locator('#qr-code-mount svg')).toBeVisible();
+    await expect(page.locator('#qr-url-display')).toHaveText('devenes.github.io/links');
+    await expect(page.locator('#share-url-source')).toHaveValue('https://devenes.github.io/links/');
+    await page.locator('#close-qr-btn').click();
+    await expect(qrDialog).toBeHidden();
+
+    // Verify Personal Site button sits at the bottom below Quick Actions and links to homepage
+    const personalSiteBtn = page.locator('#personal-site-btn');
+    await expect(personalSiteBtn).toBeVisible();
+    await expect(personalSiteBtn).toContainText('Personal Site');
+    await expect(personalSiteBtn).toHaveAttribute('href', '../');
+
+    const quickActionsBox = await quickActions.boundingBox();
+    const personalSiteBox = await personalSiteBtn.boundingBox();
+    expect(quickActionsBox).not.toBeNull();
+    expect(personalSiteBox).not.toBeNull();
+    expect(personalSiteBox!.y).toBeGreaterThan(quickActionsBox!.y);
+
+    // Verify mobile layout has zero horizontal overflow
+    await page.setViewportSize({ width: 320, height: 700 });
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(hasOverflow).toBe(false);
+
+    // Clicking Personal Site sends visitor to the main portfolio homepage
+    await personalSiteBtn.click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByTestId('metric-talks')).toBeVisible();
+
+    expect(failedLocalAssets).toEqual([]);
+    expect(pageErrors).toEqual([]);
   });
 });

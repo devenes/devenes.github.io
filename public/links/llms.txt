@@ -1,0 +1,26 @@
+# Enes Turan
+
+> Software Engineer at JumpCloud • Google Developer Expert — based in Istanbul, Türkiye.
+
+## Overview
+
+- **Name**: Enes Turan
+- **Role**: Software Engineer at JumpCloud
+- **Credentials**: Google Developer Expert
+- **Location**: Istanbul, Türkiye
+- **Focus Areas**: Software Engineering, Cloud Architecture, Distributed Systems, Artificial Intelligence, Platform Engineering
+- **Canonical Profile**: https://devenes.github.io/links/
+- **Personal Site**: https://devenes.github.io/
+
+## Official Profiles & Social Links
+
+- [LinkedIn](https://www.linkedin.com/in/devenes/)
+- [Instagram](https://www.instagram.com/enes.ai/)
+- [Facebook](https://www.facebook.com/profile.php?id=100087441315629)
+- [X (Twitter)](https://x.com/thedevenes)
+- [Bluesky](https://bsky.app/profile/devenes.bsky.social)
+- [GitHub](https://github.com/devenes)
+
+## Source Repository
+
+- [Open Source on GitHub](https://github.com/devenes/turan-dock): Open-source personal landing page powering https://devenes.github.io/links/
