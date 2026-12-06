@@ -121,6 +121,18 @@
     "lon": 36.1604
   },
   {
+    "id": "izmir-tr",
+    "cityKey": "İzmir, Türkiye",
+    "city": "İzmir",
+    "country": "Türkiye",
+    "countryCode": "TR",
+    "flag": "🇹🇷",
+    "regionId": "turkiye",
+    "regionName": "Türkiye",
+    "lat": 38.4237,
+    "lon": 27.1428
+  },
+  {
     "id": "almaty-kz",
     "cityKey": "Almaty, Kazakhstan",
     "city": "Almaty",

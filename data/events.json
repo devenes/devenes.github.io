@@ -1,5 +1,25 @@
 [
   {
+    "id": "devfest-izmir-2026",
+    "date": "2026-12-05",
+    "event": "DevFest Izmir 2026",
+    "city": "İzmir, Türkiye",
+    "talk": "Kubernetes Infrastructure for AI at Scale: Google Kubernetes Engine",
+    "photos": [
+      "assets/events/devfest-izmir-2026/01.jpg"
+    ],
+    "description": "Explores how Kubernetes and Google Kubernetes Engine (GKE) provide scalable, reliable infrastructure for next-generation AI agents and large-scale inference workloads.\n\nCovers isolated, stateful execution environments for autonomous agents (Agent Sandbox), distributed LLM serving on GPUs and TPUs with vLLM, model security guardrails (Model Armor), and open-source cloud-native patterns for running production AI systems at scale.",
+    "topics": [
+      "Kubernetes",
+      "GKE",
+      "AI Infrastructure",
+      "AI Agents",
+      "vLLM",
+      "Google Cloud"
+    ],
+    "eventUrl": "https://gdg.community.dev/events/details/google-gdg-izmir-presents-devfest-izmir-2026/"
+  },
+  {
     "id": "devfest-skopje-2026",
     "date": "2026-11-28",
     "event": "DevFest Skopje 2026",

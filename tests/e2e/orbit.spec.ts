@@ -38,10 +38,10 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     });
     expect(stagePhotoLoaded).toBe(true);
 
-    // Verify exact data-driven metrics from data/events.json (68 events, 14 countries, 32 physical cities)
-    await expect(page.getByTestId('metric-talks')).toHaveText('68');
+    // Verify exact data-driven metrics from data/events.json (69 events, 14 countries, 33 physical cities)
+    await expect(page.getByTestId('metric-talks')).toHaveText('69');
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
-    await expect(page.getByTestId('metric-cities')).toHaveText('32');
+    await expect(page.getByTestId('metric-cities')).toHaveText('33');
 
     // Verify homepage has no ambient/3D globe background clutter (3D globe lives exclusively on /map/)
     await expect(page.locator('#ambient-globe-backdrop')).toHaveCount(0);
@@ -95,7 +95,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
 
     // Verify Online events are NOT plotted as physical destinations on the 3D globe
     const globeLabels = page.locator('[data-globe-city-label]');
-    await expect(globeLabels).toHaveCount(32);
+    await expect(globeLabels).toHaveCount(33);
     await expect(page.locator('[data-globe-city-label="online"]')).toHaveCount(0);
     await expect(page.getByTestId('city-overview-state')).toBeVisible();
 
@@ -222,7 +222,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(archiveModal).toBeVisible();
 
     const visibleRows = archiveModal.locator('tbody tr:not(.hidden)');
-    await expect(visibleRows).toHaveCount(68);
+    await expect(visibleRows).toHaveCount(69);
 
     // Search for "Almaty" in Archive
     const searchInput = page.getByTestId('archive-search-input');
@@ -232,7 +232,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
 
     // Reset filters and filter by workshop session format
     await page.getByTestId('archive-reset-filters-btn').click();
-    await expect(visibleRows).toHaveCount(68);
+    await expect(visibleRows).toHaveCount(69);
 
     await page.getByTestId('archive-type-select').selectOption('workshop');
     const workshopCount = await visibleRows.count();
@@ -303,9 +303,9 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(visibleRows).toHaveCount(2);
     await page.getByTestId('close-archive-btn').click();
 
-    // Click global "Browse all talks" and verify archive resets city filter back to all 68 events
+    // Click global "Browse all talks" and verify archive resets city filter back to all 69 events
     await page.getByTestId('browse-all-talks-btn').click();
-    await expect(visibleRows).toHaveCount(68);
+    await expect(visibleRows).toHaveCount(69);
     await page.getByTestId('close-archive-btn').click();
 
     // Verify visible 2D globe city labels never overlap the right-hand destination panel

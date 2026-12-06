@@ -15,11 +15,11 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
   it('computes exact metrics from authoritative data/events.json and data/locations.json', () => {
     const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
 
-    expect(atlas.metrics.totalTalks).toBe(68);
-    expect(atlas.metrics.physicalTalks).toBe(57);
+    expect(atlas.metrics.totalTalks).toBe(69);
+    expect(atlas.metrics.physicalTalks).toBe(58);
     expect(atlas.metrics.onlineTalks).toBe(11);
     expect(atlas.metrics.uniqueCountries).toBe(14);
-    expect(atlas.metrics.uniqueCities).toBe(32);
+    expect(atlas.metrics.uniqueCities).toBe(33);
     expect(atlas.metrics.mentorJudgeCount).toBe(3);
     expect(atlas.unverifiedLocations).toHaveLength(0);
 
@@ -91,8 +91,8 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
     expect(atlas.unverifiedLocations).toHaveLength(1);
     expect(atlas.unverifiedLocations[0].eventId).toBe('mystery-conf-atlantis-2026');
     expect(atlas.unverifiedLocations[0].cityString).toBe('Atlantis, Ocean');
-    // Physical cities count remains 32 (never silently plotted)
-    expect(atlas.metrics.uniqueCities).toBe(32);
+    // Physical cities count remains 33 (never silently plotted)
+    expect(atlas.metrics.uniqueCities).toBe(33);
   });
 
   it('generates valid spherical 3D coordinates and elevated great-circle route arcs', () => {
@@ -135,8 +135,8 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
 
     const hydrated = hydrateClientAtlas(slimPayload);
     expect(hydrated.metrics).toEqual(fullAtlas.metrics);
-    expect(hydrated.events).toHaveLength(68);
-    expect(hydrated.cities).toHaveLength(32);
+    expect(hydrated.events).toHaveLength(69);
+    expect(hydrated.cities).toHaveLength(33);
 
     const istanbul = hydrated.cities.find((c) => c.id === 'istanbul-tr');
     expect(istanbul?.events).toHaveLength(8);
