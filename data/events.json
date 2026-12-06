@@ -1,5 +1,23 @@
 [
   {
+    "id": "devfest-bursa-2026",
+    "date": "2026-12-19",
+    "event": "DevFest Bursa 2026",
+    "city": "Bursa, Türkiye",
+    "talk": "Engineering the AI Runtime: Agents, Compute, and Inference on Google Kubernetes Engine",
+    "photos": [],
+    "description": "Explores how to engineer a production AI runtime on Google Kubernetes Engine (GKE) across the agent execution, compute orchestration, and model inference layers.\n\nCovers isolated, stateful execution environments for autonomous AI agents (Agent Sandbox, pre-warmed pools, and snapshot restoration), dynamic resource management and topology-aware GPU/TPU scheduling (in-place vertical pod resizing and Dynamic Resource Allocation), and high-throughput distributed LLM serving with cache- and prefix-aware inference traffic routing (vLLM, llm-d, and GKE Inference Gateway).",
+    "topics": [
+      "Kubernetes",
+      "GKE",
+      "AI Agents",
+      "AI Infrastructure",
+      "LLM Inference",
+      "Google Cloud"
+    ],
+    "eventUrl": "https://gdg.community.dev/events/details/google-gdg-bursa-presents-devfest-bursa-2026/"
+  },
+  {
     "id": "devfest-izmir-2026",
     "date": "2026-12-05",
     "event": "DevFest Izmir 2026",

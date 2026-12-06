@@ -38,8 +38,8 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     });
     expect(stagePhotoLoaded).toBe(true);
 
-    // Verify exact data-driven metrics from data/events.json (69 events, 14 countries, 33 physical cities)
-    await expect(page.getByTestId('metric-talks')).toHaveText('69');
+    // Verify exact data-driven metrics from data/events.json (70 events, 14 countries, 33 physical cities)
+    await expect(page.getByTestId('metric-talks')).toHaveText('70');
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
     await expect(page.getByTestId('metric-cities')).toHaveText('33');
 
@@ -222,7 +222,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(archiveModal).toBeVisible();
 
     const visibleRows = archiveModal.locator('tbody tr:not(.hidden)');
-    await expect(visibleRows).toHaveCount(69);
+    await expect(visibleRows).toHaveCount(70);
 
     // Search for "Almaty" in Archive
     const searchInput = page.getByTestId('archive-search-input');
@@ -232,7 +232,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
 
     // Reset filters and filter by workshop session format
     await page.getByTestId('archive-reset-filters-btn').click();
-    await expect(visibleRows).toHaveCount(69);
+    await expect(visibleRows).toHaveCount(70);
 
     await page.getByTestId('archive-type-select').selectOption('workshop');
     const workshopCount = await visibleRows.count();
@@ -303,9 +303,9 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(visibleRows).toHaveCount(2);
     await page.getByTestId('close-archive-btn').click();
 
-    // Click global "Browse all talks" and verify archive resets city filter back to all 69 events
+    // Click global "Browse all talks" and verify archive resets city filter back to all 70 events
     await page.getByTestId('browse-all-talks-btn').click();
-    await expect(visibleRows).toHaveCount(69);
+    await expect(visibleRows).toHaveCount(70);
     await page.getByTestId('close-archive-btn').click();
 
     // Verify visible 2D globe city labels never overlap the right-hand destination panel

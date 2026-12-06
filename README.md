@@ -31,7 +31,7 @@ The website combines an interactive 3D WebGL Earth globe with a structured multi
 ├── README.md                       # Site documentation & maintenance guide
 │
 ├── data/
-│   ├── events.json                 # Authoritative speaking event database (69 events)
+│   ├── events.json                 # Authoritative speaking event database (70 events)
 │   ├── locations.json              # Verified city coordinates, country codes & regional notes (33 physical cities)
 │   └── land.json                   # Public-domain Natural Earth 110m vector land geometry
 │
