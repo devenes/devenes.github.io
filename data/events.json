@@ -162,7 +162,12 @@
     "event": "Jetisu Digital Forum DevFest Taldykorgan 2026",
     "city": "Taldykorgan, Kazakhstan",
     "talk": "Orchestrating Intelligence Behind the Scenes",
-    "photos": [],
+    "photos": [
+      "assets/events/devfest-taldykorgan-2026/01.jpg",
+      "assets/events/devfest-taldykorgan-2026/02.jpg",
+      "assets/events/devfest-taldykorgan-2026/03.jpg",
+      "assets/events/devfest-taldykorgan-2026/04.jpg"
+    ],
     "description": "Delivered at Jetisu Digital Forum DevFest Taldykorgan 2026, this session explored the systems engineering powering high-scale AI and machine learning workloads on Google Kubernetes Engine (GKE).\n\nThe talk examined intelligent workload orchestration and autoscaling across GPUs and TPUs, high-throughput networking, and LLM inference stacks (including Gemini, Gemma, and vLLM), showing how Kubernetes and accelerated cloud infrastructure combine to deliver scalable, cost-efficient AI platforms.",
     "topics": [
       "Kubernetes",
