@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => {
-  test('1. Main Landing Page (/): Blurred Non-Interactive Ambient Globe, Dark Smoked-Glass Cards & Real Metrics', async ({
+  test('1. Main Landing Page (/): Warm Paper Editorial Layout, Stage Photo, Cobalt Links & Real Metrics', async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -10,35 +10,53 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
+    // Verify Warm Paper canvas (#FAF9F5) and Sans display typography (no Newsreader serif)
+    const themeCheck = await page.evaluate(() => {
+      const bodyCs = window.getComputedStyle(document.body);
+      const h1 = document.querySelector('h1');
+      const h1Cs = h1 ? window.getComputedStyle(h1) : null;
+      return {
+        bg: bodyCs.backgroundColor,
+        color: bodyCs.color,
+        h1Font: h1Cs?.fontFamily || '',
+      };
+    });
+    expect(themeCheck.bg).toBe('rgb(250, 249, 245)');
+    expect(themeCheck.color).toBe('rgb(22, 22, 20)');
+    expect(themeCheck.h1Font).not.toContain('Newsreader');
+
     // Verify immediate personal identity without generic AI slogans
     await expect(page.getByText(/Google Developer Expert/i).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Enes Turan' })).toBeVisible();
     await expect(page.getByText(/Ideas travel\./i)).toHaveCount(0);
+
+    // Verify keynote stage photograph is visible and loaded on the homepage
+    const stageFigure = page.getByTestId('home-stage-photo');
+    await expect(stageFigure).toBeVisible();
+    const stagePhotoLoaded = await stageFigure.locator('img').evaluate((img: HTMLImageElement) => {
+      return img.complete && img.naturalWidth > 0 && img.src.includes('enes-turan-pp.jpg');
+    });
+    expect(stagePhotoLoaded).toBe(true);
 
     // Verify exact data-driven metrics from data/events.json (68 events, 14 countries, 32 physical cities)
     await expect(page.getByTestId('metric-talks')).toHaveText('68');
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
     await expect(page.getByTestId('metric-cities')).toHaveText('32');
 
-    // Verify main page renders blurred non-interactive ambient globe canvas (NOT interactive Three.js viewport)
-    const ambientBackdrop = page.getByTestId('ambient-globe-backdrop');
-    await expect(ambientBackdrop).toBeVisible();
-    await expect(ambientBackdrop.locator('canvas')).toHaveCount(1);
+    // Verify homepage has no ambient/3D globe background clutter (3D globe lives exclusively on /map/)
+    await expect(page.locator('#ambient-globe-backdrop')).toHaveCount(0);
     await expect(page.locator('#orbit-canvas-container')).toHaveCount(0);
     await expect(page.locator('[data-globe-city-label]')).toHaveCount(0);
 
-    const backdropStyles = await ambientBackdrop.evaluate((el) => {
-      const parentCs = window.getComputedStyle(el.parentElement!);
-      const cs = window.getComputedStyle(el);
-      return {
-        parentPointerEvents: parentCs.pointerEvents,
-        filter: cs.filter,
-      };
-    });
-    expect(backdropStyles.parentPointerEvents).toBe('none');
-    expect(backdropStyles.filter).toContain('blur');
+    // Verify vertical talks ledger shows 12 most recent talks initially and filters cleanly by year
+    const visibleTalkRows = page.locator('[data-timeline-card]:not(.hidden)');
+    await expect(visibleTalkRows).toHaveCount(12);
+    await page.getByTestId('timeline-year-2025').click();
+    await expect(visibleTalkRows).toHaveCount(20);
+    await page.getByTestId('timeline-year-all').click();
+    await expect(visibleTalkRows).toHaveCount(12);
 
-    // Verify smoked-glass cards and direct links to /map/, /sessions/, and /speaker/
+    // Verify editorial sections and direct links to /map/, /sessions/, and /speaker/
     await expect(page.getByTestId('home-footprint-card')).toBeVisible();
     await expect(page.getByTestId('home-resources-card')).toBeVisible();
     await expect(page.getByTestId('hero-explore-map-link')).toHaveAttribute('href', '/map/');
@@ -47,15 +65,6 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
       'href',
       '/map/#istanbul-tr'
     );
-
-    // Verify WCAG 2.2.2 Pause / Play background button toggles label without aria-pressed
-    const motionBtn = page.getByTestId('toggle-ambient-motion-btn');
-    await expect(motionBtn).toBeVisible();
-    await expect(motionBtn).not.toHaveAttribute('aria-pressed');
-    await expect(motionBtn).toHaveText('Pause background');
-    await motionBtn.click();
-    await expect(motionBtn).toHaveText('Play background');
-    await expect(motionBtn).not.toHaveAttribute('aria-pressed');
 
     expect(pageErrors).toEqual([]);
   });

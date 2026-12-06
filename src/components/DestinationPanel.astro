@@ -30,26 +30,26 @@ const prominentCities = cities.slice(0, 8);
           data-city-id={city.id}
           data-testid={`globe-city-${city.id}`}
           aria-label={`Select ${city.city}, ${city.country} (${city.eventsCount} ${city.eventsCount === 1 ? 'talk' : 'talks'})`}
-          class={`group -translate-x-1/2 -translate-y-full -mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs backdrop-blur-md border transition-colors cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.65)] ${
+          class={`group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs backdrop-blur-md border transition-colors cursor-pointer shadow-[0_4px_14px_rgba(0,0,0,0.65)] ${
             city.isBaseHub
-              ? 'bg-[#181B20]/95 text-[#F4F1EA] border-[#E2A84B]/70'
-              : 'bg-[#121417]/88 hover:bg-[#181B20] text-[#E6E2D8] border-[#F4F1EA]/18 hover:border-[#E2A84B]/55'
+              ? 'bg-[#161E2E]/95 text-[#F8FAFC] border-[#60A5FA]/75'
+              : 'bg-[#101725]/88 hover:bg-[#161E2E] text-[#E2E8F0] border-[#E2E8F0]/18 hover:border-[#60A5FA]/55'
           }`}
         >
           <span
             class={`h-1.5 w-1.5 rounded-full ${
               city.isBaseHub
-                ? 'bg-[#E2A84B]'
+                ? 'bg-[#3B82F6]'
                 : city.eventsCount >= 2
-                  ? 'bg-[#F3D08A]'
-                  : 'bg-[#A39E93]'
+                  ? 'bg-[#60A5FA]'
+                  : 'bg-[#94A3B8]'
             }`}
           />
           <span class="font-medium tracking-tight whitespace-nowrap">
             {city.city}
           </span>
           {city.eventsCount > 1 && (
-            <span class="font-mono text-[0.6875rem] text-[#C6C2B8] tabular-nums">
+            <span class="font-mono text-[0.6875rem] text-[#CBD5E1] tabular-nums">
               {city.eventsCount}
             </span>
           )}
@@ -62,7 +62,7 @@ const prominentCities = cities.slice(0, 8);
 <!-- Floating Globe Camera & Motion Controls -->
 <div
   id="globe-controls-toolbar"
-  class="fixed bottom-[194px] left-1/2 -translate-x-1/2 z-20 hidden lg:flex items-center gap-1 rounded-full px-3 py-1 bg-[#121417]/90 backdrop-blur-md border border-[#F4F1EA]/16 shadow-lg pointer-events-auto"
+  class="fixed bottom-[194px] left-1/2 -translate-x-1/2 z-20 hidden lg:flex items-center gap-1 rounded-full px-3 py-1 bg-[#101725]/92 backdrop-blur-md border border-[#E2E8F0]/16 shadow-lg pointer-events-auto"
   role="toolbar"
   aria-label="Globe camera and motion controls"
 >
@@ -71,7 +71,7 @@ const prominentCities = cities.slice(0, 8);
     data-action="globe-zoom-in"
     data-testid="globe-zoom-in"
     aria-label="Zoom in on globe"
-    class="min-h-[1.625rem] min-w-[1.625rem] px-1.5 rounded-full flex items-center justify-center text-xs font-mono text-[#C6C2B8] hover:text-[#F4F1EA] hover:bg-[#F4F1EA]/10 transition-colors cursor-pointer"
+    class="min-h-[1.625rem] min-w-[1.625rem] px-1.5 rounded-full flex items-center justify-center text-xs font-mono text-[#CBD5E1] hover:text-white hover:bg-[#E2E8F0]/10 transition-colors cursor-pointer"
   >
     +
   </button>
@@ -80,32 +80,32 @@ const prominentCities = cities.slice(0, 8);
     data-action="globe-zoom-out"
     data-testid="globe-zoom-out"
     aria-label="Zoom out on globe"
-    class="min-h-[1.625rem] min-w-[1.625rem] px-1.5 rounded-full flex items-center justify-center text-xs font-mono text-[#C6C2B8] hover:text-[#F4F1EA] hover:bg-[#F4F1EA]/10 transition-colors cursor-pointer"
+    class="min-h-[1.625rem] min-w-[1.625rem] px-1.5 rounded-full flex items-center justify-center text-xs font-mono text-[#CBD5E1] hover:text-white hover:bg-[#E2E8F0]/10 transition-colors cursor-pointer"
   >
     −
   </button>
-  <div class="h-3.5 w-[1px] bg-[#F4F1EA]/14 mx-0.5" aria-hidden="true"></div>
+  <div class="h-3.5 w-[1px] bg-[#E2E8F0]/14 mx-0.5" aria-hidden="true"></div>
   <button
     type="button"
     data-action="reset-city"
     data-testid="globe-reset-view"
-    class="px-2.5 py-0.5 rounded-full text-xs text-[#C6C2B8] hover:text-[#F4F1EA] hover:bg-[#F4F1EA]/10 transition-colors cursor-pointer"
+    class="px-2.5 py-0.5 rounded-full text-xs text-[#CBD5E1] hover:text-white hover:bg-[#E2E8F0]/10 transition-colors cursor-pointer"
   >
     Reset view
   </button>
-  <div class="h-3.5 w-[1px] bg-[#F4F1EA]/14 mx-0.5" aria-hidden="true"></div>
+  <div class="h-3.5 w-[1px] bg-[#E2E8F0]/14 mx-0.5" aria-hidden="true"></div>
   <button
     type="button"
     id="toggle-motion-btn"
     data-action="toggle-motion"
     data-testid="toggle-motion-btn"
-    class="px-2.5 py-0.5 rounded-full text-xs text-[#C6C2B8] hover:text-[#F4F1EA] hover:bg-[#F4F1EA]/10 transition-colors cursor-pointer"
+    class="px-2.5 py-0.5 rounded-full text-xs text-[#CBD5E1] hover:text-white hover:bg-[#E2E8F0]/10 transition-colors cursor-pointer"
   >
     Pause motion
   </button>
 </div>
 
-<!-- Right Column: Single Focused Geographic Explorer (No duplicate mini-map widget) -->
+<!-- Right Column: Focused Geographic Explorer -->
 <aside
   id="right-discovery-column"
   aria-label="Speaking locations and topic filters"
@@ -115,12 +115,12 @@ const prominentCities = cities.slice(0, 8);
     id="destination-panel"
     data-testid="destination-panel"
     aria-live="polite"
-    class="rounded-xl bg-[#121417]/92 backdrop-blur-xl border border-[#F4F1EA]/14 shadow-[0_18px_44px_rgba(0,0,0,0.65)] overflow-hidden"
+    class="rounded-xl bg-[#101725]/92 backdrop-blur-xl border border-[#E2E8F0]/14 shadow-[0_18px_44px_rgba(0,0,0,0.65)] overflow-hidden"
   >
-    <!-- Editorial 4-Mode Tab Bar (Zero Emojis) -->
+    <!-- 4-Mode Tab Bar -->
     <div
       id="view-mode-tablist"
-      class="grid grid-cols-4 border-b border-[#F4F1EA]/12 bg-[#16191E]/80 px-1"
+      class="grid grid-cols-4 border-b border-[#E2E8F0]/12 bg-[#141D2E]/85 px-1"
       role="tablist"
       aria-label="Browse speaking locations by view"
     >
@@ -170,7 +170,7 @@ const prominentCities = cities.slice(0, 8);
       </button>
     </div>
 
-    <!-- 1A. DEFAULT PLACES OVERVIEW (When no city is selected) -->
+    <!-- 1A. DEFAULT PLACES OVERVIEW -->
     <div
       id="city-overview-state"
       data-testid="city-overview-state"
@@ -179,14 +179,14 @@ const prominentCities = cities.slice(0, 8);
       class="p-4 sm:p-5"
     >
       <div class="flex items-baseline justify-between gap-2">
-        <h2 class="font-display text-lg font-medium text-[#F4F1EA]">
+        <h2 class="font-sans text-base font-bold tracking-[-0.02em] text-[#F8FAFC]">
           Speaking locations
         </h2>
-        <span class="font-mono text-xs text-[#9C978C] tabular-nums">
+        <span class="font-mono text-xs text-[#94A3B8] tabular-nums">
           {metrics.uniqueCities} cities
         </span>
       </div>
-      <p class="mt-1 text-xs text-[#C6C2B8] leading-[1.5]">
+      <p class="mt-1 text-xs text-[#CBD5E1] leading-[1.5]">
         Select a pin on the globe or pick a stop below to see talks and session notes from that
         city.
       </p>
@@ -199,7 +199,7 @@ const prominentCities = cities.slice(0, 8);
         <select
           id="city-selector-dropdown"
           data-testid="city-selector-dropdown"
-          class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/20 focus:border-[#E2A84B] px-3 py-2 text-xs text-[#F4F1EA] focus:outline-none"
+          class="w-full rounded-lg bg-[#0C111B] border border-[#E2E8F0]/18 focus:border-[#60A5FA] px-3 py-2 text-xs text-[#F8FAFC] focus:outline-none"
         >
           <option value="">Jump to any of {metrics.uniqueCities} cities...</option>
           {
@@ -215,7 +215,7 @@ const prominentCities = cities.slice(0, 8);
 
       <!-- Frequent Stops -->
       <div class="mt-4">
-        <div class="text-xs font-medium text-[#9C978C] mb-2">
+        <div class="text-xs font-medium text-[#94A3B8] mb-2">
           Frequent stops
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -226,10 +226,10 @@ const prominentCities = cities.slice(0, 8);
                 data-action="select-city"
                 data-city-id={c.id}
                 data-testid={`prominent-city-${c.id}`}
-                class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs bg-[#181B20] hover:bg-[#22262D] text-[#E6E2D8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 hover:border-[#E2A84B]/55 transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs bg-[#161E2E] hover:bg-[#1E293B] text-[#E2E8F0] hover:text-white border border-[#E2E8F0]/12 hover:border-[#60A5FA]/55 transition-colors cursor-pointer"
               >
                 <span>{c.city}</span>
-                <span class="font-mono text-[0.6875rem] text-[#E2A84B] tabular-nums">
+                <span class="font-mono text-[0.6875rem] text-[#60A5FA] tabular-nums">
                   {c.eventsCount}
                 </span>
               </button>
@@ -239,7 +239,7 @@ const prominentCities = cities.slice(0, 8);
       </div>
     </div>
 
-    <!-- 1B. SELECTED CITY PANEL (Clean Typographic Header, No Fake Skyline SVG) -->
+    <!-- 1B. SELECTED CITY PANEL -->
     <div
       id="selected-city-panel"
       data-testid="selected-city-panel"
@@ -248,17 +248,17 @@ const prominentCities = cities.slice(0, 8);
       hidden
       class="hidden flex-col"
     >
-      <div class="relative px-4 sm:px-5 pt-4 pb-3.5 border-b border-[#F4F1EA]/12 bg-[#16191E]/55">
+      <div class="relative px-4 sm:px-5 pt-4 pb-3.5 border-b border-[#E2E8F0]/12 bg-[#141D2E]/60">
         <div class="flex items-center justify-between gap-2 pr-9">
           <span
             id="selected-city-region-badge"
-            class="text-xs font-medium text-[#E2A84B]"
+            class="text-xs font-semibold text-[#60A5FA]"
           >
             Türkiye
           </span>
           <span
             id="selected-city-coords"
-            class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums"
+            class="font-mono text-[0.6875rem] text-[#94A3B8] tabular-nums"
           >
             41.01°N, 28.98°E
           </span>
@@ -269,7 +269,7 @@ const prominentCities = cities.slice(0, 8);
           data-action="reset-city"
           data-testid="reset-city-btn"
           aria-label="Close city panel and view all locations"
-          class="absolute top-3.5 right-3.5 flex min-h-[1.75rem] min-w-[1.75rem] items-center justify-center rounded-md bg-[#0B0C0E]/70 hover:bg-[#22262D] border border-[#F4F1EA]/18 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-sm leading-none"
+          class="absolute top-3.5 right-3.5 flex min-h-[1.75rem] min-w-[1.75rem] items-center justify-center rounded-md bg-[#0C111B]/70 hover:bg-[#1E293B] border border-[#E2E8F0]/18 text-[#CBD5E1] hover:text-white transition-colors cursor-pointer text-sm leading-none"
         >
           ×
         </button>
@@ -278,14 +278,14 @@ const prominentCities = cities.slice(0, 8);
           <h2
             id="selected-city-name"
             data-testid="selected-city-name"
-            class="font-display text-2xl font-medium text-[#F4F1EA] leading-[1.15]"
+            class="font-sans text-xl font-bold tracking-[-0.02em] text-[#F8FAFC] leading-[1.15]"
           >
             Istanbul
           </h2>
           <p
             id="selected-city-country"
             data-testid="selected-city-country"
-            class="text-xs text-[#C6C2B8] flex items-center gap-1.5 mt-0.5"
+            class="text-xs text-[#CBD5E1] flex items-center gap-1.5 mt-0.5"
           >
             <span>🇹🇷</span>
             <span>Türkiye</span>
@@ -293,12 +293,12 @@ const prominentCities = cities.slice(0, 8);
         </div>
       </div>
 
-      <!-- City Sub-Tabs (Photos tab stays hidden unless real photos exist for this city) -->
+      <!-- City Sub-Tabs -->
       <div
         id="selected-city-tablist"
         role="tablist"
         aria-label="Selected city sections"
-        class="flex border-b border-[#F4F1EA]/12 bg-[#0B0C0E]/45 px-2 text-xs"
+        class="flex border-b border-[#E2E8F0]/12 bg-[#0C111B]/45 px-2 text-xs"
       >
         <button
           type="button"
@@ -344,7 +344,7 @@ const prominentCities = cities.slice(0, 8);
         </div>
       </div>
 
-      <!-- City Tabpanel: Photos (Only reachable when authentic photos exist) -->
+      <!-- City Tabpanel: Photos -->
       <div
         id="city-tab-content-photos"
         role="tabpanel"
@@ -352,7 +352,7 @@ const prominentCities = cities.slice(0, 8);
         hidden
         class="hidden p-4 max-h-[250px] overflow-y-auto soft-edge-fade-y"
       >
-        <div id="selected-city-photos-content" class="text-xs text-[#C6C2B8]"></div>
+        <div id="selected-city-photos-content" class="text-xs text-[#CBD5E1]"></div>
       </div>
 
       <!-- City Tabpanel: Details -->
@@ -363,15 +363,15 @@ const prominentCities = cities.slice(0, 8);
         hidden
         class="hidden p-4 max-h-[250px] overflow-y-auto soft-edge-fade-y"
       >
-        <div id="selected-city-about-content" class="text-xs text-[#C6C2B8] space-y-2"></div>
+        <div id="selected-city-about-content" class="text-xs text-[#CBD5E1] space-y-2"></div>
       </div>
 
-      <div class="p-3.5 border-t border-[#F4F1EA]/12 bg-[#0B0C0E]/35">
+      <div class="p-3.5 border-t border-[#E2E8F0]/12 bg-[#0C111B]/35">
         <button
           type="button"
           id="selected-city-archive-btn"
           data-testid="selected-city-archive-btn"
-          class="w-full rounded-md py-2 px-3.5 text-xs font-medium text-[#E6E2D8] hover:text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 transition-colors cursor-pointer"
+          class="w-full rounded-md py-2 px-3.5 text-xs font-medium text-[#E2E8F0] hover:text-white bg-[#161E2E] hover:bg-[#1E293B] border border-[#E2E8F0]/16 transition-colors cursor-pointer"
         >
           View all talks in Istanbul →
         </button>
@@ -388,12 +388,12 @@ const prominentCities = cities.slice(0, 8);
       class="hidden p-4 sm:p-5 space-y-3 max-h-[380px] overflow-y-auto soft-edge-fade-y"
     >
       <div class="flex items-baseline justify-between gap-2">
-        <h2 class="font-display text-lg font-medium text-[#F4F1EA]">Regions</h2>
+        <h2 class="font-sans text-base font-bold tracking-[-0.02em] text-[#F8FAFC]">Regions</h2>
         <button
           type="button"
           data-action="filter-region"
           data-region-id="all"
-          class="text-xs text-[#9C978C] hover:text-[#E2A84B] transition-colors cursor-pointer tabular-nums"
+          class="text-xs text-[#94A3B8] hover:text-[#60A5FA] transition-colors cursor-pointer tabular-nums"
         >
           Show all ({metrics.uniqueCities} cities)
         </button>
@@ -403,7 +403,7 @@ const prominentCities = cities.slice(0, 8);
           regions.map((reg) => (
             <div
               data-region-card={reg.id}
-              class="rounded-lg p-3 bg-[#181B20]/75 border border-[#F4F1EA]/12 transition-colors"
+              class="rounded-lg p-3 bg-[#161E2E]/75 border border-[#E2E8F0]/12 transition-colors"
             >
               <div class="flex items-center justify-between gap-2">
                 <button
@@ -411,7 +411,7 @@ const prominentCities = cities.slice(0, 8);
                   data-action="filter-region"
                   data-region-id={reg.id}
                   aria-pressed="false"
-                  class="text-left text-sm font-semibold text-[#F4F1EA] hover:text-[#E2A84B] transition-colors cursor-pointer flex items-center gap-2"
+                  class="text-left text-sm font-semibold text-[#F8FAFC] hover:text-[#60A5FA] transition-colors cursor-pointer flex items-center gap-2"
                 >
                   <span
                     class="h-2 w-2 rounded-full shrink-0"
@@ -419,7 +419,7 @@ const prominentCities = cities.slice(0, 8);
                   />
                   <span>{reg.name}</span>
                 </button>
-                <span class="font-mono text-xs text-[#9C978C] tabular-nums">
+                <span class="font-mono text-xs text-[#94A3B8] tabular-nums">
                   {reg.talksCount} talks · {reg.citiesCount} cities
                 </span>
               </div>
@@ -429,7 +429,7 @@ const prominentCities = cities.slice(0, 8);
                     type="button"
                     data-action="select-city"
                     data-city-id={c.id}
-                    class="rounded px-2 py-0.5 text-xs bg-[#0B0C0E]/70 hover:bg-[#22262D] text-[#C6C2B8] hover:text-[#F4F1EA] border border-[#F4F1EA]/10 cursor-pointer tabular-nums"
+                    class="rounded px-2 py-0.5 text-xs bg-[#0C111B]/70 hover:bg-[#1E293B] text-[#CBD5E1] hover:text-white border border-[#E2E8F0]/10 cursor-pointer tabular-nums"
                   >
                     {c.city} ({c.eventsCount})
                   </button>
@@ -439,16 +439,16 @@ const prominentCities = cities.slice(0, 8);
           ))
         }
 
-        <div class="rounded-lg p-3 bg-[#181B20]/50 border border-[#F4F1EA]/12">
+        <div class="rounded-lg p-3 bg-[#161E2E]/50 border border-[#E2E8F0]/12">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-semibold text-[#E6E2D8]">
+            <span class="text-sm font-semibold text-[#E2E8F0]">
               Online &amp; Global Broadcasts
             </span>
-            <span class="font-mono text-xs text-[#C6C2B8] tabular-nums">
+            <span class="font-mono text-xs text-[#CBD5E1] tabular-nums">
               {metrics.onlineTalks} talks
             </span>
           </div>
-          <p class="mt-1 text-xs text-[#9C978C] leading-[1.5]">
+          <p class="mt-1 text-xs text-[#94A3B8] leading-[1.5]">
             Remote keynotes, streams, and university sessions—counted in total talks ({metrics.totalTalks}),
             not pinned to physical coordinates.
           </p>
@@ -466,8 +466,8 @@ const prominentCities = cities.slice(0, 8);
       class="hidden p-4 sm:p-5 space-y-3 max-h-[380px] overflow-y-auto"
     >
       <div class="flex items-baseline justify-between gap-2">
-        <h2 class="font-display text-lg font-medium text-[#F4F1EA]">By year</h2>
-        <span class="font-mono text-xs text-[#9C978C] tabular-nums">2023–2026</span>
+        <h2 class="font-sans text-base font-bold tracking-[-0.02em] text-[#F8FAFC]">By year</h2>
+        <span class="font-mono text-xs text-[#94A3B8] tabular-nums">2023–2026</span>
       </div>
       <div class="flex flex-wrap gap-1.5">
         <button
@@ -493,13 +493,13 @@ const prominentCities = cities.slice(0, 8);
           ))
         }
       </div>
-      <p id="timeline-era-narrative" class="text-xs text-[#C6C2B8] leading-[1.5]">
+      <p id="timeline-era-narrative" class="text-xs text-[#CBD5E1] leading-[1.5]">
         {metrics.totalTalks} sessions from 2023 to 2026 across cloud architecture, GKE internals,
         and multi-agent AI systems.
       </p>
       <div
         id="timeline-panel-events-list"
-        class="pt-2.5 border-t border-[#F4F1EA]/12 space-y-1.5 max-h-[185px] overflow-y-auto soft-edge-fade-y"
+        class="pt-2.5 border-t border-[#E2E8F0]/12 space-y-1.5 max-h-[185px] overflow-y-auto soft-edge-fade-y"
       >
         {
           events.map((ev) => (
@@ -510,18 +510,18 @@ const prominentCities = cities.slice(0, 8);
               data-timeline-panel-item
               data-year={ev.year}
               data-topics={ev.topicCategories.join(',')}
-              class="w-full flex items-center justify-between gap-2 rounded-lg p-2.5 bg-[#181B20]/75 hover:bg-[#22262D] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 text-left transition-colors cursor-pointer"
+              class="w-full flex items-center justify-between gap-2 rounded-lg p-2.5 bg-[#161E2E]/75 hover:bg-[#1E293B] border border-[#E2E8F0]/10 hover:border-[#60A5FA]/45 text-left transition-colors cursor-pointer"
             >
               <div class="min-w-0">
-                <div class="font-mono text-[0.6875rem] text-[#9C978C]">
+                <div class="font-mono text-[0.6875rem] text-[#94A3B8]">
                   {formatSignalDate(ev.date)} · {ev.cityName}
                 </div>
-                <div class="text-xs font-semibold text-[#F4F1EA] truncate mt-0.5">
+                <div class="text-xs font-semibold text-[#F8FAFC] truncate mt-0.5">
                   {ev.talk}
                 </div>
-                <div class="text-xs text-[#9C978C] truncate">{ev.event}</div>
+                <div class="text-xs text-[#94A3B8] truncate">{ev.event}</div>
               </div>
-              <span class="text-[#9C978C] text-xs shrink-0" aria-hidden="true">
+              <span class="text-[#94A3B8] text-xs shrink-0" aria-hidden="true">
                 →
               </span>
             </button>
@@ -529,13 +529,13 @@ const prominentCities = cities.slice(0, 8);
         }
         <div
           id="timeline-panel-empty-state"
-          class="hidden py-6 text-center text-xs text-[#9C978C]"
+          class="hidden py-6 text-center text-xs text-[#94A3B8]"
         >
           <p>No talks match the active year and topic filters.</p>
           <button
             type="button"
             data-action="clear-timeline-filters"
-            class="mt-2 text-xs font-medium text-[#E2A84B] hover:underline cursor-pointer"
+            class="mt-2 text-xs font-medium text-[#60A5FA] hover:underline cursor-pointer"
           >
             Reset filters
           </button>
@@ -553,17 +553,17 @@ const prominentCities = cities.slice(0, 8);
       class="hidden p-4 sm:p-5 space-y-3 max-h-[380px] overflow-y-auto soft-edge-fade-y"
     >
       <div class="flex items-baseline justify-between gap-2">
-        <h2 class="font-display text-lg font-medium text-[#F4F1EA]">Topics</h2>
+        <h2 class="font-sans text-base font-bold tracking-[-0.02em] text-[#F8FAFC]">Topics</h2>
         <button
           type="button"
           data-action="select-topic"
           data-topic="all"
-          class="text-xs text-[#9C978C] hover:text-[#E2A84B] transition-colors cursor-pointer"
+          class="text-xs text-[#94A3B8] hover:text-[#60A5FA] transition-colors cursor-pointer"
         >
           Clear filter
         </button>
       </div>
-      <p class="text-xs text-[#C6C2B8] leading-[1.5]">
+      <p class="text-xs text-[#CBD5E1] leading-[1.5]">
         Filter the map and talk list by focus area. Cross-disciplinary sessions (like{' '}
         <em>Kubernetes for AI</em>) appear in more than one group.
       </p>
@@ -579,18 +579,18 @@ const prominentCities = cities.slice(0, 8);
               class="filter-pill w-full rounded-lg p-3 border text-left transition-colors cursor-pointer"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-semibold text-[#F4F1EA] flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-semibold text-[#F8FAFC] flex items-center gap-2">
                   <span
                     class="h-2 w-2 rounded-full shrink-0"
                     style={`background-color: ${t.color};`}
                   />
                   <span>{t.label}</span>
                 </span>
-                <span class="font-mono text-xs text-[#E2A84B] tabular-nums">
+                <span class="font-mono text-xs text-[#60A5FA] tabular-nums">
                   {t.talksCount}
                 </span>
               </div>
-              <div class="mt-1 text-xs text-[#9C978C] pl-4">
+              <div class="mt-1 text-xs text-[#94A3B8] pl-4">
                 {t.subLabel} · {t.citiesCount} cities
               </div>
             </button>

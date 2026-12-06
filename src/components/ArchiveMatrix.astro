@@ -4,10 +4,12 @@ import { formatSignalDate } from '../utils/paths';
 
 interface Props {
   atlas: SpeakingAtlasData;
+  theme?: 'paper' | 'dark';
 }
 
-const { atlas } = Astro.props;
+const { atlas, theme = 'paper' } = Astro.props;
 const { events, cities, topics, years, metrics } = atlas;
+const isDark = theme === 'dark';
 ---
 
 <dialog
@@ -16,15 +18,29 @@ const { events, cities, topics, years, metrics } = atlas;
   closedby="any"
   aria-hidden="true"
   aria-labelledby="archive-matrix-title"
-  class="fixed inset-0 m-0 h-full w-full max-h-none max-w-none flex-col bg-[#0B0C0E]/96 text-[#F4F1EA] backdrop-blur-xl overflow-hidden p-0"
+  class={`fixed inset-0 m-0 h-full w-full max-h-none max-w-none flex-col overflow-hidden p-0 ${
+    isDark
+      ? 'bg-[#0C111B]/96 text-[#F8FAFC] backdrop-blur-xl'
+      : 'bg-[#FAF9F5] text-[#161614]'
+  }`}
 >
   <!-- Header -->
-  <div class="px-6 md:px-12 py-5 border-b border-[#F4F1EA]/12 flex flex-wrap items-center justify-between gap-4 bg-[#121417]">
+  <div
+    class={`px-6 md:px-12 py-5 border-b flex flex-wrap items-center justify-between gap-4 ${
+      isDark
+        ? 'border-[#E2E8F0]/12 bg-[#101725]'
+        : 'border-[#E6E3DC] bg-[#FAF9F5]'
+    }`}
+  >
     <div>
-      <p class="text-xs font-medium text-[#E2A84B]">Speaking archive · 2023–2026</p>
+      <p class={`font-mono text-xs ${isDark ? 'text-[#60A5FA]' : 'text-[#6E6B63]'}`}>
+        Speaking archive · 2023–2026
+      </p>
       <h2
         id="archive-matrix-title"
-        class="mt-0.5 font-display text-2xl sm:text-3xl font-medium text-[#F4F1EA]"
+        class={`mt-0.5 font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] ${
+          isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'
+        }`}
       >
         All talks &amp; workshops ({metrics.totalTalks})
       </h2>
@@ -35,7 +51,7 @@ const { events, cities, topics, years, metrics } = atlas;
         id="archive-result-counter"
         data-testid="archive-result-counter"
         aria-live="polite"
-        class="text-xs text-[#C6C2B8] tabular-nums"
+        class={`text-xs tabular-nums ${isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'}`}
       >
         Showing {events.length} of {events.length} talks ({metrics.uniqueCities} cities across{' '}
         {metrics.uniqueCountries} countries + {metrics.onlineTalks} online)
@@ -46,7 +62,11 @@ const { events, cities, topics, years, metrics } = atlas;
         data-action="close-archive"
         data-testid="close-archive-btn"
         aria-label="Close talks archive"
-        class="flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-lg leading-none"
+        class={`flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center rounded-md border transition-colors cursor-pointer text-lg leading-none ${
+          isDark
+            ? 'bg-[#161E2E] hover:bg-[#1E293B] border-[#E2E8F0]/16 text-[#CBD5E1] hover:text-white'
+            : 'bg-white hover:bg-[#F3F1EB] border-[#D5D1C8] text-[#4B4943] hover:text-[#161614]'
+        }`}
       >
         ×
       </button>
@@ -54,7 +74,13 @@ const { events, cities, topics, years, metrics } = atlas;
   </div>
 
   <!-- Search & Filter Controls -->
-  <div class="px-6 md:px-12 py-4 border-b border-[#F4F1EA]/12 bg-[#121417]/75 flex flex-col gap-3">
+  <div
+    class={`px-6 md:px-12 py-4 border-b flex flex-col gap-3 ${
+      isDark
+        ? 'border-[#E2E8F0]/12 bg-[#101725]/80'
+        : 'border-[#E6E3DC] bg-[#F3F1EB]/75'
+    }`}
+  >
     <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
       <div class="md:col-span-4 relative">
         <label for="archive-search-input" class="sr-only">
@@ -66,14 +92,12 @@ const { events, cities, topics, years, metrics } = atlas;
           type="search"
           placeholder="Search title, conference, city, or topic..."
           autocomplete="off"
-          class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/20 focus:border-[#E2A84B] pl-3.5 pr-14 py-2 text-sm text-[#F4F1EA] placeholder-[#6E6A61] focus:outline-none transition-colors"
+          class={`w-full rounded-lg border pl-3.5 pr-4 py-2 text-sm focus:outline-none transition-colors ${
+            isDark
+              ? 'bg-[#0C111B] border-[#E2E8F0]/18 focus:border-[#60A5FA] text-[#F8FAFC] placeholder-[#64748B]'
+              : 'bg-white border-[#D5D1C8] focus:border-[#1D4ED8] text-[#161614] placeholder-[#8A867E]'
+          }`}
         />
-        <kbd
-          aria-hidden="true"
-          class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center rounded border border-[#F4F1EA]/15 bg-[#181B20] px-1.5 py-0.5 font-mono text-[0.6875rem] text-[#9C978C]"
-        >
-          ⌘K
-        </kbd>
       </div>
 
       <div class="md:col-span-3">
@@ -81,7 +105,11 @@ const { events, cities, topics, years, metrics } = atlas;
         <select
           id="archive-cluster-select"
           data-testid="archive-cluster-select"
-          class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/20 focus:border-[#E2A84B] px-3 py-2 text-xs text-[#F4F1EA] focus:outline-none"
+          class={`w-full rounded-lg border px-3 py-2 text-xs focus:outline-none ${
+            isDark
+              ? 'bg-[#0C111B] border-[#E2E8F0]/18 focus:border-[#60A5FA] text-[#F8FAFC]'
+              : 'bg-white border-[#D5D1C8] focus:border-[#1D4ED8] text-[#161614]'
+          }`}
         >
           <option value="all">All topics</option>
           {
@@ -99,7 +127,11 @@ const { events, cities, topics, years, metrics } = atlas;
         <select
           id="archive-type-select"
           data-testid="archive-type-select"
-          class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/20 focus:border-[#E2A84B] px-3 py-2 text-xs text-[#F4F1EA] focus:outline-none"
+          class={`w-full rounded-lg border px-3 py-2 text-xs focus:outline-none ${
+            isDark
+              ? 'bg-[#0C111B] border-[#E2E8F0]/18 focus:border-[#60A5FA] text-[#F8FAFC]'
+              : 'bg-white border-[#D5D1C8] focus:border-[#1D4ED8] text-[#161614]'
+          }`}
         >
           <option value="all">All formats</option>
           <option value="keynote">Keynote ({metrics.keynotesCount})</option>
@@ -114,7 +146,11 @@ const { events, cities, topics, years, metrics } = atlas;
         <select
           id="archive-year-select"
           data-testid="archive-year-select"
-          class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/20 focus:border-[#E2A84B] px-3 py-2 text-xs text-[#F4F1EA] focus:outline-none"
+          class={`w-full rounded-lg border px-3 py-2 text-xs focus:outline-none ${
+            isDark
+              ? 'bg-[#0C111B] border-[#E2E8F0]/18 focus:border-[#60A5FA] text-[#F8FAFC]'
+              : 'bg-white border-[#D5D1C8] focus:border-[#1D4ED8] text-[#161614]'
+          }`}
         >
           <option value="all">All years</option>
           {
@@ -132,7 +168,11 @@ const { events, cities, topics, years, metrics } = atlas;
         <select
           id="archive-city-select"
           data-testid="archive-city-select"
-          class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/20 focus:border-[#E2A84B] px-3 py-2 text-xs text-[#F4F1EA] focus:outline-none"
+          class={`w-full rounded-lg border px-3 py-2 text-xs focus:outline-none ${
+            isDark
+              ? 'bg-[#0C111B] border-[#E2E8F0]/18 focus:border-[#60A5FA] text-[#F8FAFC]'
+              : 'bg-white border-[#D5D1C8] focus:border-[#1D4ED8] text-[#161614]'
+          }`}
         >
           <option value="all">All cities ({metrics.uniqueCities} + Online)</option>
           {
@@ -149,7 +189,7 @@ const { events, cities, topics, years, metrics } = atlas;
 
     <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
       <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by session format">
-        <span class="text-xs text-[#9C978C] mr-1">Format:</span>
+        <span class={`text-xs mr-1 ${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}`}>Format:</span>
         {
           (['all', 'keynote', 'conference', 'workshop', 'mentor-judge'] as const).map((typeKey) => (
             <button
@@ -169,7 +209,11 @@ const { events, cities, topics, years, metrics } = atlas;
         type="button"
         id="archive-reset-filters-btn"
         data-testid="archive-reset-filters-btn"
-        class="text-xs text-[#9C978C] hover:text-[#E2A84B] transition-colors cursor-pointer"
+        class={`text-xs font-medium transition-colors cursor-pointer ${
+          isDark
+            ? 'text-[#94A3B8] hover:text-[#60A5FA]'
+            : 'text-[#6E6B63] hover:text-[#1D4ED8]'
+        }`}
       >
         Reset filters
       </button>
@@ -178,13 +222,25 @@ const { events, cities, topics, years, metrics } = atlas;
 
   <!-- Table -->
   <div class="flex-1 overflow-y-auto px-6 md:px-12 py-6">
-    <div class="max-w-7xl mx-auto overflow-x-auto rounded-xl border border-[#F4F1EA]/12 bg-[#121417]">
+    <div
+      class={`max-w-7xl mx-auto overflow-x-auto rounded-lg border ${
+        isDark
+          ? 'border-[#E2E8F0]/12 bg-[#101725]'
+          : 'border-[#E6E3DC] bg-white'
+      }`}
+    >
       <table class="w-full text-left border-collapse">
         <caption class="sr-only">
           Chronological list of all {metrics.totalTalks} speaking engagements by Enes Turan
         </caption>
         <thead>
-          <tr class="border-b border-[#F4F1EA]/12 text-xs font-medium text-[#9C978C] bg-[#181B20]/70">
+          <tr
+            class={`border-b text-xs font-medium ${
+              isDark
+                ? 'border-[#E2E8F0]/12 text-[#94A3B8] bg-[#161E2E]/70'
+                : 'border-[#E6E3DC] text-[#6E6B63] bg-[#F3F1EB]/70'
+            }`}
+          >
             <th scope="col" class="py-3 px-4">Date</th>
             <th scope="col" class="py-3 px-4">Talk</th>
             <th scope="col" class="py-3 px-4">Event</th>
@@ -193,7 +249,12 @@ const { events, cities, topics, years, metrics } = atlas;
             <th scope="col" class="py-3 px-4 text-right">Format</th>
           </tr>
         </thead>
-        <tbody id="archive-rows-container" class="divide-y divide-[#F4F1EA]/[0.07] text-sm">
+        <tbody
+          id="archive-rows-container"
+          class={`divide-y text-sm ${
+            isDark ? 'divide-[#E2E8F0]/[0.08]' : 'divide-[#E6E3DC]'
+          }`}
+        >
           {
             events.map((ev) => {
               const searchBlob = [
@@ -209,6 +270,22 @@ const { events, cities, topics, years, metrics } = atlas;
                 .join(' ')
                 .toLowerCase();
 
+              const badgeClass = isDark
+                ? ev.sessionType === 'mentor-judge'
+                  ? 'bg-sky-400/12 text-sky-300 border-sky-400/35'
+                  : ev.sessionType === 'keynote'
+                    ? 'bg-[#3B82F6]/15 text-[#93C5FD] border-[#3B82F6]/40'
+                    : ev.sessionType === 'workshop'
+                      ? 'bg-emerald-400/12 text-emerald-300 border-emerald-400/35'
+                      : 'bg-[#161E2E] text-[#CBD5E1] border-[#E2E8F0]/14'
+                : ev.sessionType === 'mentor-judge'
+                  ? 'bg-[#F0F9FF] text-[#0369A1] border-[#BAE6FD]'
+                  : ev.sessionType === 'keynote'
+                    ? 'bg-[#EFF4FF] text-[#1D4ED8] border-[#BFDBFE]'
+                    : ev.sessionType === 'workshop'
+                      ? 'bg-[#ECF8F3] text-[#156D53] border-[#A7F3D0]'
+                      : 'bg-[#F3F1EB] text-[#4B4943] border-[#E6E3DC]';
+
               return (
                 <tr
                   data-archive-row
@@ -223,24 +300,50 @@ const { events, cities, topics, years, metrics } = atlas;
                   tabindex="0"
                   role="button"
                   aria-label={`${ev.talk} at ${ev.event} (${ev.city})`}
-                  class="group hover:bg-[#181B20] transition-colors cursor-pointer"
+                  class={`group transition-colors cursor-pointer ${
+                    isDark ? 'hover:bg-[#161E2E]' : 'hover:bg-[#FAF9F5]'
+                  }`}
                 >
-                  <td class="py-3.5 px-4 font-mono text-xs text-[#9C978C] whitespace-nowrap">
+                  <td
+                    class={`py-3.5 px-4 font-mono text-xs whitespace-nowrap ${
+                      isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'
+                    }`}
+                  >
                     {formatSignalDate(ev.date)}
                   </td>
-                  <td class="py-3.5 px-4 font-medium text-[#F4F1EA] group-hover:text-white max-w-md">
+                  <td
+                    class={`py-3.5 px-4 font-semibold max-w-md transition-colors ${
+                      isDark
+                        ? 'text-[#F8FAFC] group-hover:text-[#93C5FD]'
+                        : 'text-[#161614] group-hover:text-[#1D4ED8]'
+                    }`}
+                  >
                     {ev.talk}
                   </td>
-                  <td class="py-3.5 px-4 text-xs text-[#C6C2B8] max-w-xs">
+                  <td
+                    class={`py-3.5 px-4 text-xs max-w-xs ${
+                      isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'
+                    }`}
+                  >
                     {ev.event}
                   </td>
-                  <td class="py-3.5 px-4 text-xs text-[#C6C2B8] whitespace-nowrap">
+                  <td
+                    class={`py-3.5 px-4 text-xs whitespace-nowrap ${
+                      isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'
+                    }`}
+                  >
                     {ev.city}
                   </td>
                   <td class="py-3.5 px-4">
                     <div class="flex flex-wrap gap-1">
                       {ev.topics.slice(0, 3).map((topic) => (
-                        <span class="rounded px-2 py-0.5 text-xs bg-[#181B20] text-[#9C978C] border border-[#F4F1EA]/10">
+                        <span
+                          class={`rounded px-2 py-0.5 text-xs border ${
+                            isDark
+                              ? 'bg-[#161E2E] text-[#94A3B8] border-[#E2E8F0]/10'
+                              : 'bg-[#F3F1EB] text-[#4B4943] border-[#E6E3DC]'
+                          }`}
+                        >
                           {topic}
                         </span>
                       ))}
@@ -249,13 +352,7 @@ const { events, cities, topics, years, metrics } = atlas;
                   <td class="py-3.5 px-4 text-right whitespace-nowrap">
                     <span
                       data-testid="archive-row-type"
-                      class={`inline-block rounded px-2 py-0.5 text-xs border ${
-                        ev.sessionType === 'mentor-judge'
-                          ? 'bg-sky-400/12 text-sky-300 border-sky-400/35'
-                          : ev.sessionType === 'keynote' || ev.sessionType === 'workshop'
-                            ? 'bg-[#E2A84B]/12 text-[#F3D08A] border-[#E2A84B]/35'
-                            : 'bg-[#181B20] text-[#C6C2B8] border-[#F4F1EA]/12'
-                      }`}
+                      class={`inline-block rounded px-2 py-0.5 text-xs font-medium border ${badgeClass}`}
                     >
                       {formatSessionTypeLabel(ev.sessionType, 'full')}
                     </span>
@@ -269,7 +366,7 @@ const { events, cities, topics, years, metrics } = atlas;
 
       <div
         id="archive-empty-state"
-        class="hidden py-12 text-center text-sm text-[#9C978C]"
+        class={`hidden py-12 text-center text-sm ${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}`}
       >
         No talks match the current search or filter selection.
       </div>

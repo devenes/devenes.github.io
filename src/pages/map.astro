@@ -39,13 +39,14 @@ const jsonLd = {
 <!doctype html>
 <html
   lang="en"
-  class="dark bg-[#0B0C0E] text-[#F4F1EA] antialiased selection:bg-[#E2A84B]/30 selection:text-[#F4F1EA]"
+  class="dark bg-[#0C111B] text-[#F8FAFC] antialiased selection:bg-[#3B82F6]/30 selection:text-[#F8FAFC]"
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{siteTitle}</title>
     <meta name="description" content={siteDescription} />
+    <meta name="theme-color" content="#0C111B" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
@@ -72,7 +73,7 @@ const jsonLd = {
     />
     <link
       rel="preload"
-      href={withBase('fonts/newsreader-normal-400-600-latin.woff2')}
+      href={withBase('fonts/ibm-plex-mono-normal-400-latin.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
@@ -83,14 +84,14 @@ const jsonLd = {
     <style is:global>
       :root {
         color-scheme: dark;
-        --bg-canvas: #0b0c0e;
-        --bg-surface: #121417;
-        --ink-primary: #f4f1ea;
-        --ink-secondary: #c6c2b8;
-        --ink-muted: #9c978c;
-        --accent: #e2a84b;
-        --scrollbar-thumb: rgba(198, 194, 184, 0.24);
-        --scrollbar-track: #0b0c0e;
+        --bg-canvas: #0c111b;
+        --bg-surface: #101725;
+        --ink-primary: #f8fafc;
+        --ink-secondary: #cbd5e1;
+        --ink-muted: #94a3b8;
+        --accent: #60a5fa;
+        --scrollbar-thumb: rgba(148, 163, 184, 0.28);
+        --scrollbar-track: #0c111b;
       }
       html,
       body {
@@ -101,7 +102,6 @@ const jsonLd = {
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         overflow-x: hidden;
-        font-size-adjust: from-font;
         scrollbar-width: thin;
         scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
       }
@@ -125,7 +125,6 @@ const jsonLd = {
       h1,
       h2 {
         text-wrap: balance;
-        font-size-adjust: cap-height from-font;
       }
       p,
       li {
@@ -152,19 +151,19 @@ const jsonLd = {
         border-block-end: 2px solid var(--accent);
       }
       .filter-pill[aria-pressed='true'] {
-        background-color: rgba(28, 31, 36, 0.95);
+        background-color: rgba(30, 41, 59, 0.95);
         color: var(--ink-primary);
-        border-color: rgba(226, 168, 75, 0.65);
+        border-color: rgba(96, 165, 250, 0.7);
         backdrop-filter: blur(8px);
       }
       .filter-pill[aria-pressed='false'] {
-        background-color: rgba(18, 20, 23, 0.85);
+        background-color: rgba(16, 23, 37, 0.85);
         color: var(--ink-secondary);
-        border-color: rgba(244, 241, 234, 0.14);
+        border-color: rgba(226, 232, 240, 0.14);
         backdrop-filter: blur(8px);
       }
       .filter-pill[aria-pressed='false']:hover {
-        background-color: rgba(28, 31, 36, 0.92);
+        background-color: rgba(30, 41, 59, 0.92);
         color: var(--ink-primary);
       }
       dialog:modal {
@@ -173,7 +172,7 @@ const jsonLd = {
       dialog::backdrop {
         overflow: hidden;
         overscroll-behavior: contain;
-        background-color: rgba(8, 9, 11, 0.76);
+        background-color: rgba(8, 12, 20, 0.76);
         backdrop-filter: blur(8px);
       }
       .soft-edge-fade-y {
@@ -222,19 +221,19 @@ const jsonLd = {
     data-selected-city=""
     data-year="all"
     data-topic="all"
-    class="relative min-h-screen w-full bg-[#0B0C0E] text-[#F4F1EA] flex flex-col justify-between overflow-x-hidden"
+    class="font-sans relative min-h-screen w-full bg-[#0C111B] text-[#F8FAFC] flex flex-col justify-between overflow-x-hidden"
   >
     <a
       href="#main-content"
-      class="visually-hidden fixed top-3 left-4 z-[60] rounded-md bg-[#F4F1EA] px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] shadow-lg"
+      class="visually-hidden fixed top-3 left-4 z-[60] rounded-md bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#0C111B] shadow-lg"
     >
       Skip to interactive map
     </a>
 
-    <!-- Restrained Dark-Room Vignette Backdrop -->
+    <!-- Restrained Cartographic Night-Sky Backdrop -->
     <div
       class="fixed inset-0 z-0 pointer-events-none"
-      style="background: radial-gradient(circle at 50% 44%, #151921 0%, #0E1014 44%, #0B0C0E 82%);"
+      style="background: radial-gradient(circle at 50% 44%, #131D30 0%, #0E1422 44%, #0C111B 82%);"
       aria-hidden="true"
     >
     </div>
@@ -269,21 +268,21 @@ const jsonLd = {
       >
         <div
           id="mobile-globe-hint-pill"
-          class="lg:hidden flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 bg-[#121417]/90 backdrop-blur-md border border-[#F4F1EA]/18 shadow-lg pointer-events-auto"
+          class="lg:hidden flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 bg-[#101725]/92 backdrop-blur-md border border-[#E2E8F0]/18 shadow-lg pointer-events-auto"
         >
-          <span class="text-xs text-[#C6C2B8]">Drag globe · Tap a city</span>
-          <span class="h-3 w-[1px] bg-[#F4F1EA]/18" aria-hidden="true"></span>
+          <span class="text-xs text-[#CBD5E1]">Drag globe · Tap a city</span>
+          <span class="h-3 w-[1px] bg-[#E2E8F0]/18" aria-hidden="true"></span>
           <button
             type="button"
             data-action="reset-city"
-            class="text-xs text-[#C6C2B8] hover:text-[#F4F1EA] px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+            class="text-xs text-[#CBD5E1] hover:text-white px-1.5 py-0.5 rounded transition-colors cursor-pointer"
           >
             Reset
           </button>
           <button
             type="button"
             data-action="toggle-motion"
-            class="text-xs text-[#C6C2B8] hover:text-[#F4F1EA] px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+            class="text-xs text-[#CBD5E1] hover:text-white px-1.5 py-0.5 rounded transition-colors cursor-pointer"
           >
             Pause
           </button>
@@ -301,10 +300,10 @@ const jsonLd = {
     <SignalDrawer initialEvent={initialEvent} mode="map" />
 
     <!-- Full Searchable Talks Archive Dialog -->
-    <ArchiveMatrix atlas={atlas} />
+    <ArchiveMatrix atlas={atlas} theme="dark" />
 
     <!-- Speaker Bio Dialog -->
-    <AboutModal atlas={atlas} />
+    <AboutModal atlas={atlas} theme="dark" />
 
     <!-- Build-Time Slimmed Atlas Data Payload -->
     <script
