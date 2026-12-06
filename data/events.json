@@ -1165,5 +1165,20 @@
       "Serverless"
     ],
     "eventUrl": "https://gdsc.community.dev/events/details/developer-student-clubs-istanbul-aydin-university-presents-managing-applications-on-google-cloud/"
+  },
+  {
+    "id": "devfest-sanliurfa-2022",
+    "date": "2022-12-23",
+    "event": "DevFest '22 Şanlıurfa",
+    "city": "Online",
+    "talk": "Introduction to Google Cloud",
+    "photos": [],
+    "description": "Online livestream session at DevFest '22 Şanlıurfa introducing Google Cloud fundamentals and what developers can build across its core services, compute options, and cloud ecosystem.",
+    "topics": [
+      "Google Cloud",
+      "Cloud Computing",
+      "Cloud Architecture"
+    ],
+    "recordingUrl": "https://www.youtube.com/watch?v=WG0HfG3jkQs"
   }
 ]

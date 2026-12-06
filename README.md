@@ -14,7 +14,7 @@ The website combines an interactive 3D WebGL Earth globe with a structured multi
 2. **4-Mode Discovery Deck**:
    - **Globe View**: Prominent speaking hubs, full destination selector, and a tabbed city inspector (**Talks**, **Photos**, **About**).
    - **Regions View**: Geographic distribution across **Türkiye**, **Central Asia**, **Middle East & North Africa**, **Europe, Balkans & Caucasus**, and **Online & Global Broadcasts**.
-   - **Timeline View**: Chronological era narratives and talk cards across **2023 → 2026**.
+   - **Timeline View**: Chronological era narratives and talk cards across **2022 → 2026**.
    - **Topics View**: 5 core architectural tracks (**AI Agents & GenAI**, **Kubernetes & Platform Engineering**, **AI/ML & MLOps**, **Cloud & Serverless Architecture**, **DevOps, SRE & Community**).
 3. **Chronological Timeline Strip**: Bottom horizontal signal strip with year tabs (including per-year talk counts), active topic filter badges, and smooth scroll controls.
 4. **Searchable Full Archive Modal (`⌘K` / `/`)**: Full-screen native `<dialog>` matrix supporting instant free-text search, session format filters (`All`, `Talk`, `Workshop`, `Keynote`), topic cluster filters, year filters, and city filters.
@@ -31,7 +31,7 @@ The website combines an interactive 3D WebGL Earth globe with a structured multi
 ├── README.md                       # Site documentation & maintenance guide
 │
 ├── data/
-│   ├── events.json                 # Authoritative speaking event database (70 events)
+│   ├── events.json                 # Authoritative speaking event database (71 events)
 │   ├── locations.json              # Verified city coordinates, country codes & regional notes (33 physical cities)
 │   └── land.json                   # Public-domain Natural Earth 110m vector land geometry
 │

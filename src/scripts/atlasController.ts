@@ -56,6 +56,8 @@ const ERA_NARRATIVES: Record<string, string> = {
     '2024 — Running ML workloads on containers, MLOps pipelines, and multi-cluster GKE architectures.',
   '2023':
     '2023 — Deep dives into Kubernetes scheduler internals, Knative serverless, and cloud foundations.',
+  '2022':
+    '2022 — Community foundations and introductory Google Cloud talks.',
 };
 
 export function escapeHtml(value: string): string {
@@ -117,7 +119,7 @@ export class SpeakingAtlasController {
     if (year !== 'all' && ERA_NARRATIVES[year]) {
       return ERA_NARRATIVES[year];
     }
-    return `${this.atlas.metrics.totalTalks} sessions from 2023 to 2026 across cloud architecture, GKE internals, and multi-agent AI systems.`;
+    return `${this.atlas.metrics.totalTalks} sessions from 2022 to 2026 across cloud architecture, GKE internals, and multi-agent AI systems.`;
   }
 
   private syncBodyAttributes(): void {

@@ -15,9 +15,9 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
   it('computes exact metrics from authoritative data/events.json and data/locations.json', () => {
     const atlas = buildSpeakingAtlas(rawEvents, rawLocations);
 
-    expect(atlas.metrics.totalTalks).toBe(70);
+    expect(atlas.metrics.totalTalks).toBe(71);
     expect(atlas.metrics.physicalTalks).toBe(59);
-    expect(atlas.metrics.onlineTalks).toBe(11);
+    expect(atlas.metrics.onlineTalks).toBe(12);
     expect(atlas.metrics.uniqueCountries).toBe(14);
     expect(atlas.metrics.uniqueCities).toBe(33);
     expect(atlas.metrics.mentorJudgeCount).toBe(3);
@@ -59,7 +59,7 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
     expect(onlineCity).toBeUndefined();
 
     const onlineEvents = atlas.events.filter((e) => e.isOnline);
-    expect(onlineEvents).toHaveLength(11);
+    expect(onlineEvents).toHaveLength(12);
     for (const ev of onlineEvents) {
       expect(ev.locationId).toBeNull();
       expect(ev.lat).toBeNull();
@@ -135,7 +135,7 @@ describe('Global Speaking Atlas Geographic & Aggregation Engine', () => {
 
     const hydrated = hydrateClientAtlas(slimPayload);
     expect(hydrated.metrics).toEqual(fullAtlas.metrics);
-    expect(hydrated.events).toHaveLength(70);
+    expect(hydrated.events).toHaveLength(71);
     expect(hydrated.cities).toHaveLength(33);
 
     const istanbul = hydrated.cities.find((c) => c.id === 'istanbul-tr');
