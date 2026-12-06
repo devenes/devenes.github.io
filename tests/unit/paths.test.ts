@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { escapeHtml } from '../../src/scripts/atlasController';
-import { formatCoordinates, formatSignalDate, withBase } from '../../src/utils/paths';
+import {
+  formatCoordinates,
+  formatEditorialDate,
+  formatEventVenueLine,
+  formatSignalDate,
+  withBase,
+} from '../../src/utils/paths';
 
 describe('ORBIT Path & Signal Date Utilities', () => {
   it('resolves relative paths against root and subpath BASE_URL values', () => {
@@ -26,6 +32,24 @@ describe('ORBIT Path & Signal Date Utilities', () => {
     expect(formatSignalDate('2025-03-15')).toBe('MAR 15, 2025');
     expect(formatSignalDate('2025-02-08')).toBe('FEB 8, 2025');
     expect(formatSignalDate('2025-01-25')).toBe('JAN 25, 2025');
+  });
+
+  it('formats mixed-case editorial dates and deduplicates event city names', () => {
+    expect(formatEditorialDate('2026-11-28')).toBe('28 Nov 2026');
+    expect(formatEditorialDate('2025-02-08')).toBe('8 Feb 2025');
+
+    expect(formatEventVenueLine('DevFest Skopje 2026', 'Skopje', 'North Macedonia')).toBe(
+      'DevFest Skopje 2026 · North Macedonia'
+    );
+    expect(formatEventVenueLine('Damanhour DevFest 2026', 'Damanhour', 'Egypt')).toBe(
+      'Damanhour DevFest 2026 · Egypt'
+    );
+    expect(
+      formatEventVenueLine('1st National AI in Surgery Congress', 'Istanbul', 'Türkiye')
+    ).toBe('1st National AI in Surgery Congress · Istanbul');
+    expect(formatEventVenueLine('Cloud Community Webinar', 'Online')).toBe(
+      'Cloud Community Webinar · Online'
+    );
   });
 
   it('formats geographic coordinates with accurate N/S and E/W hemisphere labels', () => {

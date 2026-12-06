@@ -33,7 +33,7 @@ const inactiveLinkClass = isMap
   class={
     isMap
       ? 'fixed top-0 inset-x-0 z-30 min-h-16 md:min-h-[4.25rem] px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 pointer-events-none select-none'
-      : 'sticky top-0 z-30 min-h-14 md:min-h-16 px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 bg-[#FAF9F5]/92 backdrop-blur-sm border-b border-[#E6E3DC] select-none'
+      : 'sticky top-0 z-30 bg-[#FAF9F5]/92 backdrop-blur-sm border-b border-[#E6E3DC] select-none'
   }
 >
   {
@@ -44,130 +44,102 @@ const inactiveLinkClass = isMap
     )
   }
 
-  <!-- Left: Personal Wordmark -->
-  <div class="relative z-10 flex items-center shrink-0 pointer-events-auto">
-    <a
-      href={withBase('')}
-      data-testid="nav-brand-link"
-      data-action={isHome ? 'reset-home' : undefined}
-      class="group flex items-baseline gap-2 text-left rounded-sm py-0.5 whitespace-nowrap"
-      aria-label="Enes Turan — Google Developer Expert (Home)"
-    >
-      <span
-        class={`font-sans text-[0.9375rem] sm:text-base font-bold tracking-[-0.025em] ${
-          isMap ? 'text-[#F8FAFC]' : 'text-[#161614]'
-        }`}
-      >
-        Enes Turan
-      </span>
-    </a>
-  </div>
-
-  <!-- Center: Calm Flat Navigation -->
-  <nav
-    class="relative z-10 hidden md:flex items-center pointer-events-auto text-xs lg:text-[0.8125rem] whitespace-nowrap"
-    aria-label="Primary"
+  <div
+    class={
+      isMap
+        ? 'relative z-10 w-full flex items-center justify-between gap-2'
+        : 'relative z-10 mx-auto w-full max-w-4xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
+    }
   >
-    <ul class="flex items-center gap-4 lg:gap-6 list-none m-0 p-0">
-      <li>
-        <a
-          href={withBase('')}
-          data-action={isHome ? 'reset-home' : undefined}
-          data-nav-link={hasOverlayModals ? 'home' : undefined}
-          data-testid="nav-overview-link"
-          aria-current={isHome ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
-            isHome ? activeLinkClass : inactiveLinkClass
+    <!-- Left: Personal Wordmark -->
+    <div class="flex items-center shrink-0 pointer-events-auto">
+      <a
+        href={withBase('')}
+        data-testid="nav-brand-link"
+        data-action={isHome ? 'reset-home' : undefined}
+        aria-current={isHome ? 'page' : undefined}
+        class="group flex items-baseline gap-2 text-left rounded-sm py-0.5 whitespace-nowrap"
+        aria-label="Enes Turan — Google Developer Expert (Home)"
+      >
+        <span
+          class={`font-sans text-[0.9375rem] sm:text-base font-bold tracking-[-0.025em] ${
+            isMap ? 'text-[#F8FAFC]' : 'text-[#161614]'
           }`}
         >
-          Overview
-        </a>
-      </li>
-      <li>
-        <a
-          href={withBase('map/')}
-          data-action={isMap ? 'reset-atlas' : undefined}
-          data-nav-link={hasOverlayModals ? 'map' : undefined}
-          data-testid="nav-map-link"
-          aria-current={isMap ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
-            isMap ? activeLinkClass : inactiveLinkClass
-          }`}
-        >
-          Map
-        </a>
-      </li>
-      <li>
-        <a
-          href={withBase('#talks')}
-          data-action={hasOverlayModals ? 'open-archive' : undefined}
-          data-nav-link={hasOverlayModals ? 'talks' : undefined}
-          data-testid="nav-talks-btn"
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors tabular-nums ${inactiveLinkClass}`}
-        >
-          Talks ({totalTalks})
-        </a>
-      </li>
-      <li>
-        <a
-          href={withBase('#about')}
-          data-action={hasOverlayModals ? 'open-about' : undefined}
-          data-nav-link={hasOverlayModals ? 'about' : undefined}
-          data-testid="nav-about-btn"
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href={withBase('sessions/')}
-          data-testid="nav-sessions-link"
-          aria-current={currentPage === 'sessions' ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
-            isSessionsSection ? activeLinkClass : inactiveLinkClass
-          }`}
-        >
-          Topics
-        </a>
-      </li>
-      <li>
-        <a
-          href={withBase('speaker/')}
-          data-testid="nav-speaker-kit-link"
-          aria-current={currentPage === 'speaker' ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
-            currentPage === 'speaker' ? activeLinkClass : inactiveLinkClass
-          }`}
-        >
-          Speaker Kit
-        </a>
-      </li>
-      <li class="hidden lg:block">
-        <a
-          href={withBase('links/')}
-          data-testid="nav-links-link"
-          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
-        >
-          Links
-        </a>
-      </li>
-      <li class="hidden xl:block">
-        <a
-          href="https://medium.com/@devenes"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-umami-event="Nav: Writing"
-          class={`inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
-        >
-          Writing
-        </a>
-      </li>
-    </ul>
-  </nav>
+          Enes Turan
+        </span>
+      </a>
+    </div>
 
-  <!-- Right: Mobile Triggers & Contact Link -->
-  <div class="relative z-10 flex items-center gap-1.5 sm:gap-2.5 shrink-0 pointer-events-auto">
+    <!-- Center: Calm 5-Item Navigation -->
+    <nav
+      class="hidden md:flex items-center pointer-events-auto text-[0.8125rem] whitespace-nowrap"
+      aria-label="Primary"
+    >
+      <ul class="flex items-center gap-5 lg:gap-6 list-none m-0 p-0">
+        <li>
+          <a
+            href={withBase('#talks')}
+            data-action={hasOverlayModals ? 'open-archive' : undefined}
+            data-nav-link={hasOverlayModals ? 'talks' : undefined}
+            data-testid="nav-talks-btn"
+            class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
+          >
+            Talks
+          </a>
+        </li>
+        <li>
+          <a
+            href={withBase('map/')}
+            data-action={isMap ? 'reset-atlas' : undefined}
+            data-nav-link={hasOverlayModals ? 'map' : undefined}
+            data-testid="nav-map-link"
+            aria-current={isMap ? 'page' : undefined}
+            class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+              isMap ? activeLinkClass : inactiveLinkClass
+            }`}
+          >
+            Map
+          </a>
+        </li>
+        <li>
+          <a
+            href={withBase('sessions/')}
+            data-testid="nav-sessions-link"
+            aria-current={currentPage === 'sessions' ? 'page' : undefined}
+            class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+              isSessionsSection ? activeLinkClass : inactiveLinkClass
+            }`}
+          >
+            Topics
+          </a>
+        </li>
+        <li>
+          <a
+            href={withBase('speaker/')}
+            data-testid="nav-speaker-kit-link"
+            aria-current={currentPage === 'speaker' ? 'page' : undefined}
+            class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+              currentPage === 'speaker' ? activeLinkClass : inactiveLinkClass
+            }`}
+          >
+            Speaker Kit
+          </a>
+        </li>
+        <li>
+          <a
+            href={withBase('links/')}
+            data-testid="nav-links-link"
+            class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
+          >
+            Links
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Right: Mobile Triggers & Contact Link -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 pointer-events-auto">
     {
       isHome ? (
         <>
@@ -252,11 +224,12 @@ const inactiveLinkClass = isMap
       class={
         isMap
           ? 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 py-1.5 text-[0.6875rem] sm:text-xs font-medium text-[#F8FAFC] bg-[#161E2E]/90 hover:bg-[#1E293B] border border-[#E2E8F0]/18 hover:border-[#60A5FA]/50 transition-colors whitespace-nowrap'
-          : 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 py-1.5 text-[0.6875rem] sm:text-xs font-medium text-[#161614] bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] hover:border-[#161614]/35 transition-colors whitespace-nowrap'
+          : 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 md:px-0 py-1.5 md:py-1 text-[0.6875rem] sm:text-xs md:text-[0.8125rem] font-medium text-[#161614] md:text-[#1D4ED8] hover:text-[#1E40AF] bg-white md:bg-transparent border border-[#D5D1C8] md:border-0 hover:underline underline-offset-4 transition-colors whitespace-nowrap'
       }
     >
       <span class="sr-only sm:not-sr-only">{contactDesktopLabel}</span>
       <span aria-hidden="true" class="sm:hidden">Contact</span>
     </a>
+  </div>
   </div>
 </header>

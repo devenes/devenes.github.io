@@ -454,7 +454,7 @@ export class SpeakingAtlasController {
         photosContentEl.innerHTML = `<div class="grid grid-cols-2 gap-2">${allPhotos
           .map(
             (item) =>
-              `<img src="${escapeHtml(withBase(item.photo))}" alt="${escapeHtml(item.event)}" loading="lazy" decoding="async" class="rounded-lg border border-[#E2E8F0]/15 object-cover aspect-video w-full"/>`
+              `<img src="${escapeHtml(withBase(item.photo))}" alt="${escapeHtml(item.event)}" loading="lazy" decoding="async" class="rounded-lg border border-[#E2E8F0]/15 object-cover object-top aspect-[4/3] w-full"/>`
           )
           .join('')}</div>`;
       }
@@ -728,12 +728,21 @@ export class SpeakingAtlasController {
     if (photosWrapper && photosGrid) {
       if (ev.photos && ev.photos.length > 0) {
         photosWrapper.classList.remove('hidden');
-        photosGrid.innerHTML = ev.photos
-          .map(
-            (p) =>
-              `<img src="${escapeHtml(withBase(p))}" alt="${escapeHtml(ev.event)}" loading="lazy" decoding="async" class="w-full rounded-lg border border-[#E2E8F0]/15 object-cover"/>`
-          )
-          .join('');
+        if (ev.photos.length === 1) {
+          photosGrid.className = 'grid grid-cols-1 gap-2.5';
+          photosGrid.innerHTML = `<img src="${escapeHtml(withBase(ev.photos[0]))}" alt="${escapeHtml(ev.event)}" loading="lazy" decoding="async" class="w-full max-h-[380px] rounded-lg border border-[#E2E8F0]/15 object-cover object-top"/>`;
+        } else {
+          photosGrid.className = 'grid grid-cols-2 gap-2.5';
+          photosGrid.innerHTML = ev.photos
+            .map((p, idx) => {
+              const spanClass =
+                ev.photos.length % 2 === 1 && idx === 0
+                  ? 'col-span-2 aspect-[4/3]'
+                  : 'aspect-square';
+              return `<img src="${escapeHtml(withBase(p))}" alt="${escapeHtml(ev.event)} photo ${idx + 1}" loading="lazy" decoding="async" class="w-full ${spanClass} rounded-lg border border-[#E2E8F0]/15 object-cover object-top"/>`;
+            })
+            .join('');
+        }
       } else {
         photosWrapper.classList.add('hidden');
         photosGrid.innerHTML = '';

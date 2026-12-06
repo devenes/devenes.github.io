@@ -17,84 +17,54 @@ const isHome = mode === 'home';
     <section
       id="hero-overview-panel"
       data-testid="hero-overview-panel"
-      class="grid grid-cols-1 md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_276px] gap-8 md:gap-12 items-start"
+      class="grid grid-cols-1 md:grid-cols-[1fr_228px] lg:grid-cols-[1fr_256px] gap-8 md:gap-12 items-start"
     >
       <div>
         <h1
-          class="font-sans font-bold tracking-[-0.035em] leading-[1.05] text-[#161614]"
-          style="font-size: clamp(2.25rem, 1.85rem + 1.6vw, 3.1rem);"
+          class="font-sans font-bold tracking-[-0.035em] leading-[1.06] text-[#161614]"
+          style="font-size: clamp(2.2rem, 1.85rem + 1.5vw, 3rem);"
         >
           Enes Turan
         </h1>
 
-        <p class="mt-2.5 text-sm sm:text-[0.96875rem] font-medium text-[#4B4943]">
+        <p class="mt-2.5 text-sm sm:text-[0.96875rem] font-medium text-[#57544D]">
           Software Engineer at JumpCloud · Google Developer Expert
         </p>
 
-        <p class="mt-5 text-[0.96875rem] sm:text-base leading-[1.72] text-[#3B3934] max-w-[54ch]">
-          Based in Istanbul. I build production Kubernetes platforms, cloud-native systems, and
-          infrastructure for AI workloads. Since 2023, I've shared engineering notes across{' '}
-          <strong class="font-semibold text-[#161614] tabular-nums">
-            <span
-              id="hero-talk-count"
-              data-testid="metric-talks"
-              data-physical={metrics.physicalTalks}
-              data-online={metrics.onlineTalks}
-            >{metrics.totalTalks}</span> talks and workshops
-          </strong>{' '}
-          in{' '}
-          <strong class="font-semibold text-[#161614] tabular-nums">
-            <span data-testid="metric-cities">{metrics.uniqueCities}</span> cities
-          </strong>{' '}
-          and{' '}
-          <strong class="font-semibold text-[#161614] tabular-nums"><span data-testid="metric-countries">{metrics.uniqueCountries}</span> countries</strong>.
-        </p>
-
-        <p class="mt-3.5 font-mono text-xs leading-[1.6] text-[#6E6B63] tabular-nums">
-          {metrics.physicalTalks} in-person · {metrics.onlineTalks} online · {metrics.keynotesCount}{' '}
-          keynotes · {metrics.conferencesCount} conference talks · {metrics.workshopsCount}{' '}
-          workshops · {metrics.mentorJudgeCount} mentor &amp; judge
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button
-            type="button"
-            data-action="open-archive"
-            data-testid="browse-all-talks-btn"
-            class="inline-flex items-center rounded-md px-4 py-2 text-xs sm:text-[0.8125rem] font-semibold text-white bg-[#161614] hover:bg-[#1D4ED8] transition-colors cursor-pointer"
-          >
-            Browse all {metrics.totalTalks} talks
-          </button>
-
-          <a
-            href={withBase('map/')}
-            data-testid="hero-explore-map-link"
-            class="text-xs sm:text-[0.8125rem] font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors"
-          >
-            3D speaking map
-          </a>
-
-          <a
-            href={withBase('sessions/')}
-            data-testid="hero-sessions-link"
-            class="text-xs sm:text-[0.8125rem] font-medium text-[#4B4943] hover:text-[#1D4ED8] underline underline-offset-4 decoration-[#D5D1C8] hover:decoration-[#1D4ED8] transition-colors"
-          >
-            Session proposals
-          </a>
-
-          <a
-            href={withBase('speaker/')}
-            data-testid="hero-speaker-kit-link"
-            class="text-xs sm:text-[0.8125rem] font-medium text-[#4B4943] hover:text-[#1D4ED8] underline underline-offset-4 decoration-[#D5D1C8] hover:decoration-[#1D4ED8] transition-colors"
-          >
-            Speaker kit
-          </a>
+        <div class="mt-6 space-y-4 text-[0.96875rem] sm:text-base leading-[1.74] text-[#2F2D29] max-w-[56ch]">
+          <p>
+            I'm a software engineer based in Istanbul, working on cloud infrastructure and
+            production Kubernetes platforms at JumpCloud. Outside day-to-day engineering, I spend a
+            lot of time breaking and fixing AI workloads on GKE—and sharing what actually holds up
+            in production.
+          </p>
+          <p>
+            Since 2023, that's brought me to{' '}
+            <button
+              type="button"
+              data-action="open-archive"
+              data-testid="browse-all-talks-btn"
+              class="inline p-0 m-0 font-semibold text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors cursor-pointer tabular-nums"
+            ><span
+                id="hero-talk-count"
+                data-testid="metric-talks"
+                data-physical={metrics.physicalTalks}
+                data-online={metrics.onlineTalks}
+              >{metrics.totalTalks}</span> talks and workshops</button>{' '}
+            across{' '}
+            <a
+              href={withBase('map/')}
+              data-testid="hero-explore-map-link"
+              class="font-semibold text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors tabular-nums"
+            ><span data-testid="metric-cities">{metrics.uniqueCities}</span> cities and <span data-testid="metric-countries">{metrics.uniqueCountries}</span> countries</a>{' '}
+            in Europe, MENA, and Central Asia.
+          </p>
         </div>
       </div>
 
       <!-- Authentic Keynote Stage Photograph -->
-      <figure data-testid="home-stage-photo" class="w-full max-w-[280px] sm:max-w-[300px] md:max-w-none">
-        <div class="overflow-hidden rounded-lg border border-[#E6E3DC] bg-[#F3F1EB] shadow-[0_10px_28px_rgba(22,22,20,0.08)]">
+      <figure data-testid="home-stage-photo" class="w-full max-w-[260px] sm:max-w-[280px] md:max-w-none">
+        <div class="overflow-hidden rounded-lg border border-[#E6E3DC] bg-[#F3F1EB]">
           <img
             src={withBase('assets/profile/enes-turan-pp.jpg')}
             alt="Enes Turan speaking on stage"
@@ -105,15 +75,6 @@ const isHome = mode === 'home';
             class="aspect-[4/4.2] w-full object-cover object-top"
           />
         </div>
-        <figcaption class="mt-2.5 flex items-center justify-between gap-2 font-mono text-[0.6875rem] text-[#6E6B63]">
-          <span>Istanbul · On stage</span>
-          <a
-            href={withBase('speaker/#photos')}
-            class="text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-2 transition-colors"
-          >
-            Photos
-          </a>
-        </figcaption>
       </figure>
     </section>
   ) : (
