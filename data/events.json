@@ -212,8 +212,14 @@
     "date": "2026-09-27",
     "event": "DevFest Dubai 2026",
     "city": "Dubai, UAE",
-    "talk": "Kubernetes for AI",
-    "photos": [],
+    "talk": "Google Kubernetes Engine for AI at Scale",
+    "photos": [
+      "assets/events/devfest-dubai-2026/01.jpg",
+      "assets/events/devfest-dubai-2026/02.jpg",
+      "assets/events/devfest-dubai-2026/03.jpg",
+      "assets/events/devfest-dubai-2026/04.jpg",
+      "assets/events/devfest-dubai-2026/05.jpg"
+    ],
     "description": "Architecting and scaling Kubernetes infrastructure on Google Kubernetes Engine (GKE) for modern AI agents and large-scale model inference workloads.\n\nCovers isolated agent execution with Agent Sandbox, hardware-aware GPU/TPU scheduling via Dynamic Resource Allocation (DRA), fast pod startup, and intelligent LLM traffic routing with GKE Inference Gateway and vLLM.",
     "topics": [
       "Kubernetes",
