@@ -22,6 +22,14 @@ const keyProfiles = SPEAKER_PROFILE.socialLinks.filter((s) =>
 
 const recentPhotoMoments = [
   {
+    eventId: 'devfest-dubai-2026',
+    src: 'assets/events/devfest-dubai-2026/01.jpg',
+    alt: 'Enes Turan presenting Kubernetes for AI at Scale during DevFest Dubai 2026',
+    caption: 'DevFest Dubai',
+    subcaption: 'Sep 2026',
+    objectPosition: 'object-[15%_15%]',
+  },
+  {
     eventId: 'devfest-skopje-2026',
     src: 'assets/events/devfest-skopje-2026/01.jpg',
     alt: 'Enes Turan presenting on isolating AI agents at DevFest Skopje 2026',
@@ -205,6 +213,94 @@ const jsonLd = {
           outline-color: Highlight;
         }
       }
+      @property --fade-start {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+      }
+      @property --fade-end {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+      }
+      .moments-carousel-track {
+        position: relative;
+        display: flex;
+        gap: 0.875rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        touch-action: manipulation;
+        scrollbar-width: none;
+        --fade-size: 2rem;
+        --fade-dir: right;
+        --fade-start-pos: 0;
+        --fade-end-pos: 100%;
+        scroll-padding-inline: var(--fade-size);
+        mask:
+          linear-gradient(black, black) no-clip subtract,
+          linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 /
+            var(--fade-start) 100% no-repeat no-clip,
+          linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 /
+            var(--fade-end) 100% no-repeat no-clip;
+        animation:
+          reveal-fade-start linear both,
+          hide-fade-end linear both;
+        animation-timeline: scroll(self inline);
+        animation-range:
+          0 var(--fade-size),
+          calc(100% - var(--fade-size)) 100%;
+      }
+      .moments-carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+      .moments-carousel-track.more-start {
+        --fade-start: var(--fade-size);
+      }
+      .moments-carousel-track.more-end {
+        --fade-end: var(--fade-size);
+      }
+      @supports not (animation-timeline: scroll()) {
+        .moments-carousel-track {
+          transition:
+            --fade-start 0.2s,
+            --fade-end 0.2s;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .moments-carousel-track {
+          scroll-behavior: smooth;
+        }
+      }
+      @keyframes reveal-fade-start {
+        to {
+          --fade-start: var(--fade-size);
+        }
+      }
+      @keyframes hide-fade-end {
+        from {
+          --fade-end: var(--fade-size);
+        }
+      }
+      .moments-marker-dot {
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 9999px;
+        background-color: #d5d1c8;
+        transition:
+          width 0.2s ease,
+          background-color 0.2s ease;
+      }
+      [data-moment-marker][aria-current='true'] .moments-marker-dot {
+        width: 1.25rem;
+        background-color: #1d4ed8;
+      }
+      [data-moment-marker]:hover .moments-marker-dot {
+        background-color: #6e6b63;
+      }
+      [data-moment-marker][aria-current='true']:hover .moments-marker-dot {
+        background-color: #1d4ed8;
+      }
     </style>
   </head>
 
@@ -273,56 +369,131 @@ const jsonLd = {
         <!-- 3. Recent Talks: Concise 6-Row Editorial Ledger -->
         <RecentSignals atlas={atlas} variant="home" />
 
-        <!-- 4. From Recent Events: Authentic 2026 Stage & Community Photographs -->
+        <!-- 4. From Recent Events: Authentic 2026 Stage & Community Highlights Carousel -->
         <section
           aria-labelledby="moments-heading"
+          aria-roledescription="carousel"
           data-testid="home-photos-section"
           class="pt-10 border-t border-[#E6E3DC]"
         >
-          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-            <h2
-              id="moments-heading"
-              class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
-            >
-              From recent events
-            </h2>
-            <span class="font-mono text-xs text-[#6E6B63]">
-              2026 DevFest season · Click for talk notes
-            </span>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2
+                id="moments-heading"
+                class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
+              >
+                From recent events
+              </h2>
+              <p class="mt-0.5 font-mono text-xs text-[#6E6B63]">
+                2026 DevFest season · Click for talk notes
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="moments-scroll-prev"
+                data-testid="moments-scroll-prev"
+                aria-label="Previous event highlight"
+                aria-disabled="true"
+                style="touch-action: manipulation;"
+                class="min-h-[1.875rem] min-w-[1.875rem] px-2 rounded-md flex items-center justify-center bg-white hover:bg-[#F3F1EB] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed border border-[#D5D1C8] text-[#161614] transition-colors cursor-pointer text-xs"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                id="moments-scroll-next"
+                data-testid="moments-scroll-next"
+                aria-label="Next event highlight"
+                aria-disabled="false"
+                style="touch-action: manipulation;"
+                class="min-h-[1.875rem] min-w-[1.875rem] px-2 rounded-md flex items-center justify-center bg-white hover:bg-[#F3F1EB] aria-disabled:opacity-35 aria-disabled:cursor-not-allowed border border-[#D5D1C8] text-[#161614] transition-colors cursor-pointer text-xs"
+              >
+                →
+              </button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div
+            id="moments-carousel-track"
+            data-testid="moments-carousel-track"
+            tabindex="0"
+            role="group"
+            aria-label="Recent event highlights"
+            class="moments-carousel-track pb-1"
+          >
             {
-              recentPhotoMoments.map((moment) => (
-                <button
-                  type="button"
-                  data-action="open-event"
-                  data-event-id={moment.eventId}
-                  data-testid={`home-photo-${moment.eventId}`}
-                  aria-label={`Open talk notes and photos from ${moment.caption}`}
-                  class="group text-left focus-visible:outline-none cursor-pointer"
+              recentPhotoMoments.map((moment, idx) => (
+                <div
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${idx + 1} of ${recentPhotoMoments.length}`}
+                  data-moment-slide
+                  data-slide-index={idx}
+                  data-slide-caption={moment.caption}
+                  class="flex-none w-[206px] sm:w-[228px] snap-start"
                 >
-                  <div class="overflow-hidden rounded-lg border border-[#E6E3DC] group-hover:border-[#1D4ED8]/50 bg-[#F3F1EB] transition-colors">
-                    <img
-                      src={withBase(moment.src)}
-                      alt={moment.alt}
-                      loading="lazy"
-                      decoding="async"
-                      class={`aspect-square w-full object-cover ${moment.objectPosition} transition-transform duration-300 group-hover:scale-[1.03]`}
-                    />
-                  </div>
-                  <div class="mt-2">
-                    <div class="text-xs font-medium text-[#161614] group-hover:text-[#1D4ED8] transition-colors leading-snug">
-                      {moment.caption}
+                  <button
+                    type="button"
+                    data-action="open-event"
+                    data-event-id={moment.eventId}
+                    data-testid={`home-photo-${moment.eventId}`}
+                    aria-label={`Open talk notes and photos from ${moment.caption}`}
+                    class="w-full group text-left rounded-lg cursor-pointer"
+                  >
+                    <div class="overflow-hidden rounded-lg border border-[#E6E3DC] group-hover:border-[#1D4ED8]/50 bg-[#F3F1EB] transition-colors">
+                      <img
+                        src={withBase(moment.src)}
+                        alt={moment.alt}
+                        loading={idx < 4 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        class={`aspect-square w-full object-cover ${moment.objectPosition} transition-transform duration-300 group-hover:scale-[1.03]`}
+                      />
                     </div>
-                    <div class="font-mono text-[0.6875rem] text-[#6E6B63]">
-                      {moment.subcaption}
+                    <div class="mt-2">
+                      <div class="text-xs font-medium text-[#161614] group-hover:text-[#1D4ED8] transition-colors leading-snug truncate">
+                        {moment.caption}
+                      </div>
+                      <div class="font-mono text-[0.6875rem] text-[#6E6B63]">
+                        {moment.subcaption}
+                      </div>
                     </div>
-                  </div>
-                </button>
+                  </button>
+                </div>
               ))
             }
           </div>
+
+          <p
+            id="moments-carousel-status"
+            class="visually-hidden"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <nav
+            id="moments-carousel-markers"
+            data-testid="moments-carousel-markers"
+            aria-label="Choose a recent event highlight"
+            class="mt-3 flex items-center justify-center gap-0.5"
+          >
+            {
+              recentPhotoMoments.map((moment, idx) => (
+                <button
+                  type="button"
+                  data-moment-marker
+                  data-slide-index={idx}
+                  aria-label={`Show ${moment.caption} (${idx + 1} of ${recentPhotoMoments.length})`}
+                  aria-current={idx === 0 ? 'true' : undefined}
+                  style="touch-action: manipulation;"
+                  class="min-w-[24px] min-h-[24px] flex items-center justify-center rounded-full cursor-pointer"
+                >
+                  <span aria-hidden="true" class="moments-marker-dot" />
+                </button>
+              ))
+            }
+          </nav>
         </section>
 
         <!-- 5. Warm Human Closing & Elsewhere -->

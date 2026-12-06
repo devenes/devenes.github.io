@@ -58,13 +58,15 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
       'DevFest Skopje 2026 · Skopje'
     );
 
-    // Verify living Currently section, 4 loaded real 2026 event photos, and warm closing links
+    // Verify living Currently section, 5 loaded real 2026 event photos in highlights carousel (Dubai 1st), and warm closing links
     await expect(page.getByTestId('home-currently-section')).toBeVisible();
     const photosSection = page.getByTestId('home-photos-section');
     await expect(photosSection).toBeVisible();
+    const photoButtons = photosSection.locator('[data-action="open-event"]');
+    await expect(photoButtons.first()).toHaveAttribute('data-event-id', 'devfest-dubai-2026');
     const photoImages = photosSection.locator('img');
-    await expect(photoImages).toHaveCount(4);
-    for (let i = 0; i < 4; i++) {
+    await expect(photoImages).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
       await photoImages.nth(i).scrollIntoViewIfNeeded();
       await expect
         .poll(() =>
@@ -74,6 +76,23 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
         )
         .toBe(true);
     }
+
+    // Exercise highlights carousel prev/next controls
+    const carouselTrack = page.getByTestId('moments-carousel-track');
+    await carouselTrack.evaluate((el) => {
+      el.scrollLeft = 0;
+    });
+    await expect(page.getByTestId('moments-scroll-prev')).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.getByTestId('moments-scroll-next')).toHaveAttribute('aria-disabled', 'false');
+    await page.getByTestId('moments-scroll-next').click();
+    await expect
+      .poll(() => carouselTrack.evaluate((el) => el.scrollLeft))
+      .toBeGreaterThan(0);
+    await expect(page.getByTestId('moments-scroll-prev')).toHaveAttribute('aria-disabled', 'false');
+    await page.getByTestId('moments-scroll-prev').click();
+    await expect
+      .poll(() => carouselTrack.evaluate((el) => el.scrollLeft))
+      .toBeLessThanOrEqual(4);
 
     await expect(page.getByTestId('home-connect-section')).toBeVisible();
     await expect(page.getByTestId('hero-explore-map-link')).toHaveAttribute('href', '/map/');
@@ -208,7 +227,14 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
 
-    // Clicking a photo card in "From recent events" opens that event's drawer with its photo
+    // Clicking a photo card in "From recent events" opens that event's drawer with its photos
+    await page.getByTestId('home-photo-devfest-dubai-2026').click();
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText('Dubai, UAE');
+    await expect(drawer.locator('#drawer-photos-grid img')).toHaveCount(5);
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+
     await page.getByTestId('home-photo-devfest-atyrau-2026').click();
     await expect(drawer).toBeVisible();
     await expect(drawer).toContainText('Atyrau, Kazakhstan');
@@ -352,7 +378,9 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.goto('/#devfest-dubai-2026');
     const homeDrawer = page.getByTestId('signal-drawer');
     await expect(homeDrawer).toBeVisible();
-    await expect(page.getByTestId('signal-drawer-title')).toHaveText('Kubernetes for AI');
+    await expect(page.getByTestId('signal-drawer-title')).toHaveText(
+      'Google Kubernetes Engine for AI at Scale'
+    );
     await page.keyboard.press('Escape');
     await expect(homeDrawer).toBeHidden();
 
@@ -366,7 +394,9 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.goto('/map/#devfest-dubai-2026');
     const mapDrawer = page.getByTestId('signal-drawer');
     await expect(mapDrawer).toBeVisible();
-    await expect(page.getByTestId('signal-drawer-title')).toHaveText('Kubernetes for AI');
+    await expect(page.getByTestId('signal-drawer-title')).toHaveText(
+      'Google Kubernetes Engine for AI at Scale'
+    );
     await expect(page.locator('body')).toHaveAttribute('data-selected-city', 'dubai-ae');
     await page.keyboard.press('Escape');
     await expect(mapDrawer).toBeHidden();

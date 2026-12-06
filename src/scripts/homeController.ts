@@ -38,6 +38,7 @@ export class HomePageController {
     this.bindEvents();
     this.syncBodyAttributes();
     this.updateTimelineScrollButtons();
+    this.initMomentsCarousel();
     this.applyHashRoute(window.location.hash);
   }
 
@@ -223,6 +224,240 @@ export class HomePageController {
       track.scrollLeft = 0;
     }
     this.updateTimelineScrollButtons();
+  }
+
+  private initMomentsCarousel(): void {
+    const track = document.getElementById('moments-carousel-track');
+    const prevBtn = document.getElementById('moments-scroll-prev');
+    const nextBtn = document.getElementById('moments-scroll-next');
+    const statusEl = document.getElementById('moments-carousel-status');
+    const slides = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-moment-slide]')
+    );
+    const markers = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-moment-marker]')
+    );
+    if (!track || slides.length === 0) return;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let activeIndex = 0;
+    let settledIndex = 0;
+    let pendingTargetIndex: number | null = null;
+    let pendingTargetLeft: number | null = null;
+    let hasInteracted = false;
+    let scrollRafId: number | null = null;
+    let settleTimerId: number | null = null;
+
+    const getScrollPaddingInline = (): number => {
+      const val = parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0');
+      return Number.isFinite(val) ? val : 0;
+    };
+
+    const getSlideScrollLeft = (index: number): number => {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      const slide = slides[clamped];
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      const pad = getScrollPaddingInline();
+      const rawLeft = Math.max(0, slide.offsetLeft - pad);
+      return Math.min(maxScrollLeft, rawLeft);
+    };
+
+    const getNearestSlideIndex = (): number => {
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxScrollLeft > 4 && track.scrollLeft >= maxScrollLeft - 4) {
+        return slides.length - 1;
+      }
+      const pad = getScrollPaddingInline();
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < slides.length; i++) {
+        const target = Math.max(0, slides[i].offsetLeft - pad);
+        const dist = Math.abs(track.scrollLeft - target);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    };
+
+    const syncButtonsAndMarkers = (markerIndex: number): void => {
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      const atStart = track.scrollLeft <= 4;
+      const atEnd = maxScrollLeft <= 4 || track.scrollLeft >= maxScrollLeft - 4;
+
+      prevBtn?.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+      nextBtn?.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+
+      if (markerIndex !== activeIndex || !markers[markerIndex]?.hasAttribute('aria-current')) {
+        activeIndex = markerIndex;
+        markers.forEach((btn, idx) => {
+          if (idx === markerIndex) {
+            btn.setAttribute('aria-current', 'true');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+      }
+    };
+
+    const handleScrollSettled = (): void => {
+      // Ignore settles that occur at the pre-scroll origin while a scripted scroll is queued
+      if (
+        pendingTargetLeft !== null &&
+        Math.abs(track.scrollLeft - pendingTargetLeft) > 8
+      ) {
+        return;
+      }
+
+      const resolvedIndex =
+        pendingTargetIndex !== null ? pendingTargetIndex : getNearestSlideIndex();
+      pendingTargetIndex = null;
+      pendingTargetLeft = null;
+
+      syncButtonsAndMarkers(resolvedIndex);
+
+      if (hasInteracted && resolvedIndex !== settledIndex && statusEl) {
+        settledIndex = resolvedIndex;
+        const caption = slides[resolvedIndex]?.dataset.slideCaption ?? '';
+        statusEl.textContent = `Slide ${resolvedIndex + 1} of ${slides.length}${caption ? `: ${caption}` : ''}`;
+      } else {
+        settledIndex = resolvedIndex;
+      }
+    };
+
+    const scrollToSlide = (targetIndex: number): void => {
+      const clamped = Math.max(0, Math.min(slides.length - 1, targetIndex));
+      const targetLeft = getSlideScrollLeft(clamped);
+      hasInteracted = true;
+      pendingTargetIndex = clamped;
+      pendingTargetLeft = targetLeft;
+      syncButtonsAndMarkers(clamped);
+
+      if (Math.abs(track.scrollLeft - targetLeft) <= 2) {
+        handleScrollSettled();
+        return;
+      }
+
+      track.scrollTo({
+        left: targetLeft,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      });
+
+      if (prefersReducedMotion()) {
+        handleScrollSettled();
+      }
+    };
+
+    const stepCarousel = (direction: -1 | 1): void => {
+      const currentLeft =
+        pendingTargetLeft !== null ? pendingTargetLeft : track.scrollLeft;
+      if (direction === 1) {
+        let nextIdx = slides.length - 1;
+        for (let i = 0; i < slides.length; i++) {
+          if (getSlideScrollLeft(i) > currentLeft + 8) {
+            nextIdx = i;
+            break;
+          }
+        }
+        scrollToSlide(nextIdx);
+      } else {
+        let prevIdx = 0;
+        for (let i = slides.length - 1; i >= 0; i--) {
+          if (getSlideScrollLeft(i) < currentLeft - 8) {
+            prevIdx = i;
+            break;
+          }
+        }
+        scrollToSlide(prevIdx);
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      if (prevBtn.getAttribute('aria-disabled') === 'true') return;
+      stepCarousel(-1);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (nextBtn.getAttribute('aria-disabled') === 'true') return;
+      stepCarousel(1);
+    });
+
+    markers.forEach((marker, idx) => {
+      marker.addEventListener('click', () => {
+        scrollToSlide(idx);
+      });
+    });
+
+    const markUserInteraction = (): void => {
+      hasInteracted = true;
+    };
+    track.addEventListener('pointerdown', markUserInteraction, { passive: true });
+    track.addEventListener('wheel', markUserInteraction, { passive: true });
+    track.addEventListener('keydown', markUserInteraction);
+
+    const supportsScrollEnd = 'onscrollend' in window;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (pendingTargetIndex === null) {
+          if (scrollRafId === null) {
+            scrollRafId = window.requestAnimationFrame(() => {
+              scrollRafId = null;
+              syncButtonsAndMarkers(getNearestSlideIndex());
+            });
+          }
+        }
+
+        if (!supportsScrollEnd) {
+          if (settleTimerId !== null) window.clearTimeout(settleTimerId);
+          settleTimerId = window.setTimeout(() => {
+            settleTimerId = null;
+            handleScrollSettled();
+          }, 140);
+        }
+      },
+      { passive: true }
+    );
+
+    if (supportsScrollEnd) {
+      track.addEventListener('scrollend', handleScrollSettled);
+    }
+
+    window.addEventListener(
+      'resize',
+      () => {
+        syncButtonsAndMarkers(getNearestSlideIndex());
+      },
+      { passive: true }
+    );
+
+    // Edge-fade fallback where CSS scroll-driven animations are unsupported
+    if (
+      typeof CSS !== 'undefined' &&
+      !CSS.supports('animation-timeline', 'scroll()') &&
+      'IntersectionObserver' in window
+    ) {
+      const first = slides[0];
+      const last = slides[slides.length - 1];
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            track.classList.toggle(
+              target === first ? 'more-start' : 'more-end',
+              intersectionRatio < 1
+            );
+          }
+        },
+        { root: track, threshold: 1, rootMargin: '1px' }
+      );
+      observer.observe(first);
+      observer.observe(last);
+    }
+
+    syncButtonsAndMarkers(0);
   }
 
   private updateTimelineScrollButtons(): void {
