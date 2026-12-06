@@ -390,8 +390,12 @@
     "date": "2025-11-29",
     "event": "DevFest Denizli 2025",
     "city": "Denizli, Türkiye",
-    "talk": "AI Agents and ADK",
-    "photos": [],
+    "talk": "AI Agents and Agent Development Kit with Vertex AI",
+    "photos": [
+      "assets/events/devfest-denizli-2025/01.jpg",
+      "assets/events/devfest-denizli-2025/02.jpg",
+      "assets/events/devfest-denizli-2025/03.jpg"
+    ],
     "description": "Technical talk unpacking agentic AI workflows with Google Agent Development Kit (ADK) and the Gemini platform.\n\nExamines short- and long-term memory structures, deterministic tool calling, multi-agent delegation, and evaluation guardrails for moving LLM applications from prototype to production.",
     "topics": [
       "AI Agents",

@@ -58,15 +58,15 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
       'DevFest Skopje 2026 · Skopje'
     );
 
-    // Verify living Currently section, 6 loaded real 2026 event photos in highlights carousel (Dubai 1st), and warm closing links
+    // Verify living Currently section, 7 loaded event photos in highlights carousel (Dubai 1st), and warm closing links
     await expect(page.getByTestId('home-currently-section')).toBeVisible();
     const photosSection = page.getByTestId('home-photos-section');
     await expect(photosSection).toBeVisible();
     const photoButtons = photosSection.locator('[data-action="open-event"]');
     await expect(photoButtons.first()).toHaveAttribute('data-event-id', 'devfest-dubai-2026');
     const photoImages = photosSection.locator('img');
-    await expect(photoImages).toHaveCount(6);
-    for (let i = 0; i < 6; i++) {
+    await expect(photoImages).toHaveCount(7);
+    for (let i = 0; i < 7; i++) {
       await photoImages.nth(i).scrollIntoViewIfNeeded();
       await expect
         .poll(() =>
