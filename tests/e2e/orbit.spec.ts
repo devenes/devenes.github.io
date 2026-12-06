@@ -62,8 +62,22 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page.getByTestId('home-currently-section')).toBeVisible();
     const photosSection = page.getByTestId('home-photos-section');
     await expect(photosSection).toBeVisible();
+    await photosSection.scrollIntoViewIfNeeded();
     const photoButtons = photosSection.locator('[data-action="open-event"]');
     await expect(photoButtons.first()).toHaveAttribute('data-event-id', 'devfest-dubai-2026');
+
+    // Verify slow automatic carousel motion starts in view and Pause/Play control stops/resumes it
+    const carouselTrack = page.getByTestId('moments-carousel-track');
+    const autoplayToggle = page.getByTestId('moments-autoplay-toggle');
+    await expect(autoplayToggle).toHaveText('Pause');
+    await expect
+      .poll(() => carouselTrack.evaluate((el) => el.scrollLeft), { timeout: 3000 })
+      .toBeGreaterThan(0);
+
+    await autoplayToggle.click();
+    await expect(autoplayToggle).toHaveText('Play');
+
+    // Verify all 7 event photos load cleanly
     const photoImages = photosSection.locator('img');
     await expect(photoImages).toHaveCount(7);
     for (let i = 0; i < 7; i++) {
@@ -77,8 +91,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
         .toBe(true);
     }
 
-    // Exercise highlights carousel prev/next controls
-    const carouselTrack = page.getByTestId('moments-carousel-track');
+    // Exercise highlights carousel prev/next controls while paused
     await carouselTrack.evaluate((el) => {
       el.scrollLeft = 0;
     });
@@ -93,6 +106,10 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect
       .poll(() => carouselTrack.evaluate((el) => el.scrollLeft))
       .toBeLessThanOrEqual(4);
+
+    // Resume automatic motion
+    await autoplayToggle.click();
+    await expect(autoplayToggle).toHaveText('Pause');
 
     await expect(page.getByTestId('home-connect-section')).toBeVisible();
     await expect(page.getByTestId('hero-explore-map-link')).toHaveAttribute('href', '/map/');

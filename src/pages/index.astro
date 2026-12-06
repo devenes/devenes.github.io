@@ -241,8 +241,6 @@ const jsonLd = {
       }
       .moments-carousel-track {
         position: relative;
-        display: flex;
-        gap: 0.875rem;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
@@ -266,6 +264,10 @@ const jsonLd = {
         animation-range:
           0 var(--fade-size),
           calc(100% - var(--fade-size)) 100%;
+      }
+      .moments-carousel-track[data-auto-scrolling='true'] {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
       }
       .moments-carousel-track::-webkit-scrollbar {
         display: none;
@@ -385,8 +387,9 @@ const jsonLd = {
         <!-- 3. Recent Talks: Concise 6-Row Editorial Ledger -->
         <RecentSignals atlas={atlas} variant="home" />
 
-        <!-- 4. From Recent Events: Authentic 2026 Stage & Community Highlights Carousel -->
+        <!-- 4. From Recent Events: Authentic Stage & Community Highlights Carousel -->
         <section
+          id="home-photos-section"
           aria-labelledby="moments-heading"
           aria-roledescription="carousel"
           data-testid="home-photos-section"
@@ -406,6 +409,16 @@ const jsonLd = {
             </div>
 
             <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="moments-autoplay-toggle"
+                data-testid="moments-autoplay-toggle"
+                aria-label="Pause automatic scrolling"
+                style="touch-action: manipulation;"
+                class="min-h-[1.875rem] px-2.5 rounded-md flex items-center justify-center bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] text-[#4B4943] hover:text-[#161614] transition-colors cursor-pointer text-xs font-medium"
+              >
+                Pause
+              </button>
               <button
                 type="button"
                 id="moments-scroll-prev"
@@ -439,46 +452,48 @@ const jsonLd = {
             aria-label="Recent event highlights"
             class="moments-carousel-track pb-1"
           >
-            {
-              recentPhotoMoments.map((moment, idx) => (
-                <div
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${idx + 1} of ${recentPhotoMoments.length}`}
-                  data-moment-slide
-                  data-slide-index={idx}
-                  data-slide-caption={moment.caption}
-                  class="flex-none w-[206px] sm:w-[228px] snap-start"
-                >
-                  <button
-                    type="button"
-                    data-action="open-event"
-                    data-event-id={moment.eventId}
-                    data-testid={`home-photo-${moment.eventId}`}
-                    aria-label={`Open talk notes and photos from ${moment.caption}`}
-                    class="w-full group text-left rounded-lg cursor-pointer"
+            <div id="moments-carousel-reel" class="flex gap-3.5 w-max">
+              {
+                recentPhotoMoments.map((moment, idx) => (
+                  <div
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${idx + 1} of ${recentPhotoMoments.length}`}
+                    data-moment-slide
+                    data-slide-index={idx}
+                    data-slide-caption={moment.caption}
+                    class="flex-none w-[206px] sm:w-[228px] snap-start"
                   >
-                    <div class="overflow-hidden rounded-lg border border-[#E6E3DC] group-hover:border-[#1D4ED8]/50 bg-[#F3F1EB] transition-colors">
-                      <img
-                        src={withBase(moment.src)}
-                        alt={moment.alt}
-                        loading={idx < 4 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        class={`aspect-square w-full object-cover ${moment.objectPosition} transition-transform duration-300 group-hover:scale-[1.03]`}
-                      />
-                    </div>
-                    <div class="mt-2">
-                      <div class="text-xs font-medium text-[#161614] group-hover:text-[#1D4ED8] transition-colors leading-snug truncate">
-                        {moment.caption}
+                    <button
+                      type="button"
+                      data-action="open-event"
+                      data-event-id={moment.eventId}
+                      data-testid={`home-photo-${moment.eventId}`}
+                      aria-label={`Open talk notes and photos from ${moment.caption}`}
+                      class="w-full group text-left rounded-lg cursor-pointer"
+                    >
+                      <div class="overflow-hidden rounded-lg border border-[#E6E3DC] group-hover:border-[#1D4ED8]/50 bg-[#F3F1EB] transition-colors">
+                        <img
+                          src={withBase(moment.src)}
+                          alt={moment.alt}
+                          loading={idx < 4 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          class={`aspect-square w-full object-cover ${moment.objectPosition} transition-transform duration-300 group-hover:scale-[1.03]`}
+                        />
                       </div>
-                      <div class="font-mono text-[0.6875rem] text-[#6E6B63]">
-                        {moment.subcaption}
+                      <div class="mt-2">
+                        <div class="text-xs font-medium text-[#161614] group-hover:text-[#1D4ED8] transition-colors leading-snug truncate">
+                          {moment.caption}
+                        </div>
+                        <div class="font-mono text-[0.6875rem] text-[#6E6B63]">
+                          {moment.subcaption}
+                        </div>
                       </div>
-                    </div>
-                  </button>
-                </div>
-              ))
-            }
+                    </button>
+                  </div>
+                ))
+              }
+            </div>
           </div>
 
           <p

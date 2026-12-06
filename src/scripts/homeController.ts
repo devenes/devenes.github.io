@@ -31,6 +31,7 @@ export class HomePageController {
   private archiveType = 'all';
   private archiveYear = 'all';
   private archiveCity = 'all';
+  private syncMomentsAutoplay: () => void = () => {};
 
   constructor(atlas: SpeakingAtlasData) {
     this.atlas = atlas;
@@ -84,6 +85,7 @@ export class HomePageController {
         dialog.setAttribute('open', '');
       }
     }
+    this.syncMomentsAutoplay();
   }
 
   private closeDialogElement(dialog: HTMLDialogElement | null): void {
@@ -97,6 +99,7 @@ export class HomePageController {
         dialog.removeAttribute('open');
       }
     }
+    this.syncMomentsAutoplay();
   }
 
   private setUrlHash(hashValue: string | null): void {
@@ -227,7 +230,12 @@ export class HomePageController {
   }
 
   private initMomentsCarousel(): void {
+    const section = document.getElementById('home-photos-section');
     const track = document.getElementById('moments-carousel-track');
+    const reel = document.getElementById('moments-carousel-reel');
+    const autoplayBtn = document.getElementById(
+      'moments-autoplay-toggle'
+    ) as HTMLButtonElement | null;
     const prevBtn = document.getElementById('moments-scroll-prev');
     const nextBtn = document.getElementById('moments-scroll-next');
     const statusEl = document.getElementById('moments-carousel-status');
@@ -237,10 +245,11 @@ export class HomePageController {
     const markers = Array.from(
       document.querySelectorAll<HTMLButtonElement>('[data-moment-marker]')
     );
+    const markersNav = document.getElementById('moments-carousel-markers');
     if (!track || slides.length === 0) return;
 
-    const prefersReducedMotion = () =>
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const prefersReducedMotion = () => motionQuery.matches;
 
     let activeIndex = 0;
     let settledIndex = 0;
@@ -249,6 +258,170 @@ export class HomePageController {
     let hasInteracted = false;
     let scrollRafId: number | null = null;
     let settleTimerId: number | null = null;
+
+    // Gentle continuous auto-scroll state (WCAG 2.2.2 Pause/Stop/Hide compliant)
+    const AUTO_SPEED_PX_PER_SEC = 22;
+    const END_PAUSE_MS = 1600;
+    const RAMP_SEC = 0.9;
+    const INTERACTION_HOLD_MS = 3500;
+
+    let userPaused = prefersReducedMotion();
+    let isHovered = false;
+    let hasFocusWithin = false;
+    let isInViewport = !('IntersectionObserver' in window);
+    let interactionHoldUntil = 0;
+    let autoRafId: number | null = null;
+    let resumeTimerId: number | null = null;
+    let lastFrameTime = 0;
+    let autoDirection: 1 | -1 = 1;
+    let endPauseUntil = 0;
+    let rampElapsedSec = 0;
+    let virtualScrollLeft = track.scrollLeft;
+
+    const syncAutoplayToggleUI = (): void => {
+      if (!autoplayBtn) return;
+      if (userPaused) {
+        autoplayBtn.textContent = 'Play';
+        autoplayBtn.setAttribute('aria-label', 'Resume automatic scrolling');
+      } else {
+        autoplayBtn.textContent = 'Pause';
+        autoplayBtn.setAttribute('aria-label', 'Pause automatic scrolling');
+      }
+    };
+
+    const stopAutoScrollVisuals = (): void => {
+      if (autoRafId !== null) {
+        window.cancelAnimationFrame(autoRafId);
+        autoRafId = null;
+      }
+      delete track.dataset.autoScrolling;
+      if (reel) {
+        reel.style.transform = '';
+      }
+      lastFrameTime = 0;
+      rampElapsedSec = 0;
+    };
+
+    const hasBlockingDialogOpen = (): boolean =>
+      this.isDialogOpen('signal-drawer') ||
+      this.isDialogOpen('archive-matrix-modal') ||
+      this.isDialogOpen('about-modal');
+
+    const shouldAutoRun = (): boolean => {
+      if (userPaused || isHovered || hasFocusWithin || !isInViewport) return false;
+      if (document.hidden || hasBlockingDialogOpen()) return false;
+      if (pendingTargetIndex !== null) return false;
+      if (performance.now() < interactionHoldUntil) return false;
+      if (track.scrollWidth - track.clientWidth <= 4) return false;
+      return true;
+    };
+
+    const tickAuto = (now: number): void => {
+      autoRafId = null;
+      if (!shouldAutoRun()) {
+        stopAutoScrollVisuals();
+        return;
+      }
+
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (lastFrameTime === 0) {
+        lastFrameTime = now;
+        autoRafId = window.requestAnimationFrame(tickAuto);
+        return;
+      }
+
+      const dtSec = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
+
+      if (now < endPauseUntil) {
+        if (reel) reel.style.transform = '';
+        autoRafId = window.requestAnimationFrame(tickAuto);
+        return;
+      }
+
+      rampElapsedSec = Math.min(RAMP_SEC, rampElapsedSec + dtSec);
+      const rampFactor = 0.5 - 0.5 * Math.cos((Math.PI * rampElapsedSec) / RAMP_SEC);
+      const distToEnd =
+        autoDirection === 1 ? maxScrollLeft - virtualScrollLeft : virtualScrollLeft;
+      const decelFactor = distToEnd < 40 ? Math.max(0.22, distToEnd / 40) : 1;
+
+      const stepPx =
+        AUTO_SPEED_PX_PER_SEC * rampFactor * decelFactor * dtSec * autoDirection;
+      virtualScrollLeft = Math.max(
+        0,
+        Math.min(maxScrollLeft, virtualScrollLeft + stepPx)
+      );
+
+      track.scrollLeft = Math.round(virtualScrollLeft);
+      if (reel) {
+        const subPixelOffset = track.scrollLeft - virtualScrollLeft;
+        reel.style.transform =
+          Math.abs(subPixelOffset) > 0.005
+            ? `translate3d(${subPixelOffset.toFixed(3)}px, 0, 0)`
+            : '';
+      }
+
+      if (autoDirection === 1 && virtualScrollLeft >= maxScrollLeft - 0.25) {
+        virtualScrollLeft = maxScrollLeft;
+        track.scrollLeft = maxScrollLeft;
+        if (reel) reel.style.transform = '';
+        autoDirection = -1;
+        endPauseUntil = now + END_PAUSE_MS;
+        rampElapsedSec = 0;
+      } else if (autoDirection === -1 && virtualScrollLeft <= 0.25) {
+        virtualScrollLeft = 0;
+        track.scrollLeft = 0;
+        if (reel) reel.style.transform = '';
+        autoDirection = 1;
+        endPauseUntil = now + END_PAUSE_MS;
+        rampElapsedSec = 0;
+      }
+
+      autoRafId = window.requestAnimationFrame(tickAuto);
+    };
+
+    const ensureAutoLoop = (): void => {
+      if (resumeTimerId !== null) {
+        window.clearTimeout(resumeTimerId);
+        resumeTimerId = null;
+      }
+
+      if (!shouldAutoRun()) {
+        stopAutoScrollVisuals();
+        const remainingHold = interactionHoldUntil - performance.now();
+        if (
+          remainingHold > 0 &&
+          !userPaused &&
+          !isHovered &&
+          !hasFocusWithin &&
+          isInViewport &&
+          !document.hidden &&
+          !hasBlockingDialogOpen()
+        ) {
+          resumeTimerId = window.setTimeout(() => {
+            resumeTimerId = null;
+            ensureAutoLoop();
+          }, remainingHold + 16);
+        }
+        return;
+      }
+
+      if (autoRafId === null) {
+        virtualScrollLeft = track.scrollLeft;
+        track.dataset.autoScrolling = 'true';
+        lastFrameTime = 0;
+        rampElapsedSec = 0;
+        autoRafId = window.requestAnimationFrame(tickAuto);
+      }
+    };
+
+    const holdAutoplayAfterInteraction = (): void => {
+      stopAutoScrollVisuals();
+      interactionHoldUntil = performance.now() + INTERACTION_HOLD_MS;
+      ensureAutoLoop();
+    };
+
+    this.syncMomentsAutoplay = ensureAutoLoop;
 
     const getScrollPaddingInline = (): number => {
       const val = parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0');
@@ -304,6 +477,10 @@ export class HomePageController {
     };
 
     const handleScrollSettled = (): void => {
+      if (track.dataset.autoScrolling === 'true') {
+        return;
+      }
+
       // Ignore settles that occur at the pre-scroll origin while a scripted scroll is queued
       if (
         pendingTargetLeft !== null &&
@@ -326,10 +503,13 @@ export class HomePageController {
       } else {
         settledIndex = resolvedIndex;
       }
+
+      ensureAutoLoop();
     };
 
     const scrollToSlide = (targetIndex: number): void => {
       const clamped = Math.max(0, Math.min(slides.length - 1, targetIndex));
+      holdAutoplayAfterInteraction();
       const targetLeft = getSlideScrollLeft(clamped);
       hasInteracted = true;
       pendingTargetIndex = clamped;
@@ -375,6 +555,14 @@ export class HomePageController {
       }
     };
 
+    autoplayBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      interactionHoldUntil = 0;
+      endPauseUntil = 0;
+      syncAutoplayToggleUI();
+      ensureAutoLoop();
+    });
+
     prevBtn?.addEventListener('click', () => {
       if (prevBtn.getAttribute('aria-disabled') === 'true') return;
       stepCarousel(-1);
@@ -391,12 +579,60 @@ export class HomePageController {
       });
     });
 
-    const markUserInteraction = (): void => {
+    const onManualScrollInput = (): void => {
       hasInteracted = true;
+      holdAutoplayAfterInteraction();
     };
-    track.addEventListener('pointerdown', markUserInteraction, { passive: true });
-    track.addEventListener('wheel', markUserInteraction, { passive: true });
-    track.addEventListener('keydown', markUserInteraction);
+    track.addEventListener('pointerdown', onManualScrollInput, { passive: true });
+    track.addEventListener('wheel', onManualScrollInput, { passive: true });
+    track.addEventListener('keydown', onManualScrollInput);
+
+    // Pause cleanly while hovering or focusing slides/markers (without blocking the Play/Pause button)
+    const interactiveRegions = [track, markersNav].filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    const updateHoverState = (hovered: boolean): void => {
+      isHovered = hovered;
+      ensureAutoLoop();
+    };
+    const updateFocusWithinState = (): void => {
+      const active = document.activeElement;
+      hasFocusWithin = interactiveRegions.some((el) => Boolean(active && el.contains(active)));
+      ensureAutoLoop();
+    };
+    for (const region of interactiveRegions) {
+      region.addEventListener('mouseenter', () => updateHoverState(true));
+      region.addEventListener('mouseleave', () => updateHoverState(false));
+      region.addEventListener('focusin', updateFocusWithinState);
+      region.addEventListener('focusout', () => {
+        window.requestAnimationFrame(updateFocusWithinState);
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      ensureAutoLoop();
+    });
+
+    motionQuery.addEventListener('change', () => {
+      if (prefersReducedMotion()) {
+        userPaused = true;
+        syncAutoplayToggleUI();
+      }
+      ensureAutoLoop();
+    });
+
+    if ('IntersectionObserver' in window && section) {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            isInViewport = entry.isIntersecting;
+            ensureAutoLoop();
+          }
+        },
+        { threshold: 0.1 }
+      );
+      sectionObserver.observe(section);
+    }
 
     const supportsScrollEnd = 'onscrollend' in window;
     track.addEventListener(
@@ -430,6 +666,7 @@ export class HomePageController {
       'resize',
       () => {
         syncButtonsAndMarkers(getNearestSlideIndex());
+        ensureAutoLoop();
       },
       { passive: true }
     );
@@ -457,7 +694,9 @@ export class HomePageController {
       observer.observe(last);
     }
 
+    syncAutoplayToggleUI();
     syncButtonsAndMarkers(0);
+    ensureAutoLoop();
   }
 
   private updateTimelineScrollButtons(): void {
@@ -851,6 +1090,7 @@ export class HomePageController {
       dialog.classList.remove('flex');
       dialog.setAttribute('aria-hidden', 'true');
       onNativeClose?.();
+      this.syncMomentsAutoplay();
     });
 
     if (
