@@ -139,12 +139,12 @@ export class SpeakingAtlasController {
       const isMatch = btn.dataset.navLink === navId;
       if (isMatch) {
         btn.setAttribute('aria-current', 'page');
-        btn.classList.add('text-[#F4F1EA]', 'border-[#E2A84B]');
-        btn.classList.remove('text-[#A39E93]', 'border-transparent');
+        btn.classList.add('text-[#F8FAFC]', 'font-medium', 'border-[#60A5FA]');
+        btn.classList.remove('text-[#94A3B8]', 'border-transparent');
       } else {
         btn.removeAttribute('aria-current');
-        btn.classList.remove('text-[#F4F1EA]', 'border-[#E2A84B]');
-        btn.classList.add('text-[#A39E93]', 'border-transparent');
+        btn.classList.remove('text-[#F8FAFC]', 'font-medium', 'border-[#60A5FA]');
+        btn.classList.add('text-[#94A3B8]', 'border-transparent');
       }
     });
   }
@@ -351,11 +351,11 @@ export class SpeakingAtlasController {
       const regId = card.dataset.regionCard ?? '';
       const isSelected = regId === this.activeRegion && this.activeRegion !== 'all';
       if (isSelected) {
-        card.classList.add('border-[#E2A84B]/60', 'bg-[#22262D]/85');
-        card.classList.remove('border-[#F4F1EA]/12', 'bg-[#181B20]/75');
+        card.classList.add('border-[#60A5FA]/60', 'bg-[#1E293B]/85');
+        card.classList.remove('border-[#E2E8F0]/12', 'bg-[#161E2E]/75');
       } else {
-        card.classList.remove('border-[#E2A84B]/60', 'bg-[#22262D]/85');
-        card.classList.add('border-[#F4F1EA]/12', 'bg-[#181B20]/75');
+        card.classList.remove('border-[#60A5FA]/60', 'bg-[#1E293B]/85');
+        card.classList.add('border-[#E2E8F0]/12', 'bg-[#161E2E]/75');
       }
     });
   }
@@ -410,20 +410,20 @@ export class SpeakingAtlasController {
             type="button"
             data-city-event-id="${escapeHtml(ev.id)}"
             data-testid="city-event-item-${escapeHtml(ev.id)}"
-            class="w-full group flex items-center justify-between gap-3 rounded-lg p-2.5 bg-[#181B20]/80 hover:bg-[#22262D] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/50 text-left transition-colors cursor-pointer"
+            class="w-full group flex items-center justify-between gap-3 rounded-lg p-2.5 bg-[#161E2E]/80 hover:bg-[#1E293B] border border-[#E2E8F0]/10 hover:border-[#60A5FA]/50 text-left transition-colors cursor-pointer"
           >
             <div class="min-w-0 flex-1">
-              <div class="font-mono text-[0.6875rem] text-[#9C978C]">
-                ${escapeHtml(formatSignalDate(ev.date))} · <span class="font-sans text-[#E2A84B]">${escapeHtml(formatLabel)}</span>
+              <div class="font-mono text-[0.6875rem] text-[#94A3B8]">
+                ${escapeHtml(formatSignalDate(ev.date))} · <span class="font-sans text-[#60A5FA]">${escapeHtml(formatLabel)}</span>
               </div>
-              <div class="text-xs font-semibold text-[#F4F1EA] truncate mt-0.5 group-hover:text-white transition-colors">
+              <div class="text-xs font-semibold text-[#F8FAFC] truncate mt-0.5 group-hover:text-white transition-colors">
                 ${escapeHtml(ev.talk)}
               </div>
-              <div class="text-xs text-[#9C978C] truncate mt-0.5">
+              <div class="text-xs text-[#94A3B8] truncate mt-0.5">
                 ${escapeHtml(ev.event)}
               </div>
             </div>
-            <span class="text-[#9C978C] group-hover:text-[#F4F1EA] text-xs shrink-0" aria-hidden="true">
+            <span class="text-[#94A3B8] group-hover:text-white text-xs shrink-0" aria-hidden="true">
               →
             </span>
           </button>
@@ -454,7 +454,7 @@ export class SpeakingAtlasController {
         photosContentEl.innerHTML = `<div class="grid grid-cols-2 gap-2">${allPhotos
           .map(
             (item) =>
-              `<img src="${escapeHtml(withBase(item.photo))}" alt="${escapeHtml(item.event)}" loading="lazy" decoding="async" class="rounded-lg border border-[#F4F1EA]/15 object-cover aspect-video w-full"/>`
+              `<img src="${escapeHtml(withBase(item.photo))}" alt="${escapeHtml(item.event)}" loading="lazy" decoding="async" class="rounded-lg border border-[#E2E8F0]/15 object-cover aspect-video w-full"/>`
           )
           .join('')}</div>`;
       }
@@ -477,32 +477,32 @@ export class SpeakingAtlasController {
       ).slice(0, 8);
 
       aboutContentEl.innerHTML = `
-        <div class="rounded-lg p-3 bg-[#181B20]/75 border border-[#F4F1EA]/10 space-y-1.5">
+        <div class="rounded-lg p-3 bg-[#161E2E]/75 border border-[#E2E8F0]/10 space-y-1.5">
           <div class="flex justify-between gap-2">
-            <span class="text-[#9C978C]">Region</span>
-            <strong class="font-medium text-[#F4F1EA]">${escapeHtml(city.regionName)}</strong>
+            <span class="text-[#94A3B8]">Region</span>
+            <strong class="font-medium text-[#F8FAFC]">${escapeHtml(city.regionName)}</strong>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-[#9C978C]">Coordinates</span>
-            <strong class="font-mono font-normal text-[#F4F1EA] tabular-nums">${escapeHtml(formatCoordinates(city.lat, city.lon, 4))}</strong>
+            <span class="text-[#94A3B8]">Coordinates</span>
+            <strong class="font-mono font-normal text-[#F8FAFC] tabular-nums">${escapeHtml(formatCoordinates(city.lat, city.lon, 4))}</strong>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-[#9C978C]">Years visited</span>
-            <strong class="font-mono font-normal text-[#F4F1EA] tabular-nums">${escapeHtml(city.years.join(', '))}</strong>
+            <span class="text-[#94A3B8]">Years visited</span>
+            <strong class="font-mono font-normal text-[#F8FAFC] tabular-nums">${escapeHtml(city.years.join(', '))}</strong>
           </div>
           ${
             city.note
-              ? `<p class="pt-1.5 border-t border-[#F4F1EA]/10 text-xs text-[#E2A84B]">${escapeHtml(city.note)}</p>`
+              ? `<p class="pt-1.5 border-t border-[#E2E8F0]/10 text-xs text-[#60A5FA]">${escapeHtml(city.note)}</p>`
               : ''
           }
         </div>
         <div class="pt-1">
-          <div class="text-xs font-medium text-[#9C978C] mb-1.5">Topics covered in ${escapeHtml(city.city)}</div>
+          <div class="text-xs font-medium text-[#94A3B8] mb-1.5">Topics covered in ${escapeHtml(city.city)}</div>
           <div class="flex flex-wrap gap-1">
             ${allTopics
               .map(
                 (t) =>
-                  `<span class="rounded px-2 py-0.5 text-xs bg-[#181B20] text-[#C6C2B8] border border-[#F4F1EA]/10">${escapeHtml(t)}</span>`
+                  `<span class="rounded px-2 py-0.5 text-xs bg-[#161E2E] text-[#CBD5E1] border border-[#E2E8F0]/10">${escapeHtml(t)}</span>`
               )
               .join('')}
           </div>
@@ -720,7 +720,7 @@ export class SpeakingAtlasController {
       clustersEl.innerHTML = ev.topics
         .map(
           (t) =>
-            `<span class="rounded-md px-2.5 py-1 text-xs bg-[#181B20] text-[#C6C2B8] border border-[#F4F1EA]/12">${escapeHtml(t)}</span>`
+            `<span class="rounded px-2.5 py-1 text-xs bg-[#161E2E] text-[#CBD5E1] border border-[#E2E8F0]/12">${escapeHtml(t)}</span>`
         )
         .join('');
     }
@@ -731,7 +731,7 @@ export class SpeakingAtlasController {
         photosGrid.innerHTML = ev.photos
           .map(
             (p) =>
-              `<img src="${escapeHtml(withBase(p))}" alt="${escapeHtml(ev.event)}" loading="lazy" decoding="async" class="w-full rounded-lg border border-[#F4F1EA]/15 object-cover"/>`
+              `<img src="${escapeHtml(withBase(p))}" alt="${escapeHtml(ev.event)}" loading="lazy" decoding="async" class="w-full rounded-lg border border-[#E2E8F0]/15 object-cover"/>`
           )
           .join('');
       } else {
@@ -745,22 +745,22 @@ export class SpeakingAtlasController {
       const safeEventId = escapeHtml(ev.id);
       if (ev.eventUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="event" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors">Event page ↗</a>`
+          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="event" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#F8FAFC] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0C111B] transition-colors">Event page</a>`
         );
       }
       if (ev.slidesUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="slides" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Slides ↗</a>`
+          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="slides" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#161E2E] hover:bg-[#1E293B] border border-[#E2E8F0]/16 px-3.5 py-2 text-xs font-medium text-[#E2E8F0] transition-colors">Slides</a>`
         );
       }
       if (ev.recordingUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="recording" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Recording ↗</a>`
+          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="recording" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#161E2E] hover:bg-[#1E293B] border border-[#E2E8F0]/16 px-3.5 py-2 text-xs font-medium text-[#E2E8F0] transition-colors">Recording</a>`
         );
       }
       if (ev.linkedinUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="linkedin" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">LinkedIn post ↗</a>`
+          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="linkedin" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#161E2E] hover:bg-[#1E293B] border border-[#E2E8F0]/16 px-3.5 py-2 text-xs font-medium text-[#E2E8F0] transition-colors">LinkedIn post</a>`
         );
       }
       linksEl.innerHTML = linkItems.join('');
@@ -769,7 +769,7 @@ export class SpeakingAtlasController {
     if (inspectCityBtn) {
       if (ev.locationId) {
         inspectCityBtn.classList.remove('hidden');
-        inspectCityBtn.textContent = `Show ${ev.cityName} on globe →`;
+        inspectCityBtn.textContent = `Show ${ev.cityName} on globe`;
         inspectCityBtn.onclick = () => {
           this.closeEventDrawer();
           this.selectCity(ev.locationId);
@@ -795,14 +795,14 @@ export class SpeakingAtlasController {
           <button
             type="button"
             data-connected-event="${escapeHtml(item.id)}"
-            class="flex items-center justify-between gap-3 rounded-lg p-3 bg-[#181B20]/75 hover:bg-[#22262D] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 text-left transition-colors cursor-pointer"
+            class="flex items-center justify-between gap-3 rounded-lg p-3 bg-[#161E2E]/75 hover:bg-[#1E293B] border border-[#E2E8F0]/10 hover:border-[#60A5FA]/45 text-left transition-colors cursor-pointer"
           >
             <div class="min-w-0">
-              <div class="font-mono text-[0.6875rem] text-[#9C978C]">${escapeHtml(formatSignalDate(item.date))} · ${escapeHtml(item.city)}</div>
-              <div class="text-xs font-semibold text-[#F4F1EA] truncate mt-0.5">${escapeHtml(item.talk)}</div>
-              <div class="text-xs text-[#9C978C] truncate">${escapeHtml(item.event)}</div>
+              <div class="font-mono text-[0.6875rem] text-[#94A3B8]">${escapeHtml(formatSignalDate(item.date))} · ${escapeHtml(item.city)}</div>
+              <div class="text-xs font-semibold text-[#F8FAFC] truncate mt-0.5">${escapeHtml(item.talk)}</div>
+              <div class="text-xs text-[#94A3B8] truncate">${escapeHtml(item.event)}</div>
             </div>
-            <span class="text-[#9C978C] text-xs shrink-0" aria-hidden="true">→</span>
+            <span class="text-[#94A3B8] text-xs shrink-0" aria-hidden="true">→</span>
           </button>
         `
         )

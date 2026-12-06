@@ -60,13 +60,14 @@ const jsonLd = {
 <!doctype html>
 <html
   lang="en"
-  class="dark bg-[#0B0C0E] text-[#F4F1EA] antialiased selection:bg-[#E2A84B]/30 selection:text-[#F4F1EA]"
+  class="bg-[#FAF9F5] text-[#161614] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#161614]"
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#FAF9F5" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonicalUrl} />
@@ -93,7 +94,7 @@ const jsonLd = {
     />
     <link
       rel="preload"
-      href={withBase('fonts/newsreader-normal-400-600-latin.woff2')}
+      href={withBase('fonts/ibm-plex-mono-normal-400-latin.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
@@ -103,13 +104,13 @@ const jsonLd = {
     <UmamiAnalytics />
     <style is:global>
       :root {
-        color-scheme: dark;
-        --bg-canvas: #0b0c0e;
-        --bg-surface: #121417;
-        --ink-primary: #f4f1ea;
-        --ink-secondary: #c6c2b8;
-        --ink-muted: #9c978c;
-        --accent: #e2a84b;
+        color-scheme: light;
+        --bg-canvas: #faf9f5;
+        --bg-surface: #f3f1eb;
+        --ink-primary: #161614;
+        --ink-secondary: #4b4943;
+        --ink-muted: #6e6b63;
+        --accent: #1d4ed8;
       }
       html {
         scroll-behavior: smooth;
@@ -124,11 +125,10 @@ const jsonLd = {
         margin: 0;
         padding: 0;
         min-height: 100%;
-        line-height: 1.5;
+        line-height: 1.55;
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         overflow-x: hidden;
-        font-size-adjust: from-font;
       }
       h1,
       h2,
@@ -140,16 +140,16 @@ const jsonLd = {
       }
       button:focus-visible,
       a:focus-visible {
-        outline: 2px solid #e2a84b;
+        outline: 2px solid #1d4ed8;
         outline-offset: 2px;
       }
     </style>
   </head>
 
-  <body class="font-sans text-[#F4F1EA] bg-[#0B0C0E]">
+  <body class="font-sans text-[#161614] bg-[#FAF9F5]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#E2A84B] focus:text-[#0B0C0E] focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#161614] focus:text-white focus:font-semibold"
     >
       Skip to speaker kit content
     </a>
@@ -157,47 +157,44 @@ const jsonLd = {
     <!-- Top Navigation Bar -->
     <TopNav totalTalks={metrics.totalTalks} currentPage="speaker" />
 
-    <main id="main-content" class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 py-10 sm:py-14 space-y-14 sm:space-y-16">
+    <main id="main-content" class="mx-auto max-w-4xl px-5 sm:px-8 py-10 sm:py-14 space-y-14 sm:space-y-16">
       <!-- Hero Summary for Event Organizers -->
-      <section class="grid grid-cols-1 md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_280px] gap-8 md:gap-10 items-center pb-10 border-b border-[#F4F1EA]/12">
+      <section class="grid grid-cols-1 md:grid-cols-[1fr_224px] lg:grid-cols-[1fr_256px] gap-8 md:gap-12 items-start pb-10 border-b border-[#E6E3DC]">
         <div>
-          <p class="text-xs font-medium text-[#E2A84B] tracking-wide">
-            Speaker Bio &amp; Media Kit for Event Organizers
-          </p>
           <h1
-            class="mt-2 font-display font-medium tracking-[-0.02em] leading-[1.06] text-[#F4F1EA]"
-            style="font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);"
+            class="font-sans font-bold tracking-[-0.035em] leading-[1.05] text-[#161614]"
+            style="font-size: clamp(2.15rem, 1.8rem + 1.6vw, 3rem);"
           >
             {SPEAKER_PROFILE.name}
           </h1>
-          <p class="mt-2 text-base sm:text-lg font-medium text-[#E6E2D8]">
+          <p class="mt-2 text-sm sm:text-base font-medium text-[#4B4943]">
             {SPEAKER_PROFILE.roleHeadline}
           </p>
-          <p class="mt-3 max-w-[60ch] text-sm sm:text-[0.9375rem] leading-[1.6] text-[#C6C2B8]">
-            Everything needed for conference programs, event websites, stage introductions, and
-            social announcements—ready-to-paste bios, high-resolution profile photos, official
-            social links, and featured session proposals.
+          <p class="mt-4 max-w-[58ch] text-sm sm:text-[0.9375rem] leading-[1.68] text-[#3B3934]">
+            Speaker bio and media kit for conference programs, event websites, stage introductions,
+            and social announcements—ready-to-paste bios, high-resolution profile photos, official
+            links, and featured session proposals.
           </p>
 
           <!-- Track Record Strip -->
-          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9C978C] font-mono tabular-nums">
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6E6B63] font-mono tabular-nums">
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{metrics.totalTalks}</strong> talks delivered
+              <strong class="font-sans font-semibold text-[#161614]">{metrics.totalTalks}</strong> talks
             </span>
-            <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
+            <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{metrics.uniqueCountries}</strong> countries
+              <strong class="font-sans font-semibold text-[#161614]">{metrics.uniqueCountries}</strong> countries
             </span>
-            <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
+            <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{metrics.uniqueCities}</strong> cities
+              <strong class="font-sans font-semibold text-[#161614]">{metrics.uniqueCities}</strong> cities
             </span>
-            <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
-            <span>Base: <strong class="text-[#F4F1EA]">Istanbul ({SPEAKER_PROFILE.airports})</strong></span>
+            <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
+            <span>Base: <strong class="font-sans font-semibold text-[#161614]">Istanbul ({SPEAKER_PROFILE.airports})</strong></span>
           </div>
 
           <!-- Quick Jump Links -->
-          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2.5">
             <CopyButton
               targetId="speaker-bio-standard"
               label="Copy speaker bio"
@@ -208,24 +205,22 @@ const jsonLd = {
             />
             <a
               href="#photos"
-              class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/18 hover:border-[#F4F1EA]/35 transition-colors"
+              class="text-xs sm:text-[0.8125rem] font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors"
             >
-              <span>Download photos</span>
-              <span aria-hidden="true" class="text-[#E2A84B]">↓</span>
+              Download photos
             </a>
             <a
               href="#featured-session"
-              class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#121417] hover:bg-[#181B20] border border-[#F4F1EA]/14 transition-colors"
+              class="text-xs sm:text-[0.8125rem] font-medium text-[#4B4943] hover:text-[#1D4ED8] underline underline-offset-4 decoration-[#D5D1C8] hover:decoration-[#1D4ED8] transition-colors"
             >
-              <span>Invitation talk</span>
-              <span aria-hidden="true" class="text-[#9C978C]">↓</span>
+              Invitation talk
             </a>
           </div>
         </div>
 
         <!-- Primary Portrait Card (LCP Image) -->
-        <div class="mx-auto md:mx-0 w-full max-w-[260px] md:max-w-none">
-          <div class="overflow-hidden rounded-xl border border-[#F4F1EA]/16 bg-[#121417] shadow-2xl">
+        <div class="w-full max-w-[240px] md:max-w-none">
+          <div class="overflow-hidden rounded-lg border border-[#E6E3DC] bg-white shadow-[0_10px_28px_rgba(22,22,20,0.07)]">
             <img
               src={withBase(primaryHeadshot.assetPath)}
               alt="Enes Turan — Software Engineer at JumpCloud and Google Developer Expert"
@@ -235,17 +230,17 @@ const jsonLd = {
               decoding="async"
               class="aspect-square w-full object-cover"
             />
-            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[#F4F1EA]/10 text-xs">
-              <span class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-t border-[#E6E3DC] text-xs bg-[#FAF9F5]">
+              <span class="font-mono text-[0.6875rem] text-[#6E6B63] tabular-nums">
                 {primaryHeadshot.width}×{primaryHeadshot.height} JPG
               </span>
               <a
                 href={withBase(primaryHeadshot.assetPath)}
                 download={primaryHeadshot.downloadFilename}
                 data-umami-download={primaryHeadshot.id}
-                class="font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors"
+                class="font-medium text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-2 transition-colors"
               >
-                Download ↓
+                Download
               </a>
             </div>
           </div>
@@ -254,25 +249,23 @@ const jsonLd = {
 
       <!-- Section 1: Speaker Bio & Quick Facts -->
       <section id="bio" aria-labelledby="bio-heading" class="space-y-6 scroll-mt-24">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 id="bio-heading" class="font-display text-2xl sm:text-3xl font-medium text-[#F4F1EA]">
-              Speaker Biography
-            </h2>
-            <p class="mt-1 text-xs sm:text-sm text-[#9C978C]">
-              Approved third-person bios for conference websites, CFP portals, and MC stage introductions.
-            </p>
-          </div>
+        <div>
+          <h2 id="bio-heading" class="font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#161614]">
+            Speaker Biography
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-[#6E6B63]">
+            Approved third-person bios for conference websites, CFP portals, and MC stage introductions.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Standard Bio (2 cols) -->
           <div class="lg:col-span-2 space-y-5">
-            <article class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#F4F1EA]/10">
+            <article class="rounded-lg bg-white border border-[#E6E3DC] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#E6E3DC]">
                 <div>
-                  <h3 class="text-sm font-semibold text-[#F4F1EA]">Standard Bio</h3>
-                  <span class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
+                  <h3 class="text-sm font-semibold text-[#161614]">Standard Bio</h3>
+                  <span class="font-mono text-[0.6875rem] text-[#6E6B63] tabular-nums">
                     {standardWordCount} words · {SPEAKER_PROFILE.standardBio.length} characters
                   </span>
                 </div>
@@ -287,17 +280,17 @@ const jsonLd = {
               <p
                 id="speaker-bio-standard"
                 data-testid="speaker-bio-standard"
-                class="mt-4 text-sm sm:text-[0.9375rem] leading-[1.7] text-[#E6E2D8]"
+                class="mt-4 text-sm sm:text-[0.9375rem] leading-[1.72] text-[#3B3934]"
               >
                 {SPEAKER_PROFILE.standardBio}
               </p>
             </article>
 
-            <article class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#F4F1EA]/10">
+            <article class="rounded-lg bg-white border border-[#E6E3DC] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#E6E3DC]">
                 <div>
-                  <h3 class="text-sm font-semibold text-[#F4F1EA]">Short Bio (One-Sentence)</h3>
-                  <span class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
+                  <h3 class="text-sm font-semibold text-[#161614]">Short Bio (One-Sentence)</h3>
+                  <span class="font-mono text-[0.6875rem] text-[#6E6B63] tabular-nums">
                     {shortWordCount} words · {SPEAKER_PROFILE.shortBio.length} characters
                   </span>
                 </div>
@@ -312,7 +305,7 @@ const jsonLd = {
               <p
                 id="speaker-bio-short"
                 data-testid="speaker-bio-short"
-                class="mt-4 text-sm leading-[1.65] text-[#C6C2B8]"
+                class="mt-4 text-sm leading-[1.68] text-[#4B4943]"
               >
                 {SPEAKER_PROFILE.shortBio}
               </p>
@@ -322,73 +315,71 @@ const jsonLd = {
           <!-- Quick Facts Card (1 col) -->
           <aside
             aria-label="Speaker quick facts"
-            class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-5 sm:p-6 flex flex-col justify-between"
+            class="rounded-lg bg-[#F3F1EB]/75 border border-[#E6E3DC] p-5 sm:p-6 flex flex-col justify-between"
           >
             <div>
-              <h3 class="text-sm font-semibold text-[#F4F1EA] pb-3.5 border-b border-[#F4F1EA]/10">
+              <h3 class="text-sm font-semibold text-[#161614] pb-3.5 border-b border-[#E6E3DC]">
                 Quick Facts
               </h3>
               <dl class="mt-4 space-y-3.5 text-xs">
                 <div>
-                  <dt class="text-[#9C978C]">Full Name</dt>
-                  <dd class="mt-0.5 font-medium text-sm text-[#F4F1EA]">{SPEAKER_PROFILE.name}</dd>
+                  <dt class="text-[#6E6B63]">Full Name</dt>
+                  <dd class="mt-0.5 font-semibold text-sm text-[#161614]">{SPEAKER_PROFILE.name}</dd>
                 </div>
                 <div>
-                  <dt class="text-[#9C978C]">Title &amp; Company</dt>
-                  <dd class="mt-0.5 font-medium text-[#F4F1EA]">
+                  <dt class="text-[#6E6B63]">Title &amp; Company</dt>
+                  <dd class="mt-0.5 font-medium text-[#161614]">
                     {SPEAKER_PROFILE.jobTitle}, {SPEAKER_PROFILE.company}
                   </dd>
                 </div>
                 <div>
-                  <dt class="text-[#9C978C]">Community Recognition</dt>
-                  <dd class="mt-0.5 font-medium text-[#E2A84B]">
+                  <dt class="text-[#6E6B63]">Community Recognition</dt>
+                  <dd class="mt-0.5 font-semibold text-[#1D4ED8]">
                     {SPEAKER_PROFILE.recognition} (Cloud)
                   </dd>
                 </div>
                 <div>
-                  <dt class="text-[#9C978C]">Location &amp; Home Airports</dt>
-                  <dd class="mt-0.5 text-[#F4F1EA]">
+                  <dt class="text-[#6E6B63]">Location &amp; Home Airports</dt>
+                  <dd class="mt-0.5 text-[#161614]">
                     {SPEAKER_PROFILE.homeBase} · <span class="font-mono">{SPEAKER_PROFILE.airports}</span>
                   </dd>
                 </div>
                 <div>
-                  <dt class="text-[#9C978C]">Spoken Languages</dt>
-                  <dd class="mt-0.5 text-[#F4F1EA]">{SPEAKER_PROFILE.languages}</dd>
+                  <dt class="text-[#6E6B63]">Spoken Languages</dt>
+                  <dd class="mt-0.5 text-[#161614]">{SPEAKER_PROFILE.languages}</dd>
                 </div>
                 <div>
-                  <dt class="text-[#9C978C]">Session Formats</dt>
-                  <dd class="mt-0.5 text-[#C6C2B8]">
+                  <dt class="text-[#6E6B63]">Session Formats</dt>
+                  <dd class="mt-0.5 text-[#4B4943]">
                     Keynotes, 35–45m technical deep dives, hands-on labs &amp; panels
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <p class="mt-6 pt-3.5 border-t border-[#F4F1EA]/10 text-[0.75rem] leading-[1.5] text-[#9C978C]">
-              Please spell the speaker name as <strong class="text-[#F4F1EA]">Enes Turan</strong> on badges, slides, and schedules.
+            <p class="mt-6 pt-3.5 border-t border-[#E6E3DC] text-[0.75rem] leading-[1.5] text-[#6E6B63]">
+              Please spell the speaker name as <strong class="text-[#161614]">Enes Turan</strong> on badges, slides, and schedules.
             </p>
           </aside>
         </div>
       </section>
 
       <!-- Section 2: Downloadable Profile Photos -->
-      <section id="photos" aria-labelledby="photos-heading" class="space-y-6 scroll-mt-24">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 id="photos-heading" class="font-display text-2xl sm:text-3xl font-medium text-[#F4F1EA]">
-              Profile Photos &amp; Headshots
-            </h2>
-            <p class="mt-1 text-xs sm:text-sm text-[#9C978C]">
-              High-resolution photos cleared for event websites, schedules, stage banners, and social graphics.
-            </p>
-          </div>
+      <section id="photos" aria-labelledby="photos-heading" class="pt-10 border-t border-[#E6E3DC] space-y-6 scroll-mt-24">
+        <div>
+          <h2 id="photos-heading" class="font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#161614]">
+            Profile Photos &amp; Headshots
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-[#6E6B63]">
+            High-resolution photos cleared for event websites, schedules, stage banners, and social graphics.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {
             SPEAKER_PROFILE.headshots.map((photo, index) => (
-              <figure class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 overflow-hidden flex flex-col">
-                <div class="bg-[#0B0C0E] aspect-square overflow-hidden">
+              <figure class="rounded-lg bg-white border border-[#E6E3DC] overflow-hidden flex flex-col">
+                <div class="bg-[#F3F1EB] aspect-square overflow-hidden">
                   <img
                     src={withBase(photo.assetPath)}
                     alt={`${SPEAKER_PROFILE.name} — ${photo.title}`}
@@ -402,27 +393,26 @@ const jsonLd = {
                 <figcaption class="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-sm font-semibold text-[#F4F1EA]">{photo.title}</span>
-                      <span class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
+                      <span class="text-sm font-semibold text-[#161614]">{photo.title}</span>
+                      <span class="font-mono text-[0.6875rem] text-[#6E6B63] tabular-nums">
                         {photo.width}×{photo.height}
                       </span>
                     </div>
-                    <p class="mt-1.5 text-xs leading-[1.55] text-[#C6C2B8]">{photo.caption}</p>
-                    <p class="mt-2 font-mono text-[0.6875rem] text-[#9C978C]">
+                    <p class="mt-1.5 text-xs leading-[1.6] text-[#4B4943]">{photo.caption}</p>
+                    <p class="mt-2 font-mono text-[0.6875rem] text-[#6E6B63]">
                       {photo.aspectLabel} · {photo.fileSizeLabel}
                     </p>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-[#F4F1EA]/10">
+                  <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-[#E6E3DC]">
                     <a
                       href={withBase(photo.assetPath)}
                       download={photo.downloadFilename}
                       data-testid={`download-photo-${photo.id}`}
                       data-umami-download={photo.id}
-                      class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors"
+                      class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold text-white bg-[#161614] hover:bg-[#1D4ED8] transition-colors"
                     >
                       <span>Download JPG</span>
-                      <span aria-hidden="true">↓</span>
                     </a>
                     <a
                       href={withBase(photo.assetPath)}
@@ -430,10 +420,9 @@ const jsonLd = {
                       rel="noopener noreferrer"
                       data-umami-event="Speaker: Open Photo"
                       data-umami-event-photo={photo.id}
-                      class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 transition-colors"
+                      class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-[#161614] bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] transition-colors"
                     >
                       <span>Open full size</span>
-                      <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                 </figcaption>
@@ -447,39 +436,39 @@ const jsonLd = {
       <section
         id="featured-session"
         aria-labelledby="featured-session-heading"
-        class="space-y-6 scroll-mt-24"
+        class="pt-10 border-t border-[#E6E3DC] space-y-6 scroll-mt-24"
       >
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <h2
               id="featured-session-heading"
-              class="font-display text-2xl sm:text-3xl font-medium text-[#F4F1EA]"
+              class="font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#161614]"
             >
               Featured Talk for Invitations
             </h2>
-            <p class="mt-1 text-xs sm:text-sm text-[#9C978C]">
+            <p class="mt-1 text-xs sm:text-sm text-[#6E6B63]">
               Ready-to-schedule flagship session title and abstract for conferences and cloud summits.
             </p>
           </div>
           <a
             href={withBase('#talks')}
-            class="text-xs font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+            class="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 transition-colors whitespace-nowrap"
           >
-            Browse all {metrics.totalTalks} past talks →
+            Browse all {metrics.totalTalks} past talks
           </a>
         </div>
 
         <article
           id="featured-talk-full"
           data-copy-value={fullProposalCopyText}
-          class="rounded-xl bg-[#121417] border border-[#F4F1EA]/16 p-5 sm:p-7 space-y-5"
+          class="rounded-lg bg-white border border-[#E6E3DC] p-5 sm:p-7 space-y-5"
         >
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F4F1EA]/10">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6E3DC]">
             <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="rounded bg-[#E2A84B]/16 border border-[#E2A84B]/35 px-2.5 py-0.5 font-medium text-[#E2A84B]">
+              <span class="rounded bg-[#EFF4FF] border border-[#BFDBFE] px-2.5 py-0.5 font-medium text-[#1D4ED8]">
                 {featuredTalk.formats}
               </span>
-              <span class="text-[#9C978C]">{featuredTalk.audience}</span>
+              <span class="text-[#6E6B63]">{featuredTalk.audience}</span>
             </div>
             <CopyButton
               targetId="featured-talk-full"
@@ -493,7 +482,7 @@ const jsonLd = {
 
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-medium text-[#9C978C]">Talk Session Title</span>
+              <span class="text-xs font-medium text-[#6E6B63]">Talk Session Title</span>
               <CopyButton
                 targetId="featured-talk-title"
                 label="Copy title"
@@ -505,7 +494,7 @@ const jsonLd = {
             <h3
               id="featured-talk-title"
               data-testid="featured-talk-title"
-              class="font-display text-xl sm:text-2xl font-medium text-[#F4F1EA] leading-[1.2]"
+              class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614] leading-[1.25]"
             >
               {featuredTalk.title}
             </h3>
@@ -513,7 +502,7 @@ const jsonLd = {
 
           <div class="space-y-2 pt-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-medium text-[#9C978C]">Session Description</span>
+              <span class="text-xs font-medium text-[#6E6B63]">Session Description</span>
               <CopyButton
                 targetId="featured-talk-description"
                 label="Copy description"
@@ -525,16 +514,16 @@ const jsonLd = {
             <p
               id="featured-talk-description"
               data-testid="featured-talk-description"
-              class="text-sm sm:text-[0.9375rem] leading-[1.7] text-[#E6E2D8]"
+              class="text-sm sm:text-[0.9375rem] leading-[1.72] text-[#3B3934]"
             >
               {featuredTalk.description}
             </p>
           </div>
 
-          <div class="pt-3 border-t border-[#F4F1EA]/10 flex flex-wrap gap-1.5">
+          <div class="pt-3 border-t border-[#E6E3DC] flex flex-wrap gap-1.5">
             {
               featuredTalk.topics.map((topic) => (
-                <span class="rounded px-2.5 py-1 text-xs bg-[#181B20] border border-[#F4F1EA]/12 text-[#C6C2B8]">
+                <span class="rounded px-2.5 py-1 text-xs bg-[#F3F1EB] border border-[#E6E3DC] text-[#4B4943]">
                   {topic}
                 </span>
               ))
@@ -543,23 +532,22 @@ const jsonLd = {
         </article>
 
         <!-- Additional Session Drafts Preview + Full Catalog Link -->
-        <div class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-5 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F4F1EA]/10">
+        <div class="rounded-lg bg-[#F3F1EB]/75 border border-[#E6E3DC] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E6E3DC]">
             <div>
-              <h3 class="text-sm font-semibold text-[#F4F1EA]">
+              <h3 class="text-sm font-semibold text-[#161614]">
                 More Ready-to-Schedule Talks &amp; Hands-On Workshops ({SESSION_PROPOSALS.length} total)
               </h3>
-              <p class="mt-0.5 text-xs text-[#9C978C]">
+              <p class="mt-0.5 text-xs text-[#6E6B63]">
                 Need a hands-on ADK/Cloud Run lab, a Google Cloud Next / I/O synthesis keynote, or an MLOps deep dive?
               </p>
             </div>
             <a
               href={withBase('sessions/')}
               data-testid="browse-all-proposals-btn"
-              class="inline-flex min-h-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors whitespace-nowrap self-start sm:self-auto"
+              class="inline-flex min-h-[2rem] items-center rounded-md px-3.5 py-1.5 text-xs font-semibold text-white bg-[#161614] hover:bg-[#1D4ED8] transition-colors whitespace-nowrap self-start sm:self-auto"
             >
-              <span>Browse all {SESSION_PROPOSALS.length} proposals</span>
-              <span aria-hidden="true">→</span>
+              Browse all {SESSION_PROPOSALS.length} proposals
             </a>
           </div>
 
@@ -568,19 +556,19 @@ const jsonLd = {
               additionalHighlights.map((item) => (
                 <a
                   href={withBase(`sessions/${item.id}/`)}
-                  class="group rounded-lg bg-[#181B20]/80 hover:bg-[#22262D] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 p-3.5 flex flex-col justify-between gap-3 transition-colors"
+                  class="group rounded-lg bg-white hover:bg-[#FAF9F5] border border-[#E6E3DC] hover:border-[#BFDBFE] p-4 flex flex-col justify-between gap-3 transition-colors"
                 >
                   <div class="space-y-1.5">
-                    <div class="font-mono text-[0.6875rem] text-[#E2A84B]">
+                    <div class="font-mono text-[0.6875rem] text-[#1D4ED8]">
                       {item.formats.join(' / ')} · {item.durationLabel}
                     </div>
-                    <div class="text-xs font-semibold text-[#F4F1EA] group-hover:text-white leading-[1.4]">
+                    <div class="text-xs font-semibold text-[#161614] group-hover:text-[#1D4ED8] leading-[1.45] transition-colors">
                       {item.title}
                     </div>
                   </div>
-                  <div class="text-[0.6875rem] text-[#9C978C] flex items-center justify-between">
+                  <div class="text-[0.6875rem] text-[#6E6B63] flex items-center justify-between">
                     <span>{item.participation}</span>
-                    <span aria-hidden="true" class="text-[#E2A84B]">→</span>
+                    <span aria-hidden="true" class="text-[#1D4ED8]">→</span>
                   </div>
                 </a>
               ))
@@ -590,12 +578,12 @@ const jsonLd = {
       </section>
 
       <!-- Section 4: Social Media & Technical Profiles -->
-      <section id="social" aria-labelledby="social-heading" class="space-y-6 scroll-mt-24">
+      <section id="social" aria-labelledby="social-heading" class="pt-10 border-t border-[#E6E3DC] space-y-6 scroll-mt-24">
         <div>
-          <h2 id="social-heading" class="font-display text-2xl sm:text-3xl font-medium text-[#F4F1EA]">
+          <h2 id="social-heading" class="font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#161614]">
             Social Media &amp; Official Links
           </h2>
-          <p class="mt-1 text-xs sm:text-sm text-[#9C978C]">
+          <p class="mt-1 text-xs sm:text-sm text-[#6E6B63]">
             Verified handles and profile URLs for tagging speaker announcements and speaker pages.
           </p>
         </div>
@@ -605,23 +593,22 @@ const jsonLd = {
             socialProfiles.map((profile) => {
               const urlElementId = `social-url-${profile.id}`;
               return (
-                <div class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-4 flex items-center justify-between gap-3">
+                <div class="rounded-lg bg-white border border-[#E6E3DC] p-4 flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <div class="text-xs text-[#9C978C]">{profile.platform}</div>
+                    <div class="text-xs text-[#6E6B63]">{profile.platform}</div>
                     <a
                       href={profile.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-umami-event={`Profile: ${profile.platform}`}
                       data-umami-event-source="speaker"
-                      class="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F4F1EA] hover:text-[#E2A84B] transition-colors truncate max-w-full"
+                      class="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#161614] hover:text-[#1D4ED8] transition-colors truncate max-w-full"
                     >
                       <span class="truncate">{profile.handle}</span>
-                      <span aria-hidden="true" class="text-xs text-[#E2A84B] shrink-0">↗</span>
                     </a>
                     <div
                       id={urlElementId}
-                      class="mt-0.5 font-mono text-[0.6875rem] text-[#9C978C] truncate"
+                      class="mt-0.5 font-mono text-[0.6875rem] text-[#6E6B63] truncate"
                     >
                       {profile.url}
                     </div>
@@ -640,7 +627,7 @@ const jsonLd = {
 
         <!-- Secondary Engineering & Content Links -->
         <div class="pt-2">
-          <h3 class="text-xs font-medium text-[#9C978C] mb-3">
+          <h3 class="text-xs font-medium text-[#6E6B63] mb-3">
             Code, Articles &amp; Slide Decks
           </h3>
           <div class="flex flex-wrap gap-2.5">
@@ -652,11 +639,10 @@ const jsonLd = {
                   rel="noopener noreferrer"
                   data-umami-event={`Profile: ${profile.platform}`}
                   data-umami-event-source="speaker"
-                  class="inline-flex items-center gap-2 rounded-lg bg-[#121417] hover:bg-[#181B20] border border-[#F4F1EA]/14 hover:border-[#F4F1EA]/28 px-3.5 py-2 text-xs text-[#E6E2D8] transition-colors"
+                  class="inline-flex items-center gap-2 rounded-md bg-white hover:bg-[#EFF4FF] border border-[#E6E3DC] hover:border-[#BFDBFE] px-3.5 py-2 text-xs text-[#161614] hover:text-[#1D4ED8] transition-colors"
                 >
-                  <span class="font-semibold text-[#F4F1EA]">{profile.platform}</span>
-                  <span class="text-[#9C978C]">({profile.handle})</span>
-                  <span aria-hidden="true" class="text-[#E2A84B]">↗</span>
+                  <span class="font-semibold">{profile.platform}</span>
+                  <span class="text-[#6E6B63]">({profile.handle})</span>
                 </a>
               ))
             }
@@ -665,21 +651,24 @@ const jsonLd = {
       </section>
     </main>
 
-    <footer class="border-t border-[#F4F1EA]/10 py-8 px-4 sm:px-6 lg:px-10 text-xs text-[#9C978C]">
-      <div class="mx-auto max-w-5xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <footer class="border-t border-[#E6E3DC] bg-[#FAF9F5] py-7 px-5 sm:px-8 text-xs text-[#6E6B63]">
+      <div class="mx-auto max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <span>Enes Turan · {SPEAKER_PROFILE.roleHeadline}</span>
         <div class="flex flex-wrap items-center gap-4">
-          <a href={withBase('')} class="hover:text-[#F4F1EA] transition-colors">
+          <a href={withBase('')} class="hover:text-[#1D4ED8] transition-colors">
             Overview
           </a>
-          <a href={withBase('map/')} class="hover:text-[#F4F1EA] transition-colors">
-            Interactive Speaking Map
+          <a href={withBase('map/')} class="hover:text-[#1D4ED8] transition-colors">
+            3D Map
           </a>
-          <a href={withBase('sessions/')} class="hover:text-[#F4F1EA] transition-colors">
-            Session Proposals ({SESSION_PROPOSALS.length})
+          <a href={withBase('sessions/')} class="hover:text-[#1D4ED8] transition-colors">
+            Topics ({SESSION_PROPOSALS.length})
           </a>
-          <a href={withBase('#talks')} class="hover:text-[#F4F1EA] transition-colors">
+          <a href={withBase('#talks')} class="hover:text-[#1D4ED8] transition-colors">
             All {metrics.totalTalks} Talks
+          </a>
+          <a href={withBase('links/')} class="hover:text-[#1D4ED8] transition-colors">
+            Links
           </a>
           <a
             href="https://www.linkedin.com/in/devenes/"
@@ -687,9 +676,9 @@ const jsonLd = {
             rel="noopener noreferrer"
             data-umami-event="Profile: LinkedIn"
             data-umami-event-source="footer"
-            class="hover:text-[#F4F1EA] transition-colors"
+            class="hover:text-[#1D4ED8] transition-colors"
           >
-            Contact on LinkedIn ↗
+            LinkedIn
           </a>
         </div>
       </div>

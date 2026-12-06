@@ -5,6 +5,7 @@ interface Props {
   ariaLabel?: string;
   testId?: string;
   variant?: 'primary' | 'subtle';
+  theme?: 'paper' | 'dark';
   umamiEvent?: string;
   umamiProps?: Record<string, string>;
 }
@@ -15,6 +16,7 @@ const {
   ariaLabel,
   testId,
   variant = 'subtle',
+  theme = 'paper',
   umamiEvent,
   umamiProps,
 } = Astro.props;
@@ -34,10 +36,20 @@ if (umamiEvent) {
   }
 }
 
+const isDark = theme === 'dark';
+
 const buttonClasses =
   variant === 'primary'
-    ? 'copy-action-btn inline-flex min-h-[2rem] min-w-[2rem] items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors cursor-pointer whitespace-nowrap'
-    : 'copy-action-btn inline-flex min-h-[2rem] min-w-[2rem] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-[#E6E2D8] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 hover:border-[#F4F1EA]/30 transition-colors cursor-pointer whitespace-nowrap';
+    ? isDark
+      ? 'copy-action-btn inline-flex min-h-[2rem] min-w-[2rem] items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-[#0C111B] bg-[#F8FAFC] hover:bg-white transition-colors cursor-pointer whitespace-nowrap'
+      : 'copy-action-btn inline-flex min-h-[2rem] min-w-[2rem] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold text-white bg-[#161614] hover:bg-[#1D4ED8] transition-colors cursor-pointer whitespace-nowrap'
+    : isDark
+      ? 'copy-action-btn inline-flex min-h-[2rem] min-w-[2rem] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] bg-[#161E2E] hover:bg-[#1E293B] border border-[#E2E8F0]/16 hover:border-[#60A5FA]/40 transition-colors cursor-pointer whitespace-nowrap'
+      : 'copy-action-btn inline-flex min-h-[2rem] min-w-[2rem] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-[#161614] bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] hover:border-[#161614]/40 transition-colors cursor-pointer whitespace-nowrap';
+
+const bubbleClasses = isDark
+  ? 'copy-live-bubble pointer-events-none rounded bg-[#1E293B] border border-[#E2E8F0]/18 px-2 py-0.5 font-mono text-[0.6875rem] text-[#F8FAFC] opacity-0 transition-opacity duration-150 whitespace-nowrap'
+  : 'copy-live-bubble pointer-events-none rounded bg-[#161614] px-2 py-0.5 font-mono text-[0.6875rem] text-white opacity-0 transition-opacity duration-150 whitespace-nowrap';
 ---
 
 <span class="copy-control-wrap relative inline-flex items-center gap-2">
@@ -61,7 +73,9 @@ const buttonClasses =
       <path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"></path>
     </svg>
     <svg
-      class="copy-icon-done hidden h-3.5 w-3.5 shrink-0 text-[#6BA38B]"
+      class={`copy-icon-done hidden h-3.5 w-3.5 shrink-0 ${
+        variant === 'primary' && !isDark ? 'text-[#86EFAC]' : 'text-[#156D53]'
+      }`}
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
@@ -71,7 +85,7 @@ const buttonClasses =
       <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3.2 3.2L13 4.8"></path>
     </svg>
     <svg
-      class="copy-icon-error hidden h-3.5 w-3.5 shrink-0 text-[#D4845A]"
+      class="copy-icon-error hidden h-3.5 w-3.5 shrink-0 text-[#B45339]"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
@@ -82,10 +96,7 @@ const buttonClasses =
     </svg>
     <span>{label}</span>
   </button>
-  <span
-    role="status"
-    class="copy-live-bubble pointer-events-none rounded bg-[#22262D] border border-[#F4F1EA]/18 px-2 py-0.5 font-mono text-[0.6875rem] text-[#F4F1EA] opacity-0 transition-opacity duration-150 whitespace-nowrap"
-  ></span>
+  <span role="status" class={bubbleClasses}></span>
 </span>
 
 <style is:global>

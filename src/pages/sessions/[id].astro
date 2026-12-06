@@ -78,13 +78,14 @@ const jsonLd = {
 <!doctype html>
 <html
   lang="en"
-  class="dark bg-[#0B0C0E] text-[#F4F1EA] antialiased selection:bg-[#E2A84B]/30 selection:text-[#F4F1EA]"
+  class="bg-[#FAF9F5] text-[#161614] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#161614]"
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#FAF9F5" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="article" />
     <meta property="og:url" content={canonicalUrl} />
@@ -111,7 +112,7 @@ const jsonLd = {
     />
     <link
       rel="preload"
-      href={withBase('fonts/newsreader-normal-400-600-latin.woff2')}
+      href={withBase('fonts/ibm-plex-mono-normal-400-latin.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
@@ -121,13 +122,13 @@ const jsonLd = {
     <UmamiAnalytics />
     <style is:global>
       :root {
-        color-scheme: dark;
-        --bg-canvas: #0b0c0e;
-        --bg-surface: #121417;
-        --ink-primary: #f4f1ea;
-        --ink-secondary: #c6c2b8;
-        --ink-muted: #9c978c;
-        --accent: #e2a84b;
+        color-scheme: light;
+        --bg-canvas: #faf9f5;
+        --bg-surface: #f3f1eb;
+        --ink-primary: #161614;
+        --ink-secondary: #4b4943;
+        --ink-muted: #6e6b63;
+        --accent: #1d4ed8;
       }
       html {
         scroll-behavior: smooth;
@@ -142,11 +143,10 @@ const jsonLd = {
         margin: 0;
         padding: 0;
         min-height: 100%;
-        line-height: 1.5;
+        line-height: 1.55;
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         overflow-x: hidden;
-        font-size-adjust: from-font;
       }
       h1,
       h2,
@@ -158,16 +158,16 @@ const jsonLd = {
       }
       button:focus-visible,
       a:focus-visible {
-        outline: 2px solid #e2a84b;
+        outline: 2px solid #1d4ed8;
         outline-offset: 2px;
       }
     </style>
   </head>
 
-  <body class="font-sans text-[#F4F1EA] bg-[#0B0C0E]">
+  <body class="font-sans text-[#161614] bg-[#FAF9F5]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#E2A84B] focus:text-[#0B0C0E] focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#161614] focus:text-white focus:font-semibold"
     >
       Skip to session proposal
     </a>
@@ -177,37 +177,37 @@ const jsonLd = {
 
     <main
       id="main-content"
-      class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-8"
+      class="mx-auto max-w-4xl px-5 sm:px-8 py-8 sm:py-12 space-y-8"
     >
       <!-- Breadcrumb Back Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-xs">
-        <ol class="flex flex-wrap items-center gap-2 list-none m-0 p-0 text-[#9C978C]">
+        <ol class="flex flex-wrap items-center gap-2 list-none m-0 p-0 text-[#6E6B63]">
           <li>
             <a
               href={withBase('sessions/')}
               data-testid="back-to-sessions-link"
-              class="inline-flex items-center gap-1.5 font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors"
+              class="inline-flex items-center gap-1.5 font-medium text-[#1D4ED8] hover:text-[#1E40AF] transition-colors"
             >
               <span aria-hidden="true">←</span>
               <span>All Session Proposals</span>
             </a>
           </li>
-          <li aria-hidden="true" class="text-[#F4F1EA]/25">/</li>
-          <li class="text-[#C6C2B8]">{session.trackLabel}</li>
+          <li aria-hidden="true" class="text-[#D5D1C8]">/</li>
+          <li class="text-[#4B4943]">{session.trackLabel}</li>
         </ol>
 
-        <span class="font-mono text-[0.6875rem] text-[#9C978C]">
+        <span class="font-mono text-[0.6875rem] text-[#6E6B63]">
           Organizer Session Brief
         </span>
       </nav>
 
-      <!-- Focused Standalone Session Proposal Card -->
+      <!-- Focused Standalone Session Proposal Sheet -->
       <article
         data-testid="session-detail-article"
         data-session-id={session.id}
-        class="rounded-2xl bg-[#121417] border border-[#F4F1EA]/16 p-6 sm:p-9 space-y-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+        class="rounded-lg bg-white border border-[#E6E3DC] p-6 sm:p-9 space-y-7"
       >
-        <header class="space-y-4 pb-6 border-b border-[#F4F1EA]/12">
+        <header class="space-y-4 pb-6 border-b border-[#E6E3DC]">
           <!-- Format, Duration & Track Badges -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-2">
@@ -215,27 +215,27 @@ const jsonLd = {
                 <span
                   class={
                     fmt === 'Workshop'
-                      ? 'rounded bg-[#6BA38B]/18 border border-[#6BA38B]/40 px-2.5 py-0.5 font-medium text-[#8EC5AE]'
+                      ? 'rounded bg-[#ECF8F3] border border-[#A7F3D0] px-2.5 py-0.5 font-medium text-[#156D53]'
                       : fmt === 'Keynote'
-                        ? 'rounded bg-[#E2A84B]/18 border border-[#E2A84B]/40 px-2.5 py-0.5 font-medium text-[#E2A84B]'
-                        : 'rounded bg-[#7DA2C8]/18 border border-[#7DA2C8]/38 px-2.5 py-0.5 font-medium text-[#9EC0E2]'
+                        ? 'rounded bg-[#EFF4FF] border border-[#BFDBFE] px-2.5 py-0.5 font-medium text-[#1D4ED8]'
+                        : 'rounded bg-[#F3F1EB] border border-[#E6E3DC] px-2.5 py-0.5 font-medium text-[#4B4943]'
                   }
                 >
                   {fmt === 'Workshop' ? 'Hands-On Workshop' : fmt}
                 </span>
               ))}
-              <span class="font-mono text-[0.75rem] text-[#C6C2B8]">
+              <span class="font-mono text-[0.75rem] text-[#4B4943]">
                 {session.durationLabel}
               </span>
-              <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
-              <span class="text-[#9C978C]">{session.trackLabel}</span>
+              <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
+              <span class="text-[#6E6B63]">{session.trackLabel}</span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-[#9C978C]">
-              <span class="rounded bg-[#181B20] border border-[#F4F1EA]/10 px-2 py-0.5 text-[#C6C2B8]">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-[#6E6B63]">
+              <span class="rounded bg-[#FAF9F5] border border-[#E6E3DC] px-2 py-0.5 text-[#4B4943]">
                 {session.participation}
               </span>
-              <span class="rounded bg-[#181B20] border border-[#F4F1EA]/10 px-2 py-0.5">
+              <span class="rounded bg-[#FAF9F5] border border-[#E6E3DC] px-2 py-0.5">
                 Level: {session.audienceLevels}
               </span>
             </div>
@@ -244,8 +244,8 @@ const jsonLd = {
           <h1
             id={titleId}
             data-testid="session-detail-title"
-            class="font-display font-medium tracking-[-0.02em] leading-[1.12] text-[#F4F1EA]"
-            style="font-size: clamp(1.85rem, 1.45rem + 1.6vw, 2.75rem);"
+            class="font-sans font-bold tracking-[-0.03em] leading-[1.15] text-[#161614]"
+            style="font-size: clamp(1.7rem, 1.35rem + 1.4vw, 2.45rem);"
           >
             {session.title}
           </h1>
@@ -294,13 +294,13 @@ const jsonLd = {
 
         <!-- Session Abstract -->
         <section aria-labelledby="abstract-heading" class="space-y-3">
-          <h2 id="abstract-heading" class="text-xs font-semibold uppercase tracking-[0.08em] text-[#E2A84B]">
+          <h2 id="abstract-heading" class="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#1D4ED8]">
             Session Abstract
           </h2>
           <div
             id={abstractId}
             data-copy-value={abstractText}
-            class="max-w-[68ch] space-y-3.5 text-sm sm:text-[0.96875rem] leading-[1.75] text-[#E6E2D8]"
+            class="max-w-[66ch] space-y-3.5 text-sm sm:text-[0.96875rem] leading-[1.75] text-[#3B3934]"
           >
             {session.abstract.map((paragraph) => (
               <p>{paragraph}</p>
@@ -311,12 +311,12 @@ const jsonLd = {
         {session.shortVersion && (
           <section
             aria-labelledby="short-version-heading"
-            class="rounded-xl bg-[#181B20]/70 border border-[#F4F1EA]/12 p-5 sm:p-6 space-y-3"
+            class="rounded-md bg-[#FAF9F5] border border-[#E6E3DC] p-5 sm:p-6 space-y-3"
           >
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2
                 id="short-version-heading"
-                class="text-xs font-semibold uppercase tracking-[0.08em] text-[#E2A84B]"
+                class="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#1D4ED8]"
               >
                 Short Version (Posters, Telegram &amp; Announcements)
               </h2>
@@ -331,7 +331,7 @@ const jsonLd = {
             <p
               id={shortVersionId}
               data-copy-value={session.shortVersion}
-              class="max-w-[68ch] text-xs sm:text-sm leading-[1.7] text-[#E6E2D8]"
+              class="max-w-[66ch] text-xs sm:text-sm leading-[1.7] text-[#3B3934]"
             >
               {session.shortVersion}
             </p>
@@ -341,11 +341,11 @@ const jsonLd = {
         <!-- Session Details Grid (Always Expanded for Organizers) -->
         <section
           aria-label="Key takeaways and target audience"
-          class="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-xl bg-[#181B20]/70 border border-[#F4F1EA]/10 p-5 sm:p-6"
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-md bg-[#FAF9F5] border border-[#E6E3DC] p-5 sm:p-6"
         >
           <div class="space-y-3">
-            <h2 class="text-sm font-semibold text-[#F4F1EA]">Key Takeaways</h2>
-            <ul class="list-disc pl-4 space-y-2 text-xs sm:text-sm leading-[1.65] text-[#C6C2B8]">
+            <h2 class="text-sm font-semibold text-[#161614]">Key Takeaways</h2>
+            <ul class="list-disc pl-4 space-y-2 text-xs sm:text-sm leading-[1.65] text-[#4B4943]">
               {session.keyTakeaways.map((item) => (
                 <li>{item}</li>
               ))}
@@ -354,8 +354,8 @@ const jsonLd = {
 
           <div class="space-y-4">
             <div class="space-y-3">
-              <h2 class="text-sm font-semibold text-[#F4F1EA]">Who Should Attend</h2>
-              <ul class="list-disc pl-4 space-y-2 text-xs sm:text-sm leading-[1.65] text-[#C6C2B8]">
+              <h2 class="text-sm font-semibold text-[#161614]">Who Should Attend</h2>
+              <ul class="list-disc pl-4 space-y-2 text-xs sm:text-sm leading-[1.65] text-[#4B4943]">
                 {session.whoShouldAttend.map((item) => (
                   <li>{item}</li>
                 ))}
@@ -363,8 +363,8 @@ const jsonLd = {
             </div>
 
             {session.prerequisites && (
-              <div class="pt-3 border-t border-[#F4F1EA]/10 text-xs sm:text-sm leading-[1.6] text-[#C6C2B8]">
-                <span class="font-semibold text-[#E2A84B]">Prerequisites: </span>
+              <div class="pt-3 border-t border-[#E6E3DC] text-xs sm:text-sm leading-[1.6] text-[#4B4943]">
+                <span class="font-semibold text-[#1D4ED8]">Prerequisites: </span>
                 <span>{session.prerequisites}</span>
               </div>
             )}
@@ -373,12 +373,12 @@ const jsonLd = {
 
         <!-- Topics & Tags -->
         <section aria-labelledby="topics-heading" class="space-y-3">
-          <h2 id="topics-heading" class="text-xs font-semibold uppercase tracking-[0.08em] text-[#9C978C]">
+          <h2 id="topics-heading" class="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#6E6B63]">
             Topics &amp; Tags
           </h2>
           <ul class="flex flex-wrap gap-2" aria-label="Session topics">
             {session.topics.map((topic) => (
-              <li class="rounded-md px-3 py-1 text-xs bg-[#181B20] border border-[#F4F1EA]/12 text-[#C6C2B8]">
+              <li class="rounded px-3 py-1 text-xs bg-[#F3F1EB] border border-[#E6E3DC] text-[#4B4943]">
                 {topic}
               </li>
             ))}
@@ -386,17 +386,17 @@ const jsonLd = {
         </section>
 
         <!-- Shareable Link Footer Strip -->
-        <footer class="pt-5 border-t border-[#F4F1EA]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="min-w-0 flex items-center gap-2 text-[#9C978C]">
-            <span class="shrink-0 font-medium text-[#C6C2B8]">Direct link:</span>
+        <footer class="pt-5 border-t border-[#E6E3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="min-w-0 flex items-center gap-2 text-[#6E6B63]">
+            <span class="shrink-0 font-medium text-[#4B4943]">Direct link:</span>
             <code
               data-testid="session-detail-canonical-url"
-              class="truncate rounded bg-[#0B0C0E] border border-[#F4F1EA]/12 px-2 py-0.5 font-mono text-[0.75rem] text-[#E6E2D8]"
+              class="truncate rounded bg-[#F3F1EB] border border-[#E6E3DC] px-2 py-0.5 font-mono text-[0.75rem] text-[#161614]"
             >
               {canonicalUrl}
             </code>
           </div>
-          <span class="text-[#9C978C] whitespace-nowrap">
+          <span class="text-[#6E6B63] whitespace-nowrap">
             Flexible for 25–45 min slots or workshops
           </span>
         </footer>
@@ -405,7 +405,7 @@ const jsonLd = {
       <!-- Compact Speaker Snapshot for Conference Organizers -->
       <aside
         aria-label="About the speaker"
-        class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5"
+        class="rounded-lg bg-[#F3F1EB]/75 border border-[#E6E3DC] p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5"
       >
         <img
           src={withBase(primaryHeadshot.assetPath)}
@@ -413,21 +413,21 @@ const jsonLd = {
           width="64"
           height="64"
           loading="lazy"
-          class="h-16 w-16 rounded-full object-cover border border-[#F4F1EA]/18 shrink-0"
+          class="h-16 w-16 rounded-lg object-cover border border-[#E6E3DC] shrink-0"
         />
         <div class="flex-1 min-w-0 space-y-3">
           <div>
-            <h2 class="font-display text-lg font-medium text-[#F4F1EA]">
+            <h2 class="font-sans text-base font-bold text-[#161614]">
               {SPEAKER_PROFILE.name}
             </h2>
-            <p class="text-xs text-[#E2A84B]">
+            <p class="text-xs font-medium text-[#1D4ED8]">
               {SPEAKER_PROFILE.roleHeadline} · {SPEAKER_PROFILE.homeBase}
             </p>
           </div>
           <p
             id={shortBioId}
             data-copy-value={SPEAKER_PROFILE.shortBio}
-            class="text-xs sm:text-sm leading-[1.65] text-[#C6C2B8]"
+            class="text-xs sm:text-sm leading-[1.68] text-[#4B4943]"
           >
             {SPEAKER_PROFILE.shortBio}
           </p>
@@ -441,9 +441,9 @@ const jsonLd = {
             />
             <a
               href={withBase('speaker/')}
-              class="text-xs font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+              class="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 transition-colors whitespace-nowrap"
             >
-              Speaker Kit (bios &amp; high-res photos) →
+              Speaker Kit (bios &amp; photos)
             </a>
             <a
               href="https://www.linkedin.com/in/devenes/"
@@ -451,30 +451,33 @@ const jsonLd = {
               rel="noopener noreferrer"
               data-umami-event="Profile: LinkedIn"
               data-umami-event-source="session-detail"
-              class="text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+              class="text-xs font-medium text-[#4B4943] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
             >
-              Invite via LinkedIn ↗
+              Invite via LinkedIn
             </a>
           </div>
         </div>
       </aside>
     </main>
 
-    <footer class="border-t border-[#F4F1EA]/10 py-8 px-4 sm:px-6 lg:px-10 text-xs text-[#9C978C]">
+    <footer class="border-t border-[#E6E3DC] bg-[#FAF9F5] py-7 px-5 sm:px-8 text-xs text-[#6E6B63]">
       <div class="mx-auto max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <span>Enes Turan · {SPEAKER_PROFILE.roleHeadline}</span>
         <div class="flex flex-wrap items-center gap-4">
-          <a href={withBase('')} class="hover:text-[#F4F1EA] transition-colors">
+          <a href={withBase('')} class="hover:text-[#1D4ED8] transition-colors">
             Overview
           </a>
-          <a href={withBase('sessions/')} class="hover:text-[#F4F1EA] transition-colors">
-            All Session Proposals
+          <a href={withBase('sessions/')} class="hover:text-[#1D4ED8] transition-colors">
+            All Proposals
           </a>
-          <a href={withBase('map/')} class="hover:text-[#F4F1EA] transition-colors">
-            Interactive Speaking Map
+          <a href={withBase('map/')} class="hover:text-[#1D4ED8] transition-colors">
+            3D Map
           </a>
-          <a href={withBase('speaker/')} class="hover:text-[#F4F1EA] transition-colors">
-            Speaker Bio &amp; Photos
+          <a href={withBase('speaker/')} class="hover:text-[#1D4ED8] transition-colors">
+            Speaker Kit
+          </a>
+          <a href={withBase('links/')} class="hover:text-[#1D4ED8] transition-colors">
+            Links
           </a>
           <a
             href="https://www.linkedin.com/in/devenes/"
@@ -482,9 +485,9 @@ const jsonLd = {
             rel="noopener noreferrer"
             data-umami-event="Profile: LinkedIn"
             data-umami-event-source="footer"
-            class="hover:text-[#F4F1EA] transition-colors"
+            class="hover:text-[#1D4ED8] transition-colors"
           >
-            Invite via LinkedIn ↗
+            LinkedIn
           </a>
         </div>
       </div>
@@ -555,7 +558,8 @@ const jsonLd = {
           document.addEventListener(
             'command',
             (event) => {
-              if (event.command && event.command.startsWith('--copy') && event.source && event.target) {
+              if (!event.command || !event.command.startsWith('--copy')) return;
+              if (event.source && event.target) {
                 void copyFromTarget(event.source, event.target);
               }
             },

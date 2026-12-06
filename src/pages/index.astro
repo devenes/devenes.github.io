@@ -44,13 +44,14 @@ const jsonLd = {
 <!doctype html>
 <html
   lang="en"
-  class="dark bg-[#0B0C0E] text-[#F4F1EA] antialiased selection:bg-[#E2A84B]/30 selection:text-[#F4F1EA]"
+  class="bg-[#FAF9F5] text-[#161614] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#161614]"
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{siteTitle}</title>
     <meta name="description" content={siteDescription} />
+    <meta name="theme-color" content="#FAF9F5" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
@@ -77,7 +78,7 @@ const jsonLd = {
     />
     <link
       rel="preload"
-      href={withBase('fonts/newsreader-normal-400-600-latin.woff2')}
+      href={withBase('fonts/ibm-plex-mono-normal-400-latin.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
@@ -87,51 +88,33 @@ const jsonLd = {
     <UmamiAnalytics />
     <style is:global>
       :root {
-        color-scheme: dark;
-        --bg-canvas: #0b0c0e;
-        --bg-surface: #121417;
-        --ink-primary: #f4f1ea;
-        --ink-secondary: #c6c2b8;
-        --ink-muted: #9c978c;
-        --accent: #e2a84b;
-        --scrollbar-thumb: rgba(198, 194, 184, 0.24);
-        --scrollbar-track: #0b0c0e;
+        color-scheme: light;
+        --bg-canvas: #faf9f5;
+        --bg-surface: #f3f1eb;
+        --ink-primary: #161614;
+        --ink-secondary: #4b4943;
+        --ink-muted: #6e6b63;
+        --border-hairline: #e6e3dc;
+        --accent: #1d4ed8;
+        --scrollbar-thumb: rgba(22, 22, 20, 0.2);
+        --scrollbar-track: #faf9f5;
       }
       html,
       body {
         margin: 0;
         padding: 0;
         min-height: 100%;
-        line-height: 1.5;
+        line-height: 1.55;
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         overflow-x: hidden;
-        font-size-adjust: from-font;
         scrollbar-width: thin;
         scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-      }
-      .custom-scrollbar {
-        scrollbar-width: thin;
-        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-      }
-      @supports not (scrollbar-color: auto) {
-        ::-webkit-scrollbar {
-          width: 6px;
-          height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-          background: var(--scrollbar-track);
-        }
-        ::-webkit-scrollbar-thumb {
-          background: var(--scrollbar-thumb);
-          border-radius: 9999px;
-        }
       }
       h1,
       h2,
       h3 {
         text-wrap: balance;
-        font-size-adjust: cap-height from-font;
       }
       p,
       li {
@@ -141,24 +124,20 @@ const jsonLd = {
       .tabular-nums {
         font-variant-numeric: tabular-nums;
       }
-      /* Soft depth-of-field blur on the non-interactive ambient globe canvas */
-      .ambient-globe-blur {
-        filter: blur(2.4px) saturate(1.12);
-        opacity: 0.96;
-      }
       .filter-pill[aria-pressed='true'] {
-        background-color: rgba(28, 31, 36, 0.95);
-        color: var(--ink-primary);
-        border-color: rgba(226, 168, 75, 0.65);
+        background-color: #161614;
+        color: #ffffff;
+        border-color: #161614;
       }
       .filter-pill[aria-pressed='false'] {
-        background-color: rgba(18, 20, 23, 0.85);
-        color: var(--ink-secondary);
-        border-color: rgba(244, 241, 234, 0.14);
+        background-color: #ffffff;
+        color: #4b4943;
+        border-color: #d5d1c8;
       }
       .filter-pill[aria-pressed='false']:hover {
-        background-color: rgba(28, 31, 36, 0.92);
-        color: var(--ink-primary);
+        background-color: #f3f1eb;
+        color: #161614;
+        border-color: #b8b3a8;
       }
       dialog:modal {
         overscroll-behavior: contain;
@@ -166,13 +145,8 @@ const jsonLd = {
       dialog::backdrop {
         overflow: hidden;
         overscroll-behavior: contain;
-        background-color: rgba(8, 9, 11, 0.76);
-        backdrop-filter: blur(8px);
-      }
-      .soft-edge-fade-x {
-        overflow-x: auto;
-        -webkit-mask-image: linear-gradient(to right, black 95%, transparent 100%);
-        mask-image: linear-gradient(to right, black 95%, transparent 100%);
+        background-color: rgba(22, 22, 20, 0.48);
+        backdrop-filter: blur(4px);
       }
       .visually-hidden:where(:not(:focus-within, :active)) {
         position: absolute !important;
@@ -190,10 +164,6 @@ const jsonLd = {
         outline-offset: 2px;
       }
       @media (forced-colors: active) {
-        .glass-panel {
-          background-color: Canvas;
-          border: 1px solid CanvasText;
-        }
         .filter-pill[aria-pressed='true'] {
           outline: 2px solid Highlight;
         }
@@ -209,158 +179,104 @@ const jsonLd = {
     data-default-nav="home"
     data-year="all"
     data-topic="all"
-    class="relative min-h-screen w-full bg-[#0B0C0E] text-[#F4F1EA] flex flex-col justify-between overflow-x-hidden"
+    class="font-sans min-h-screen w-full bg-[#FAF9F5] text-[#161614] flex flex-col justify-between overflow-x-hidden"
   >
     <a
       href="#main-content"
-      class="visually-hidden fixed top-3 left-4 z-[60] rounded-md bg-[#F4F1EA] px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] shadow-lg"
+      class="visually-hidden fixed top-3 left-4 z-[60] rounded-md bg-[#161614] px-3.5 py-2 text-xs font-semibold text-white shadow-lg"
     >
       Skip to main content
     </a>
 
-    <!-- Layer 0: Non-Interactive Blurred Ambient Globe & Speaking Routes Backdrop -->
-    <div
-      class="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
-      aria-hidden="true"
-    >
-      <div
-        class="absolute inset-0"
-        style="background: radial-gradient(circle at 54% 44%, #151B28 0%, #0D1017 48%, #0B0C0E 86%);"
-      >
-      </div>
-      <div
-        id="ambient-globe-backdrop"
-        data-testid="ambient-globe-backdrop"
-        class="absolute inset-0 ambient-globe-blur"
-      >
-      </div>
-      <!-- Soft edge vignette to frame smoked-glass foreground typography cleanly -->
-      <div
-        class="absolute inset-0"
-        style="background: radial-gradient(circle at 55% 46%, rgba(11, 12, 14, 0.04) 0%, rgba(11, 12, 14, 0.24) 66%, rgba(11, 12, 14, 0.62) 100%);"
-      >
-      </div>
-    </div>
-
-    <!-- Editorial Masthead Navigation -->
+    <!-- Clean Single-Row Top Navigation -->
     <TopNav totalTalks={atlas.metrics.totalTalks} currentPage="home" />
 
-    <!-- Layer 1: Readable Foreground Content on Dark Smoked-Glass Surfaces -->
+    <!-- Main Editorial Column -->
     <main
       id="main-content"
       tabindex="-1"
-      class="relative z-20 flex-1 w-full focus:outline-none pt-6 sm:pt-10 pb-8 space-y-6 sm:space-y-7"
+      class="flex-1 w-full focus:outline-none"
     >
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 space-y-6 sm:space-y-7">
-        <!-- Top Row: Smoked-Glass Hero on Left + Unobstructed Blurred Globe & Routes Window on Right -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
-          <div class="lg:col-span-7">
-            <HeroOverview atlas={atlas} mode="home" />
-          </div>
+      <div class="mx-auto max-w-4xl px-5 sm:px-8 pt-10 sm:pt-14 pb-16 space-y-12 sm:space-y-14">
+        <!-- Hero: Human Introduction & Keynote Stage Photograph -->
+        <HeroOverview atlas={atlas} mode="home" />
 
-          <!-- Open visual breathing space on desktop so the blurred globe & city routes stay clearly visible -->
-          <div class="hidden lg:flex lg:col-span-5 justify-end pb-1">
-            <a
-              href={withBase('map/')}
-              class="glass-panel group inline-flex items-center gap-2.5 rounded-full px-4 py-2 bg-[#0C0E14]/85 hover:bg-[#141821]/92 backdrop-blur-md border border-[#F4F1EA]/16 hover:border-[#E2A84B]/60 shadow-[0_12px_32px_rgba(0,0,0,0.55)] text-xs text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors"
-            >
-              <span class="h-2 w-2 rounded-full bg-[#E2A84B]" aria-hidden="true"></span>
-              <span>
-                Istanbul hub &amp; {atlas.metrics.uniqueCities} speaking cities ·{' '}
-                <strong class="font-medium text-[#F4F1EA]">Open interactive 3D globe</strong>
-              </span>
-              <span aria-hidden="true" class="text-[#E2A84B] group-hover:translate-x-0.5 transition-transform">
-                →
-              </span>
-            </a>
-          </div>
-        </div>
+        <!-- Recent Talks & Workshops: Clean Vertical Editorial Ledger -->
+        <RecentSignals atlas={atlas} variant="home" />
 
-        <!-- Two-Column Dark Smoked-Glass Bento Grid: Speaking Footprint & Resources -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-          <!-- Left Card: Speaking Footprint & Direct 3D Map Entry -->
-          <section
-            aria-labelledby="footprint-heading"
-            data-testid="home-footprint-card"
-            class="glass-panel lg:col-span-7 rounded-2xl p-5 sm:p-6 bg-[#0C0E14]/85 backdrop-blur-md border border-[#F4F1EA]/16 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between gap-5"
-          >
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h2
-                    id="footprint-heading"
-                    class="font-display text-lg sm:text-xl font-medium text-[#F4F1EA]"
-                  >
-                    Speaking Footprint &amp; Routes
-                  </h2>
-                  <p class="mt-1 text-xs text-[#C6C2B8] leading-[1.5]">
-                    Sessions delivered across {atlas.metrics.uniqueCountries} countries and{' '}
-                    {atlas.metrics.uniqueCities} cities, plus {atlas.metrics.onlineTalks} global
-                    online broadcasts.
-                  </p>
-                </div>
-                <a
-                  href={withBase('map/')}
-                  data-testid="card-open-map-link"
-                  class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-[#F4F1EA] bg-[#181B20]/90 hover:bg-[#22262D] border border-[#E2A84B]/45 hover:border-[#E2A84B]/75 transition-colors whitespace-nowrap"
-                >
-                  <span>Open 3D globe</span>
-                  <span aria-hidden="true" class="text-[#E2A84B]">→</span>
-                </a>
-              </div>
+        <!-- Speaking Footprint: Clean Flat Ledger (No Nested Bento Boxes) -->
+        <section
+          aria-labelledby="footprint-heading"
+          data-testid="home-footprint-card"
+          class="pt-10 border-t border-[#E6E3DC] grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10"
+        >
+          <div class="md:col-span-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2
+                id="footprint-heading"
+                class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
+              >
+                Where I've Spoken
+              </h2>
+              <a
+                href={withBase('map/')}
+                data-testid="card-open-map-link"
+                class="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors whitespace-nowrap"
+              >
+                Open interactive 3D map
+              </a>
+            </div>
+            <p class="mt-1.5 text-sm text-[#4B4943] leading-[1.6]">
+              In-person sessions across {atlas.metrics.uniqueCountries} countries and{' '}
+              {atlas.metrics.uniqueCities} cities, plus {atlas.metrics.onlineTalks} online broadcasts.
+            </p>
 
-              <!-- Regional Summary Grid -->
-              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {
-                  atlas.regions.map((reg) => (
+            <ul class="mt-5 divide-y divide-[#E6E3DC] border-t border-b border-[#E6E3DC] list-none p-0 m-0">
+              {
+                atlas.regions.map((reg) => (
+                  <li>
                     <a
                       href={withBase(`map/#${reg.cities[0]?.id ?? ''}`)}
-                      class="group rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors flex items-center justify-between gap-2"
+                      class="group py-3 flex items-center justify-between gap-3 text-sm transition-colors"
                     >
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
-                          <span
-                            class="h-2 w-2 rounded-full shrink-0"
-                            style={`background-color: ${reg.color};`}
-                          />
-                          <span class="truncate">{reg.name}</span>
-                        </div>
-                        <div class="mt-0.5 pl-4 font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
-                          {reg.talksCount} talks · {reg.citiesCount} cities
-                        </div>
-                      </div>
-                      <span
-                        aria-hidden="true"
-                        class="text-xs text-[#9C978C] group-hover:text-[#E2A84B] shrink-0"
-                      >
-                        →
+                      <span class="flex items-center gap-2.5 font-medium text-[#161614] group-hover:text-[#1D4ED8] transition-colors">
+                        <span
+                          class="h-2 w-2 rounded-full shrink-0"
+                          style={`background-color: ${reg.color};`}
+                          aria-hidden="true"
+                        />
+                        <span>{reg.name}</span>
+                      </span>
+                      <span class="font-mono text-xs text-[#6E6B63] tabular-nums">
+                        {reg.talksCount} talks · {reg.citiesCount} cities
                       </span>
                     </a>
-                  ))
-                }
-              </div>
-            </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
 
-            <!-- Frequent Stops Deep-Linking to /map/#<city-id> -->
-            <div class="pt-3.5 border-t border-[#F4F1EA]/12">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-medium text-[#9C978C]">
-                  Frequent stops (jump on 3D map)
-                </span>
-                <span class="font-mono text-[0.6875rem] text-[#9C978C] tabular-nums">
-                  Base: Istanbul
-                </span>
+          <div class="md:col-span-5 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-[#161614]">Frequent stops</h3>
+                <span class="font-mono text-[0.6875rem] text-[#6E6B63]">Base: Istanbul</span>
               </div>
-              <div class="flex flex-wrap gap-1.5">
+              <p class="mt-1 text-xs text-[#6E6B63]">
+                Jump directly to a city on the 3D globe.
+              </p>
+
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 {
                   prominentCities.map((c) => (
                     <a
                       href={withBase(`map/#${c.id}`)}
                       data-testid={`home-city-link-${c.id}`}
-                      class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs bg-[#161921]/90 hover:bg-[#20242F] text-[#E6E2D8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 hover:border-[#E2A84B]/55 transition-colors"
+                      class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs bg-white hover:bg-[#EFF4FF] text-[#161614] hover:text-[#1D4ED8] border border-[#E6E3DC] hover:border-[#BFDBFE] transition-colors"
                     >
                       <span>{c.city}</span>
-                      <span class="font-mono text-[0.6875rem] text-[#E2A84B] tabular-nums">
+                      <span class="font-mono text-[0.6875rem] text-[#6E6B63] tabular-nums">
                         {c.eventsCount}
                       </span>
                     </a>
@@ -368,150 +284,172 @@ const jsonLd = {
                 }
               </div>
             </div>
-          </section>
 
-          <!-- Right Card: Quick Links, Organizers & Social Profiles -->
-          <section
-            aria-labelledby="resources-heading"
-            data-testid="home-resources-card"
-            class="glass-panel lg:col-span-5 rounded-2xl p-5 sm:p-6 bg-[#0C0E14]/85 backdrop-blur-md border border-[#F4F1EA]/16 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between gap-5"
-          >
-            <div>
-              <h2
-                id="resources-heading"
-                class="font-display text-lg sm:text-xl font-medium text-[#F4F1EA]"
-              >
-                Resources &amp; Links
-              </h2>
-              <p class="mt-1 text-xs text-[#C6C2B8] leading-[1.5]">
-                Session proposals, organizer media kit, articles, and official profiles.
-              </p>
+            <div class="pt-4 border-t border-[#E6E3DC] text-xs text-[#6E6B63] leading-[1.6]">
+              Want to inspect routes from Istanbul or filter talks by region and topic?{' '}
+              <a
+                href={withBase('map/')}
+                class="font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35"
+              >Explore the full 3D globe</a>.
+            </div>
+          </div>
+        </section>
 
-              <div class="mt-4 space-y-2.5">
+        <!-- For Organizers & Elsewhere (Clean 2-Column Editorial Footer Index) -->
+        <section
+          aria-labelledby="resources-heading"
+          data-testid="home-resources-card"
+          class="pt-10 border-t border-[#E6E3DC] grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10"
+        >
+          <div class="md:col-span-7">
+            <h2
+              id="resources-heading"
+              class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
+            >
+              For Event Organizers
+            </h2>
+            <p class="mt-1 text-xs text-[#6E6B63]">
+              Ready-to-paste bios, high-resolution photos, and current CFP abstracts.
+            </p>
+
+            <ul class="mt-4 divide-y divide-[#E6E3DC] border-t border-b border-[#E6E3DC] list-none p-0 m-0">
+              <li>
                 <a
                   href={withBase('sessions/')}
                   data-testid="card-sessions-link"
-                  class="group flex items-center justify-between gap-3 rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors"
+                  class="group py-3.5 flex items-baseline justify-between gap-4"
                 >
-                  <div class="min-w-0">
-                    <div class="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                  <div>
+                    <div class="text-sm font-semibold text-[#161614] group-hover:text-[#1D4ED8] transition-colors">
                       Topics &amp; Session Proposals ({SESSION_PROPOSALS.length})
                     </div>
-                    <div class="mt-0.5 text-xs text-[#9C978C] truncate">
-                      Ready-to-schedule talks &amp; workshops on GKE, ADK, MCP &amp; MLOps
+                    <div class="mt-0.5 text-xs text-[#6E6B63]">
+                      Talks &amp; workshops on GKE, ADK, MCP, and MLOps
                     </div>
                   </div>
-                  <span aria-hidden="true" class="text-xs text-[#E2A84B] shrink-0">→</span>
+                  <span class="font-mono text-xs text-[#6E6B63] group-hover:text-[#1D4ED8] shrink-0">
+                    /sessions
+                  </span>
                 </a>
-
+              </li>
+              <li>
                 <a
                   href={withBase('speaker/')}
                   data-testid="card-speaker-kit-link"
-                  class="group flex items-center justify-between gap-3 rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors"
+                  class="group py-3.5 flex items-baseline justify-between gap-4"
                 >
-                  <div class="min-w-0">
-                    <div class="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                  <div>
+                    <div class="text-sm font-semibold text-[#161614] group-hover:text-[#1D4ED8] transition-colors">
                       Speaker Bio &amp; Media Kit
                     </div>
-                    <div class="mt-0.5 text-xs text-[#9C978C] truncate">
+                    <div class="mt-0.5 text-xs text-[#6E6B63]">
                       Copyable bios, downloadable headshots &amp; quick facts
                     </div>
                   </div>
-                  <span aria-hidden="true" class="text-xs text-[#E2A84B] shrink-0">→</span>
+                  <span class="font-mono text-xs text-[#6E6B63] group-hover:text-[#1D4ED8] shrink-0">
+                    /speaker
+                  </span>
                 </a>
-
+              </li>
+              <li>
                 <a
                   href={withBase('#about')}
                   data-action="open-about"
                   data-testid="card-about-link"
-                  class="group flex items-center justify-between gap-3 rounded-xl p-3 bg-[#14171E]/85 hover:bg-[#1B2029] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 transition-colors"
+                  class="group py-3.5 flex items-baseline justify-between gap-4"
                 >
-                  <div class="min-w-0">
-                    <div class="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-white">
+                  <div>
+                    <div class="text-sm font-semibold text-[#161614] group-hover:text-[#1D4ED8] transition-colors">
                       About Enes Turan
                     </div>
-                    <div class="mt-0.5 text-xs text-[#9C978C] truncate">
-                      JumpCloud · Google Developer Expert · Istanbul
+                    <div class="mt-0.5 text-xs text-[#6E6B63]">
+                      Background, JumpCloud &amp; Google Developer Expert profile
                     </div>
                   </div>
-                  <span aria-hidden="true" class="text-xs text-[#9C978C] group-hover:text-[#F4F1EA] shrink-0">
-                    →
+                  <span class="font-mono text-xs text-[#6E6B63] group-hover:text-[#1D4ED8] shrink-0">
+                    Bio
                   </span>
                 </a>
-              </div>
-            </div>
+              </li>
+            </ul>
+          </div>
 
-            <!-- Verified Social & Engineering Links -->
-            <div class="pt-3.5 border-t border-[#F4F1EA]/12">
-              <div class="text-xs font-medium text-[#9C978C] mb-2">
-                Profiles &amp; writing
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                {
-                  keyProfiles.map((profile) => (
+          <div class="md:col-span-5">
+            <h2 class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]">
+              Elsewhere
+            </h2>
+            <p class="mt-1 text-xs text-[#6E6B63]">
+              Code, writing, and official social links.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-sm list-none p-0 m-0">
+              {
+                keyProfiles.map((profile) => (
+                  <li class="flex items-baseline justify-between gap-3 py-1.5 border-b border-[#E6E3DC]/70">
+                    <span class="text-[#4B4943] shrink-0">
+                      {profile.id === 'gde'
+                        ? 'GDE Profile'
+                        : profile.id === 'x'
+                          ? 'X'
+                          : profile.platform}
+                    </span>
                     <a
                       href={profile.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-umami-event={`Profile: ${profile.platform}`}
                       data-umami-event-source="home"
-                      class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs bg-[#161921]/90 hover:bg-[#20242F] text-[#E6E2D8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 hover:border-[#F4F1EA]/28 transition-colors"
+                      class="font-mono text-xs text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-4 truncate"
                     >
-                      <span>
-                        {profile.id === 'gde'
-                          ? 'GDE Profile'
-                          : profile.id === 'x'
-                            ? 'X'
-                            : profile.platform}
-                      </span>
-                      <span aria-hidden="true" class="text-[0.6875rem] text-[#E2A84B]">↗</span>
+                      {profile.id === 'gde' ? 'u/enesturan' : profile.handle}
                     </a>
-                  ))
-                }
-              </div>
-            </div>
-          </section>
-        </div>
+                  </li>
+                ))
+              }
+              <li class="flex items-baseline justify-between gap-3 pt-2">
+                <span class="text-[#4B4943]">Digital card &amp; QR</span>
+                <a
+                  href={withBase('links/')}
+                  class="font-mono text-xs text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-4"
+                >
+                  devenes.github.io/links
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
       </div>
-
-      <!-- Recent Talks Strip in Smoked-Glass Card -->
-      <RecentSignals atlas={atlas} variant="home" />
     </main>
 
-    <!-- Subtle Smoked-Glass Footer with WCAG 2.2.2 Background Motion Control -->
-    <footer class="relative z-20 border-t border-[#F4F1EA]/10 bg-[#0B0C0E]/80 backdrop-blur-sm py-6 px-4 sm:px-6 lg:px-10 text-xs text-[#9C978C]">
-      <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <!-- Minimal Editorial Footer -->
+    <footer class="border-t border-[#E6E3DC] bg-[#FAF9F5] py-7 px-5 sm:px-8 text-xs text-[#6E6B63]">
+      <div class="mx-auto max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <span>Enes Turan · {SPEAKER_PROFILE.roleHeadline}</span>
         <div class="flex flex-wrap items-center gap-4">
-          <a href={withBase('map/')} class="hover:text-[#F4F1EA] transition-colors">
-            Interactive 3D Map
+          <a href={withBase('map/')} class="hover:text-[#1D4ED8] transition-colors">
+            3D Map
           </a>
-          <a href={withBase('sessions/')} class="hover:text-[#F4F1EA] transition-colors">
-            Session Proposals ({SESSION_PROPOSALS.length})
+          <a href={withBase('sessions/')} class="hover:text-[#1D4ED8] transition-colors">
+            Topics ({SESSION_PROPOSALS.length})
           </a>
-          <a href={withBase('speaker/')} class="hover:text-[#F4F1EA] transition-colors">
+          <a href={withBase('speaker/')} class="hover:text-[#1D4ED8] transition-colors">
             Speaker Kit
           </a>
-          <button
-            type="button"
-            data-action="toggle-ambient-motion"
-            data-testid="toggle-ambient-motion-btn"
-            class="rounded-md px-2.5 py-1 text-xs text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#14171D]/90 hover:bg-[#1C2028] border border-[#F4F1EA]/14 transition-colors cursor-pointer"
-          >
-            Pause background
-          </button>
+          <a href={withBase('links/')} class="hover:text-[#1D4ED8] transition-colors">
+            Links
+          </a>
         </div>
       </div>
     </footer>
 
-    <!-- Slide-Over Talk Detail Sheet -->
+    <!-- Slide-Over Talk Detail Sheet (Warm Paper) -->
     <SignalDrawer initialEvent={initialEvent} mode="home" />
 
-    <!-- Full Searchable Talks Archive Dialog -->
-    <ArchiveMatrix atlas={atlas} />
+    <!-- Full Searchable Talks Archive Dialog (Warm Paper) -->
+    <ArchiveMatrix atlas={atlas} theme="paper" />
 
-    <!-- Speaker Bio Dialog -->
-    <AboutModal atlas={atlas} />
+    <!-- Speaker Bio Dialog (Warm Paper) -->
+    <AboutModal atlas={atlas} theme="paper" />
 
     <!-- Build-Time Slimmed Atlas Data Payload -->
     <script
@@ -520,7 +458,7 @@ const jsonLd = {
       set:html={JSON.stringify(clientAtlasPayload)}
     />
 
-    <!-- Lightweight Home Controller & Zero-WebGL Blurred Ambient Globe -->
+    <!-- Lightweight Home Controller -->
     <script>
       import { initHomePage } from '../scripts/homeController';
       import { hydrateClientAtlas, type ClientSpeakingAtlasPayload } from '../utils/atlasClient';

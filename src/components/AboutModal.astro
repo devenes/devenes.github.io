@@ -6,11 +6,13 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   atlas: SpeakingAtlasData;
+  theme?: 'paper' | 'dark';
 }
 
-const { atlas } = Astro.props;
+const { atlas, theme = 'paper' } = Astro.props;
 const { metrics } = atlas;
 const primaryPhoto = SPEAKER_PROFILE.headshots[0];
+const isDark = theme === 'dark';
 ---
 
 <dialog
@@ -19,16 +21,28 @@ const primaryPhoto = SPEAKER_PROFILE.headshots[0];
   closedby="any"
   aria-hidden="true"
   aria-labelledby="about-modal-title"
-  class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl bg-[#121417] text-[#F4F1EA] border border-[#F4F1EA]/16 p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]"
+  class={`m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh] ${
+    isDark
+      ? 'bg-[#101725] text-[#F8FAFC] border border-[#E2E8F0]/16'
+      : 'bg-[#FAF9F5] text-[#161614] border border-[#D5D1C8]'
+  }`}
 >
-  <div class="flex items-center justify-between pb-4 border-b border-[#F4F1EA]/12">
-    <span class="text-xs font-medium text-[#9C978C]">About</span>
+  <div
+    class={`flex items-center justify-between pb-4 border-b ${
+      isDark ? 'border-[#E2E8F0]/12' : 'border-[#E6E3DC]'
+    }`}
+  >
+    <span class={`text-xs font-medium ${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}`}>About</span>
     <button
       type="button"
       data-action="close-about"
       data-testid="close-about-btn"
       aria-label="Close speaker bio"
-      class="flex min-h-[2rem] min-w-[2rem] items-center justify-center rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-base leading-none"
+      class={`flex min-h-[2rem] min-w-[2rem] items-center justify-center rounded-md border transition-colors cursor-pointer text-base leading-none ${
+        isDark
+          ? 'bg-[#161E2E] hover:bg-[#1E293B] border-[#E2E8F0]/16 text-[#CBD5E1] hover:text-white'
+          : 'bg-white hover:bg-[#F3F1EB] border-[#D5D1C8] text-[#4B4943] hover:text-[#161614]'
+      }`}
     >
       ×
     </button>
@@ -44,22 +58,30 @@ const primaryPhoto = SPEAKER_PROFILE.headshots[0];
         fetchpriority="low"
         loading="lazy"
         decoding="async"
-        class="h-20 w-20 rounded-xl object-cover border border-[#F4F1EA]/16 shrink-0"
+        class={`h-20 w-20 rounded-lg object-cover border shrink-0 ${
+          isDark ? 'border-[#E2E8F0]/16' : 'border-[#E6E3DC]'
+        }`}
       />
       <div>
         <h2
           id="about-modal-title"
-          class="font-display text-3xl sm:text-4xl font-medium text-[#F4F1EA]"
+          class={`font-sans text-2xl sm:text-3xl font-bold tracking-[-0.025em] ${
+            isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'
+          }`}
         >
           {SPEAKER_PROFILE.name}
         </h2>
-        <p class="mt-1 text-xs sm:text-sm text-[#E2A84B]">
+        <p class={`mt-1 text-xs sm:text-sm font-medium ${isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}`}>
           {SPEAKER_PROFILE.roleHeadline} · Based in Istanbul
         </p>
       </div>
     </div>
 
-    <div class="mt-4 space-y-3 max-w-[60ch] text-sm text-[#C6C2B8] leading-[1.6]">
+    <div
+      class={`mt-4 space-y-3 max-w-[60ch] text-sm leading-[1.65] ${
+        isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'
+      }`}
+    >
       <p>
         I'm a Software Engineer at JumpCloud and a cloud and platform engineer in Istanbul. Most of
         my day-to-day work focuses on Kubernetes, multi-cloud platform engineering, and running
@@ -74,38 +96,60 @@ const primaryPhoto = SPEAKER_PROFILE.headshots[0];
     </div>
 
     <!-- Third-Person Copyable Organizer Bio -->
-    <div class="mt-5 rounded-lg bg-[#181B20]/80 border border-[#F4F1EA]/12 p-4 space-y-2.5 text-xs">
+    <div
+      class={`mt-5 rounded-lg border p-4 space-y-2.5 text-xs ${
+        isDark
+          ? 'bg-[#161E2E]/85 border-[#E2E8F0]/12'
+          : 'bg-white border-[#E6E3DC]'
+      }`}
+    >
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-semibold text-[#F4F1EA]">Third-person speaker bio (for organizers)</span>
+        <span class={`font-semibold ${isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'}`}>
+          Third-person speaker bio (for organizers)
+        </span>
         <CopyButton
           targetId="modal-organizer-bio"
           label="Copy bio"
           testId="modal-copy-bio-btn"
+          theme={theme}
           umamiEvent="Speaker: Copy Bio"
           umamiProps={{ variant: 'modal' }}
         />
       </div>
-      <p id="modal-organizer-bio" class="text-xs leading-[1.6] text-[#C6C2B8]">
+      <p
+        id="modal-organizer-bio"
+        class={`text-xs leading-[1.65] ${isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'}`}
+      >
         {SPEAKER_PROFILE.standardBio}
       </p>
-      <div class="pt-2 border-t border-[#F4F1EA]/10 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[#9C978C]">
-          For event organizers:
-        </span>
-        <div class="flex flex-wrap items-center gap-3">
+      <div
+        class={`pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 ${
+          isDark ? 'border-[#E2E8F0]/10' : 'border-[#E6E3DC]'
+        }`}
+      >
+        <span class={isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}>For event organizers:</span>
+        <div class="flex flex-wrap items-center gap-4">
           <a
             href={withBase('sessions/')}
             data-testid="modal-sessions-link"
-            class="font-semibold text-[#F4F1EA] hover:text-[#E2A84B] transition-colors"
+            class={`font-semibold transition-colors ${
+              isDark
+                ? 'text-[#F8FAFC] hover:text-[#60A5FA]'
+                : 'text-[#161614] hover:text-[#1D4ED8]'
+            }`}
           >
-            Session Proposals →
+            Session Proposals
           </a>
           <a
             href={withBase('speaker/')}
             data-testid="modal-speaker-kit-link"
-            class="font-semibold text-[#E2A84B] hover:text-[#F4F1EA] transition-colors"
+            class={`font-semibold transition-colors ${
+              isDark
+                ? 'text-[#60A5FA] hover:text-white'
+                : 'text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35'
+            }`}
           >
-            Speaker Kit &amp; Photos →
+            Speaker Kit &amp; Photos
           </a>
         </div>
       </div>
@@ -122,11 +166,15 @@ const primaryPhoto = SPEAKER_PROFILE.headshots[0];
             data-umami-event-source="about-modal"
             class={
               idx === 0
-                ? 'rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors'
-                : 'rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors'
+                ? isDark
+                  ? 'rounded-md bg-[#F8FAFC] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0C111B] transition-colors'
+                  : 'rounded-md bg-[#161614] hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white transition-colors'
+                : isDark
+                  ? 'rounded-md bg-[#161E2E] hover:bg-[#1E293B] border border-[#E2E8F0]/16 px-3.5 py-2 text-xs font-medium text-[#E2E8F0] transition-colors'
+                  : 'rounded-md bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] px-3.5 py-2 text-xs font-medium text-[#161614] transition-colors'
             }
           >
-            {profile.platform} ↗
+            {profile.platform}
           </a>
         ))
       }

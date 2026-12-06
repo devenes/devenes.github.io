@@ -6,7 +6,6 @@ import {
 } from '../utils/atlasClient';
 import { trackUmamiEvent } from '../utils/analytics';
 import { formatCoordinates, formatSignalDate, withBase } from '../utils/paths';
-import { AmbientGlobeBackground } from './ambientGlobe';
 import { initCopyButtons } from './copyButton';
 
 type HomeNavLinkId = 'home' | 'talks' | 'about';
@@ -22,7 +21,6 @@ function escapeHtml(value: string): string {
 
 export class HomePageController {
   private atlas: SpeakingAtlasData;
-  private ambientGlobe: AmbientGlobeBackground | null;
 
   private activeYear = 'all';
   private activeTopic: TopicCategoryId | 'all' = 'all';
@@ -34,14 +32,12 @@ export class HomePageController {
   private archiveYear = 'all';
   private archiveCity = 'all';
 
-  constructor(atlas: SpeakingAtlasData, ambientGlobe: AmbientGlobeBackground | null) {
+  constructor(atlas: SpeakingAtlasData) {
     this.atlas = atlas;
-    this.ambientGlobe = ambientGlobe;
     initCopyButtons();
     this.bindEvents();
     this.syncBodyAttributes();
     this.updateTimelineScrollButtons();
-    this.syncAmbientMotionButtons();
     this.applyHashRoute(window.location.hash);
   }
 
@@ -55,12 +51,12 @@ export class HomePageController {
       const isMatch = btn.dataset.navLink === navId;
       if (isMatch) {
         btn.setAttribute('aria-current', 'page');
-        btn.classList.add('text-[#F4F1EA]', 'border-[#E2A84B]');
-        btn.classList.remove('text-[#A39E93]', 'border-transparent');
+        btn.classList.add('text-[#1D4ED8]', 'font-semibold', 'border-[#1D4ED8]');
+        btn.classList.remove('text-[#57544D]', 'border-transparent');
       } else {
         btn.removeAttribute('aria-current');
-        btn.classList.remove('text-[#F4F1EA]', 'border-[#E2A84B]');
-        btn.classList.add('text-[#A39E93]', 'border-transparent');
+        btn.classList.remove('text-[#1D4ED8]', 'font-semibold', 'border-[#1D4ED8]');
+        btn.classList.add('text-[#57544D]', 'border-transparent');
       }
     });
   }
@@ -69,14 +65,6 @@ export class HomePageController {
     const dialog = document.getElementById(id) as HTMLDialogElement | null;
     if (!dialog) return false;
     return Boolean(dialog.open) || dialog.getAttribute('aria-hidden') === 'false';
-  }
-
-  private syncDialogPauseState(): void {
-    const anyModalOpen =
-      this.isDialogOpen('signal-drawer') ||
-      this.isDialogOpen('archive-matrix-modal') ||
-      this.isDialogOpen('about-modal');
-    this.ambientGlobe?.setDialogPaused(anyModalOpen);
   }
 
   private openDialogElement(
@@ -95,7 +83,6 @@ export class HomePageController {
         dialog.setAttribute('open', '');
       }
     }
-    this.syncDialogPauseState();
   }
 
   private closeDialogElement(dialog: HTMLDialogElement | null): void {
@@ -109,7 +96,6 @@ export class HomePageController {
         dialog.removeAttribute('open');
       }
     }
-    this.syncDialogPauseState();
   }
 
   private setUrlHash(hashValue: string | null): void {
@@ -190,21 +176,37 @@ export class HomePageController {
 
   private filterTimelineStrip(): void {
     let visibleStripCount = 0;
+    const track = document.getElementById('timeline-cards-track');
+    const rawLimit = track?.dataset.homeLimit ? Number(track.dataset.homeLimit) : 0;
+    const enforceRecentCap =
+      rawLimit > 0 && this.activeYear === 'all' && this.activeTopic === 'all';
     const cards = document.querySelectorAll<HTMLElement>('[data-timeline-card]');
-    cards.forEach((card) => {
+    cards.forEach((card, index) => {
       const cardYear = card.dataset.year ?? '';
       const cardTopics = (card.dataset.topics ?? '').split(',');
       const yearMatch = this.activeYear === 'all' || cardYear === this.activeYear;
       const topicMatch =
         this.activeTopic === 'all' || cardTopics.includes(this.activeTopic);
+      const capMatch = !enforceRecentCap || index < rawLimit;
 
-      if (yearMatch && topicMatch) {
+      if (yearMatch && topicMatch && capMatch) {
         card.classList.remove('hidden');
         visibleStripCount += 1;
       } else {
         card.classList.add('hidden');
       }
     });
+
+    const countNoteEl = document.getElementById('home-talks-count-note');
+    if (countNoteEl) {
+      if (enforceRecentCap) {
+        countNoteEl.textContent = `Showing ${visibleStripCount} most recent of ${this.atlas.events.length} sessions`;
+      } else if (this.activeYear !== 'all') {
+        countNoteEl.textContent = `Showing ${visibleStripCount} sessions in ${this.activeYear}`;
+      } else {
+        countNoteEl.textContent = `Showing ${visibleStripCount} of ${this.atlas.events.length} sessions`;
+      }
+    }
 
     const stripEmptyEl = document.getElementById('timeline-strip-empty-state');
     if (stripEmptyEl) {
@@ -217,7 +219,6 @@ export class HomePageController {
       }
     }
 
-    const track = document.getElementById('timeline-cards-track');
     if (track) {
       track.scrollLeft = 0;
     }
@@ -293,7 +294,7 @@ export class HomePageController {
       clustersEl.innerHTML = ev.topics
         .map(
           (t) =>
-            `<span class="rounded-md px-2.5 py-1 text-xs bg-[#181B20] text-[#C6C2B8] border border-[#F4F1EA]/12">${escapeHtml(t)}</span>`
+            `<span class="rounded px-2.5 py-1 text-xs bg-[#F3F1EB] text-[#4B4943] border border-[#E6E3DC]">${escapeHtml(t)}</span>`
         )
         .join('');
     }
@@ -304,7 +305,7 @@ export class HomePageController {
         photosGrid.innerHTML = ev.photos
           .map(
             (p) =>
-              `<img src="${escapeHtml(withBase(p))}" alt="${escapeHtml(ev.event)}" loading="lazy" decoding="async" class="w-full rounded-lg border border-[#F4F1EA]/15 object-cover"/>`
+              `<img src="${escapeHtml(withBase(p))}" alt="${escapeHtml(ev.event)}" loading="lazy" decoding="async" class="w-full rounded-lg border border-[#E6E3DC] object-cover"/>`
           )
           .join('');
       } else {
@@ -318,22 +319,22 @@ export class HomePageController {
       const safeEventId = escapeHtml(ev.id);
       if (ev.eventUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="event" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#F4F1EA] hover:bg-white px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] transition-colors">Event page ↗</a>`
+          `<a href="${escapeHtml(ev.eventUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="event" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#161614] hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white transition-colors">Event page</a>`
         );
       }
       if (ev.slidesUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="slides" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Slides ↗</a>`
+          `<a href="${escapeHtml(ev.slidesUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="slides" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] px-3.5 py-2 text-xs font-medium text-[#161614] transition-colors">Slides</a>`
         );
       }
       if (ev.recordingUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="recording" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">Recording ↗</a>`
+          `<a href="${escapeHtml(ev.recordingUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="recording" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] px-3.5 py-2 text-xs font-medium text-[#161614] transition-colors">Recording</a>`
         );
       }
       if (ev.linkedinUrl) {
         linkItems.push(
-          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="linkedin" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs font-medium text-[#E6E2D8] transition-colors">LinkedIn post ↗</a>`
+          `<a href="${escapeHtml(ev.linkedinUrl)}" target="_blank" rel="noopener noreferrer" data-umami-event="Talk: External Link" data-umami-event-kind="linkedin" data-umami-event-talk="${safeEventId}" class="inline-flex items-center gap-1.5 rounded-md bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] px-3.5 py-2 text-xs font-medium text-[#161614] transition-colors">LinkedIn post</a>`
         );
       }
       linksEl.innerHTML = linkItems.join('');
@@ -343,7 +344,7 @@ export class HomePageController {
       if (ev.locationId) {
         inspectCityBtn.classList.remove('hidden');
         inspectCityBtn.href = withBase(`map/#${encodeURIComponent(ev.locationId)}`);
-        inspectCityBtn.textContent = `Show ${ev.cityName} on 3D map →`;
+        inspectCityBtn.textContent = `Show ${ev.cityName} on 3D map`;
       } else {
         inspectCityBtn.classList.add('hidden');
       }
@@ -365,14 +366,14 @@ export class HomePageController {
           <button
             type="button"
             data-connected-event="${escapeHtml(item.id)}"
-            class="flex items-center justify-between gap-3 rounded-lg p-3 bg-[#181B20]/75 hover:bg-[#22262D] border border-[#F4F1EA]/10 hover:border-[#E2A84B]/45 text-left transition-colors cursor-pointer"
+            class="flex items-center justify-between gap-3 rounded-lg p-3 bg-white hover:bg-[#F3F1EB] border border-[#E6E3DC] hover:border-[#BFDBFE] text-left transition-colors cursor-pointer"
           >
             <div class="min-w-0">
-              <div class="font-mono text-[0.6875rem] text-[#9C978C]">${escapeHtml(formatSignalDate(item.date))} · ${escapeHtml(item.city)}</div>
-              <div class="text-xs font-semibold text-[#F4F1EA] truncate mt-0.5">${escapeHtml(item.talk)}</div>
-              <div class="text-xs text-[#9C978C] truncate">${escapeHtml(item.event)}</div>
+              <div class="font-mono text-[0.6875rem] text-[#6E6B63]">${escapeHtml(formatSignalDate(item.date))} · ${escapeHtml(item.city)}</div>
+              <div class="text-xs font-semibold text-[#161614] truncate mt-0.5">${escapeHtml(item.talk)}</div>
+              <div class="text-xs text-[#6E6B63] truncate">${escapeHtml(item.event)}</div>
             </div>
-            <span class="text-[#9C978C] text-xs shrink-0" aria-hidden="true">→</span>
+            <span class="text-[#6E6B63] text-xs shrink-0" aria-hidden="true">→</span>
           </button>
         `
         )
@@ -605,7 +606,6 @@ export class HomePageController {
     dialog.addEventListener('close', () => {
       dialog.classList.remove('flex');
       dialog.setAttribute('aria-hidden', 'true');
-      this.syncDialogPauseState();
       onNativeClose?.();
     });
 
@@ -638,16 +638,6 @@ export class HomePageController {
     );
   }
 
-  private syncAmbientMotionButtons(): void {
-    const paused = this.ambientGlobe?.isPaused() ?? true;
-    document
-      .querySelectorAll<HTMLButtonElement>('[data-action="toggle-ambient-motion"]')
-      .forEach((btn) => {
-        // Note: Do not set aria-pressed when dynamically swapping button text between Pause and Play
-        btn.textContent = paused ? 'Play background' : 'Pause background';
-      });
-  }
-
   private bindEvents(): void {
     this.bindDialogLifecycle('signal-drawer', () => {
       if (!this.isDialogOpen('archive-matrix-modal') && !this.isDialogOpen('about-modal')) {
@@ -678,18 +668,6 @@ export class HomePageController {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
-
-    // WCAG 2.2.2 Pause / Play control for ambient background animation
-    document
-      .querySelectorAll<HTMLButtonElement>('[data-action="toggle-ambient-motion"]')
-      .forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (!this.ambientGlobe) return;
-          const nextPaused = !this.ambientGlobe.isPaused();
-          this.ambientGlobe.setUserPaused(nextPaused);
-          this.syncAmbientMotionButtons();
-        });
-      });
 
     // Year & Topic filters
     document.querySelectorAll<HTMLElement>('[data-action="select-year"]').forEach((btn) => {
@@ -927,9 +905,5 @@ export class HomePageController {
 }
 
 export function initHomePage(atlas: SpeakingAtlasData): void {
-  const ambientContainer = document.getElementById('ambient-globe-backdrop');
-  const ambientGlobe = ambientContainer
-    ? new AmbientGlobeBackground(ambientContainer, atlas)
-    : null;
-  new HomePageController(atlas, ambientGlobe);
+  new HomePageController(atlas);
 }

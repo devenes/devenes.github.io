@@ -19,49 +19,56 @@ const headerTestId = isSessionsSection
       ? 'map-header'
       : 'site-header';
 const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touch';
+
+const activeLinkClass = isMap
+  ? 'text-[#F8FAFC] font-medium border-[#60A5FA]'
+  : 'text-[#1D4ED8] font-semibold border-[#1D4ED8]';
+const inactiveLinkClass = isMap
+  ? 'text-[#94A3B8] hover:text-[#F8FAFC] border-transparent'
+  : 'text-[#57544D] hover:text-[#161614] border-transparent';
 ---
 
 <header
   data-testid={headerTestId}
   class={
     isMap
-      ? 'fixed top-0 inset-x-0 z-30 min-h-16 md:min-h-20 px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 pointer-events-none select-none'
-      : 'sticky top-0 z-30 min-h-16 md:min-h-20 px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 bg-[#0B0C0E]/82 backdrop-blur-md border-b border-[#F4F1EA]/[0.08] select-none'
+      ? 'fixed top-0 inset-x-0 z-30 min-h-16 md:min-h-[4.25rem] px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 pointer-events-none select-none'
+      : 'sticky top-0 z-30 min-h-14 md:min-h-16 px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 bg-[#FAF9F5]/92 backdrop-blur-sm border-b border-[#E6E3DC] select-none'
   }
 >
   {
     isMap && (
       <div
-        class="absolute inset-0 bg-gradient-to-b from-[#0B0C0E]/95 via-[#0B0C0E]/75 to-transparent backdrop-blur-[6px] border-b border-[#F4F1EA]/[0.07] pointer-events-none"
+        class="absolute inset-0 bg-gradient-to-b from-[#0C111B]/95 via-[#0C111B]/78 to-transparent backdrop-blur-[6px] border-b border-[#E2E8F0]/[0.08] pointer-events-none"
       />
     )
   }
 
-  <!-- Left: Personal Wordmark & Role (Single-line on narrow viewports) -->
+  <!-- Left: Personal Wordmark -->
   <div class="relative z-10 flex items-center shrink-0 pointer-events-auto">
     <a
       href={withBase('')}
       data-testid="nav-brand-link"
       data-action={isHome ? 'reset-home' : undefined}
-      class="group flex items-baseline gap-2.5 text-left rounded-sm py-0.5 whitespace-nowrap"
+      class="group flex items-baseline gap-2 text-left rounded-sm py-0.5 whitespace-nowrap"
       aria-label="Enes Turan — Google Developer Expert (Home)"
     >
-      <span class="font-display text-base sm:text-xl font-medium tracking-[-0.015em] text-[#F4F1EA]">
+      <span
+        class={`font-sans text-[0.9375rem] sm:text-base font-bold tracking-[-0.025em] ${
+          isMap ? 'text-[#F8FAFC]' : 'text-[#161614]'
+        }`}
+      >
         Enes Turan
-      </span>
-      <span class="hidden xl:inline text-[#6E6A61]" aria-hidden="true">/</span>
-      <span class="hidden xl:inline text-xs text-[#A39E93] group-hover:text-[#C6C2B8] transition-colors">
-        Google Developer Expert
       </span>
     </a>
   </div>
 
-  <!-- Center: Calm Editorial Navigation -->
+  <!-- Center: Calm Flat Navigation -->
   <nav
-    class="relative z-10 hidden md:flex items-center pointer-events-auto text-xs lg:text-sm whitespace-nowrap"
+    class="relative z-10 hidden md:flex items-center pointer-events-auto text-xs lg:text-[0.8125rem] whitespace-nowrap"
     aria-label="Primary"
   >
-    <ul class="flex items-center gap-3.5 lg:gap-6 list-none m-0 p-0">
+    <ul class="flex items-center gap-4 lg:gap-6 list-none m-0 p-0">
       <li>
         <a
           href={withBase('')}
@@ -69,10 +76,8 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           data-nav-link={hasOverlayModals ? 'home' : undefined}
           data-testid="nav-overview-link"
           aria-current={isHome ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-2 transition-colors ${
-            isHome
-              ? 'text-[#F4F1EA] border-[#E2A84B]'
-              : 'text-[#A39E93] hover:text-[#F4F1EA] border-transparent'
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+            isHome ? activeLinkClass : inactiveLinkClass
           }`}
         >
           Overview
@@ -85,10 +90,8 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           data-nav-link={hasOverlayModals ? 'map' : undefined}
           data-testid="nav-map-link"
           aria-current={isMap ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-2 transition-colors ${
-            isMap
-              ? 'text-[#F4F1EA] border-[#E2A84B]'
-              : 'text-[#A39E93] hover:text-[#F4F1EA] border-transparent'
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+            isMap ? activeLinkClass : inactiveLinkClass
           }`}
         >
           Map
@@ -100,7 +103,7 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           data-action={hasOverlayModals ? 'open-archive' : undefined}
           data-nav-link={hasOverlayModals ? 'talks' : undefined}
           data-testid="nav-talks-btn"
-          class="relative inline-block py-1 text-[#A39E93] hover:text-[#F4F1EA] border-b-2 border-transparent transition-colors tabular-nums"
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors tabular-nums ${inactiveLinkClass}`}
         >
           Talks ({totalTalks})
         </a>
@@ -111,7 +114,7 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           data-action={hasOverlayModals ? 'open-about' : undefined}
           data-nav-link={hasOverlayModals ? 'about' : undefined}
           data-testid="nav-about-btn"
-          class="relative inline-block py-1 text-[#A39E93] hover:text-[#F4F1EA] border-b-2 border-transparent transition-colors"
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
         >
           About
         </a>
@@ -121,13 +124,11 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           href={withBase('sessions/')}
           data-testid="nav-sessions-link"
           aria-current={currentPage === 'sessions' ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-2 transition-colors ${
-            isSessionsSection
-              ? 'text-[#F4F1EA] border-[#E2A84B]'
-              : 'text-[#A39E93] hover:text-[#F4F1EA] border-transparent'
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+            isSessionsSection ? activeLinkClass : inactiveLinkClass
           }`}
         >
-          Topics &amp; Abstracts
+          Topics
         </a>
       </li>
       <li>
@@ -135,13 +136,20 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           href={withBase('speaker/')}
           data-testid="nav-speaker-kit-link"
           aria-current={currentPage === 'speaker' ? 'page' : undefined}
-          class={`relative inline-block py-1 border-b-2 transition-colors ${
-            currentPage === 'speaker'
-              ? 'text-[#F4F1EA] border-[#E2A84B]'
-              : 'text-[#A39E93] hover:text-[#F4F1EA] border-transparent'
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${
+            currentPage === 'speaker' ? activeLinkClass : inactiveLinkClass
           }`}
         >
           Speaker Kit
+        </a>
+      </li>
+      <li class="hidden lg:block">
+        <a
+          href={withBase('links/')}
+          data-testid="nav-links-link"
+          class={`relative inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
+        >
+          Links
         </a>
       </li>
       <li class="hidden xl:block">
@@ -150,9 +158,9 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           target="_blank"
           rel="noopener noreferrer"
           data-umami-event="Nav: Writing"
-          class="inline-block py-1 text-[#A39E93] hover:text-[#F4F1EA] border-b-2 border-transparent transition-colors"
+          class={`inline-block py-1 border-b-[1.5px] transition-colors ${inactiveLinkClass}`}
         >
-          Writing <span aria-hidden="true" class="text-xs text-[#6E6A61]">↗</span>
+          Writing
         </a>
       </li>
     </ul>
@@ -166,14 +174,14 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           <a
             href={withBase('map/')}
             data-testid="mobile-nav-globe-link"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20]/90 border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
+            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs font-medium text-[#161614] bg-white border border-[#D5D1C8] whitespace-nowrap transition-colors"
           >
             Map
           </a>
           <a
             href={withBase('#talks')}
             data-action="open-archive"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#C6C2B8] bg-[#121417]/90 border border-[#F4F1EA]/14 tabular-nums whitespace-nowrap transition-colors"
+            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#4B4943] bg-[#F3F1EB] border border-[#E6E3DC] tabular-nums whitespace-nowrap transition-colors"
           >
             Talks ({totalTalks})
           </a>
@@ -183,14 +191,14 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
           <a
             href={withBase('')}
             data-testid="mobile-nav-home-link"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20] border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
+            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#F8FAFC] bg-[#161E2E] border border-[#E2E8F0]/18 whitespace-nowrap transition-colors"
           >
             ← Home
           </a>
           <a
             href={withBase('#talks')}
             data-action="open-archive"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#C6C2B8] bg-[#121417] border border-[#F4F1EA]/14 tabular-nums whitespace-nowrap transition-colors"
+            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#CBD5E1] bg-[#101725] border border-[#E2E8F0]/14 tabular-nums whitespace-nowrap transition-colors"
           >
             Talks ({totalTalks})
           </a>
@@ -201,7 +209,7 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
             <a
               href={withBase('sessions/')}
               data-testid="mobile-nav-sessions-back-link"
-              class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20] border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
+              class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs font-medium text-[#161614] bg-white border border-[#D5D1C8] whitespace-nowrap transition-colors"
             >
               ← Topics
             </a>
@@ -209,7 +217,7 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
             <a
               href={withBase('')}
               data-testid="mobile-nav-home-link"
-              class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#F4F1EA] bg-[#181B20] border border-[#F4F1EA]/18 whitespace-nowrap transition-colors"
+              class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs font-medium text-[#161614] bg-white border border-[#D5D1C8] whitespace-nowrap transition-colors"
             >
               ← Home
             </a>
@@ -218,7 +226,7 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
             <a
               href={withBase('speaker/')}
               data-testid="mobile-nav-speaker-link"
-              class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#121417] border border-[#F4F1EA]/14 whitespace-nowrap transition-colors"
+              class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#4B4943] hover:text-[#161614] bg-[#F3F1EB] border border-[#E6E3DC] whitespace-nowrap transition-colors"
             >
               <span class="sm:hidden">Bio</span>
               <span class="hidden sm:inline">Speaker Kit</span>
@@ -227,7 +235,7 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
             <a
               href={withBase('map/')}
               data-testid="mobile-nav-map-link"
-              class="md:hidden rounded-md px-2 sm:px-2.5 py-1.5 text-[0.6875rem] sm:text-xs text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#121417] border border-[#F4F1EA]/14 whitespace-nowrap transition-colors"
+              class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#4B4943] hover:text-[#161614] bg-[#F3F1EB] border border-[#E6E3DC] whitespace-nowrap transition-colors"
             >
               Map
             </a>
@@ -241,19 +249,14 @@ const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touc
       rel="noopener noreferrer"
       data-umami-event="Nav: Contact LinkedIn"
       data-umami-event-page={currentPage}
-      class="inline-flex items-center gap-1 sm:gap-1.5 rounded-md px-2 sm:px-3.5 py-1.5 text-[0.6875rem] sm:text-xs font-medium text-[#F4F1EA] bg-[#181B20]/90 hover:bg-[#22262D] border border-[#F4F1EA]/20 hover:border-[#F4F1EA]/35 transition-colors whitespace-nowrap"
+      class={
+        isMap
+          ? 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 py-1.5 text-[0.6875rem] sm:text-xs font-medium text-[#F8FAFC] bg-[#161E2E]/90 hover:bg-[#1E293B] border border-[#E2E8F0]/18 hover:border-[#60A5FA]/50 transition-colors whitespace-nowrap'
+          : 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 py-1.5 text-[0.6875rem] sm:text-xs font-medium text-[#161614] bg-white hover:bg-[#F3F1EB] border border-[#D5D1C8] hover:border-[#161614]/35 transition-colors whitespace-nowrap'
+      }
     >
       <span class="sr-only sm:not-sr-only">{contactDesktopLabel}</span>
       <span aria-hidden="true" class="sm:hidden">Contact</span>
-      <span aria-hidden="true" class="text-[#E2A84B]">↗</span>
     </a>
   </div>
 </header>
-
-<style>
-  @media (forced-colors: active) {
-    nav[aria-label='Primary'] [aria-current='page'] {
-      border-block-end-color: Highlight;
-    }
-  }
-</style>

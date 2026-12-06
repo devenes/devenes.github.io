@@ -48,13 +48,14 @@ const jsonLd = {
 <!doctype html>
 <html
   lang="en"
-  class="dark bg-[#0B0C0E] text-[#F4F1EA] antialiased selection:bg-[#E2A84B]/30 selection:text-[#F4F1EA]"
+  class="bg-[#FAF9F5] text-[#161614] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#161614]"
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#FAF9F5" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
@@ -81,7 +82,7 @@ const jsonLd = {
     />
     <link
       rel="preload"
-      href={withBase('fonts/newsreader-normal-400-600-latin.woff2')}
+      href={withBase('fonts/ibm-plex-mono-normal-400-latin.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
@@ -112,13 +113,13 @@ const jsonLd = {
     </script>
     <style is:global>
       :root {
-        color-scheme: dark;
-        --bg-canvas: #0b0c0e;
-        --bg-surface: #121417;
-        --ink-primary: #f4f1ea;
-        --ink-secondary: #c6c2b8;
-        --ink-muted: #9c978c;
-        --accent: #e2a84b;
+        color-scheme: light;
+        --bg-canvas: #faf9f5;
+        --bg-surface: #f3f1eb;
+        --ink-primary: #161614;
+        --ink-secondary: #4b4943;
+        --ink-muted: #6e6b63;
+        --accent: #1d4ed8;
       }
       html {
         scroll-behavior: smooth;
@@ -133,11 +134,10 @@ const jsonLd = {
         margin: 0;
         padding: 0;
         min-height: 100%;
-        line-height: 1.5;
+        line-height: 1.55;
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
         overflow-x: hidden;
-        font-size-adjust: from-font;
       }
       h1,
       h2,
@@ -155,7 +155,7 @@ const jsonLd = {
       summary:focus-visible,
       input:focus-visible,
       select:focus-visible {
-        outline: 2px solid #e2a84b;
+        outline: 2px solid #1d4ed8;
         outline-offset: 2px;
       }
 
@@ -188,7 +188,7 @@ const jsonLd = {
         inline-size: 0.95em;
         block-size: 0.95em;
         flex-shrink: 0;
-        background-color: #e2a84b;
+        background-color: #1d4ed8;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")
           no-repeat center / contain;
         rotate: -90deg;
@@ -225,10 +225,10 @@ const jsonLd = {
     </style>
   </head>
 
-  <body class="font-sans text-[#F4F1EA] bg-[#0B0C0E]">
+  <body class="font-sans text-[#161614] bg-[#FAF9F5]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#E2A84B] focus:text-[#0B0C0E] focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#161614] focus:text-white focus:font-semibold"
     >
       Skip to session proposals
     </a>
@@ -238,20 +238,17 @@ const jsonLd = {
 
     <main
       id="main-content"
-      class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 py-10 sm:py-14 space-y-10"
+      class="mx-auto max-w-4xl px-5 sm:px-8 py-10 sm:py-14 space-y-10"
     >
       <!-- Editorial Header -->
-      <section class="pb-8 border-b border-[#F4F1EA]/12 space-y-5">
-        <p class="text-xs font-medium text-[#E2A84B] tracking-wide">
-          Conference Talks, Keynotes &amp; Hands-On Workshops
-        </p>
+      <section class="pb-8 border-b border-[#E6E3DC] space-y-4">
         <h1
-          class="font-display font-medium tracking-[-0.02em] leading-[1.06] text-[#F4F1EA]"
-          style="font-size: clamp(2.2rem, 1.75rem + 2vw, 3.35rem);"
+          class="font-sans font-bold tracking-[-0.035em] leading-[1.06] text-[#161614]"
+          style="font-size: clamp(2.1rem, 1.7rem + 1.6vw, 2.9rem);"
         >
           Session Proposals &amp; Topics
         </h1>
-        <p class="max-w-[66ch] text-sm sm:text-[0.9375rem] leading-[1.65] text-[#C6C2B8]">
+        <p class="max-w-[64ch] text-sm sm:text-[0.9375rem] leading-[1.68] text-[#3B3934]">
           Current ready-to-deliver sessions on Google Kubernetes Engine, autonomous AI agents with
           ADK &amp; MCP, MLOps platforms, serverless GPUs, AI systems reliability, and global tech
           careers. Any talk or lab can be tailored to a 25-minute track slot, a 45-minute technical
@@ -260,29 +257,29 @@ const jsonLd = {
 
         <!-- Summary Ledger + Cross-Link to Speaker Bio -->
         <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9C978C] font-mono tabular-nums">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6E6B63] font-mono tabular-nums">
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{totalProposals}</strong> active proposals
+              <strong class="font-sans font-semibold text-[#161614]">{totalProposals}</strong> active proposals
             </span>
-            <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
+            <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{talksCount}</strong> technical talks
+              <strong class="font-sans font-semibold text-[#161614]">{talksCount}</strong> talks
             </span>
-            <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
+            <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{workshopsCount}</strong> hands-on labs
+              <strong class="font-sans font-semibold text-[#161614]">{workshopsCount}</strong> hands-on labs
             </span>
-            <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
+            <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
             <span>
-              <strong class="font-sans font-semibold text-[#F4F1EA]">{keynotesCount}</strong> keynote-ready
+              <strong class="font-sans font-semibold text-[#161614]">{keynotesCount}</strong> keynote-ready
             </span>
           </div>
 
           <a
             href={withBase('speaker/')}
-            class="text-xs font-medium text-[#E2A84B] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+            class="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 transition-colors whitespace-nowrap"
           >
-            Need speaker bio &amp; high-res photos? Open Speaker Kit →
+            Need speaker bio &amp; photos? Open Speaker Kit
           </a>
         </div>
       </section>
@@ -290,7 +287,7 @@ const jsonLd = {
       <!-- Semantic <search> Filter Bar -->
       <search
         aria-label="Filter session proposals"
-        class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-4 sm:p-5 space-y-4"
+        class="rounded-lg bg-[#F3F1EB]/75 border border-[#E6E3DC] p-4 sm:p-5 space-y-4"
       >
         <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3">
           <div>
@@ -302,7 +299,7 @@ const jsonLd = {
               data-testid="session-search-input"
               type="search"
               placeholder="Search GKE, ADK, MCP, Cloud Run, vLLM, Istio, SRE, Careers…"
-              class="w-full rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/16 px-3.5 py-2 text-xs sm:text-sm text-[#F4F1EA] placeholder:text-[#6E6A61] focus:border-[#E2A84B]"
+              class="w-full rounded-md bg-white border border-[#D5D1C8] px-3.5 py-2 text-xs sm:text-sm text-[#161614] placeholder:text-[#8A867E] focus:border-[#1D4ED8] focus:outline-none"
             />
           </div>
 
@@ -311,7 +308,7 @@ const jsonLd = {
             <select
               id="session-format-select"
               data-testid="session-format-select"
-              class="w-full sm:w-auto rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/16 px-3 py-2 text-xs sm:text-sm text-[#E6E2D8]"
+              class="w-full sm:w-auto rounded-md bg-white border border-[#D5D1C8] px-3 py-2 text-xs sm:text-sm text-[#161614]"
             >
               <option value="all">All formats ({totalProposals})</option>
               <option value="Talk">Talks ({talksCount})</option>
@@ -325,7 +322,7 @@ const jsonLd = {
             <select
               id="session-delivery-select"
               data-testid="session-delivery-select"
-              class="w-full sm:w-auto rounded-lg bg-[#0B0C0E] border border-[#F4F1EA]/16 px-3 py-2 text-xs sm:text-sm text-[#E6E2D8]"
+              class="w-full sm:w-auto rounded-md bg-white border border-[#D5D1C8] px-3 py-2 text-xs sm:text-sm text-[#161614]"
             >
               <option value="all">In-person &amp; Virtual</option>
               <option value="virtual">Available Virtually</option>
@@ -343,7 +340,7 @@ const jsonLd = {
               data-umami-event="Session: Filter Track"
               data-umami-event-track="all"
               aria-pressed="true"
-              class="track-chip rounded-md px-3 py-1.5 text-xs font-medium bg-[#F4F1EA] text-[#0B0C0E] transition-colors cursor-pointer"
+              class="track-chip rounded-md px-3 py-1.5 text-xs font-medium bg-[#161614] text-white border border-[#161614] transition-colors cursor-pointer"
             >
               All tracks
             </button>
@@ -356,7 +353,7 @@ const jsonLd = {
                   data-umami-event="Session: Filter Track"
                   data-umami-event-track={track.id}
                   aria-pressed="false"
-                  class="track-chip rounded-md px-3 py-1.5 text-xs font-medium bg-[#181B20] text-[#C6C2B8] hover:text-[#F4F1EA] border border-[#F4F1EA]/12 transition-colors cursor-pointer"
+                  class="track-chip rounded-md px-3 py-1.5 text-xs font-medium bg-white text-[#4B4943] hover:text-[#161614] border border-[#D5D1C8] transition-colors cursor-pointer"
                 >
                   {track.label}
                 </button>
@@ -369,7 +366,7 @@ const jsonLd = {
               id="sessions-visible-count"
               data-testid="sessions-visible-count"
               role="status"
-              class="font-mono text-xs text-[#9C978C] tabular-nums"
+              class="font-mono text-xs text-[#6E6B63] tabular-nums"
             >
               Showing {totalProposals} of {totalProposals}
             </span>
@@ -380,7 +377,7 @@ const jsonLd = {
               data-umami-event="Session: Toggle Outlines"
               aria-expanded="false"
               {...({ command: '--toggle-all', commandfor: 'sessions-catalog-list' } as Record<string, string>)}
-              class="rounded-md px-2.5 py-1.5 text-xs font-medium text-[#C6C2B8] hover:text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/14 transition-colors cursor-pointer whitespace-nowrap"
+              class="rounded-md px-2.5 py-1.5 text-xs font-medium text-[#161614] bg-white hover:bg-[#FAF9F5] border border-[#D5D1C8] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span class="expand-label">Expand all outlines</span>
               <span class="collapse-label">Collapse all outlines</span>
@@ -432,7 +429,7 @@ const jsonLd = {
                 data-formats={session.formats.join(',')}
                 data-virtual={isVirtualCapable ? 'true' : 'false'}
                 data-search={searchableBlob}
-                class="session-card rounded-xl bg-[#121417] border border-[#F4F1EA]/14 hover:border-[#F4F1EA]/24 p-5 sm:p-7 space-y-5 transition-colors"
+                class="session-card rounded-lg bg-white border border-[#E6E3DC] hover:border-[#D5D1C8] p-5 sm:p-7 space-y-5 transition-colors"
               >
                 <header class="space-y-2.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -441,27 +438,27 @@ const jsonLd = {
                         <span
                           class={
                             fmt === 'Workshop'
-                              ? 'rounded bg-[#6BA38B]/18 border border-[#6BA38B]/40 px-2.5 py-0.5 font-medium text-[#8EC5AE]'
+                              ? 'rounded bg-[#ECF8F3] border border-[#A7F3D0] px-2.5 py-0.5 font-medium text-[#156D53]'
                               : fmt === 'Keynote'
-                                ? 'rounded bg-[#E2A84B]/18 border border-[#E2A84B]/40 px-2.5 py-0.5 font-medium text-[#E2A84B]'
-                                : 'rounded bg-[#7DA2C8]/18 border border-[#7DA2C8]/38 px-2.5 py-0.5 font-medium text-[#9EC0E2]'
+                                ? 'rounded bg-[#EFF4FF] border border-[#BFDBFE] px-2.5 py-0.5 font-medium text-[#1D4ED8]'
+                                : 'rounded bg-[#F3F1EB] border border-[#E6E3DC] px-2.5 py-0.5 font-medium text-[#4B4943]'
                           }
                         >
                           {fmt === 'Workshop' ? 'Hands-On Workshop' : fmt}
                         </span>
                       ))}
-                      <span class="font-mono text-[0.75rem] text-[#C6C2B8]">
+                      <span class="font-mono text-[0.75rem] text-[#4B4943]">
                         {session.durationLabel}
                       </span>
-                      <span aria-hidden="true" class="text-[#F4F1EA]/20">·</span>
-                      <span class="text-[#9C978C]">{session.trackLabel}</span>
+                      <span aria-hidden="true" class="text-[#D5D1C8]">·</span>
+                      <span class="text-[#6E6B63]">{session.trackLabel}</span>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-[#9C978C]">
-                      <span class="rounded bg-[#181B20] border border-[#F4F1EA]/10 px-2 py-0.5 text-[#C6C2B8]">
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-[#6E6B63]">
+                      <span class="rounded bg-[#FAF9F5] border border-[#E6E3DC] px-2 py-0.5 text-[#4B4943]">
                         {session.participation}
                       </span>
-                      <span class="rounded bg-[#181B20] border border-[#F4F1EA]/10 px-2 py-0.5">
+                      <span class="rounded bg-[#FAF9F5] border border-[#E6E3DC] px-2 py-0.5">
                         Level: {session.audienceLevels}
                       </span>
                     </div>
@@ -469,11 +466,11 @@ const jsonLd = {
 
                   <h2
                     id={titleId}
-                    class="font-display text-xl sm:text-2xl font-medium text-[#F4F1EA] leading-[1.2]"
+                    class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614] leading-[1.25]"
                   >
                     <a
                       href={sessionHref}
-                      class="hover:text-[#E2A84B] transition-colors"
+                      class="hover:text-[#1D4ED8] transition-colors"
                     >
                       {session.title}
                     </a>
@@ -485,7 +482,7 @@ const jsonLd = {
                   <div
                     id={abstractId}
                     data-copy-value={abstractText}
-                    class="space-y-3 text-sm sm:text-[0.9375rem] leading-[1.7] text-[#E6E2D8]"
+                    class="space-y-3 text-sm sm:text-[0.9375rem] leading-[1.72] text-[#3B3934]"
                   >
                     {session.abstract.map((paragraph) => (
                       <p>{paragraph}</p>
@@ -503,20 +500,20 @@ const jsonLd = {
                   <!-- Topic Pills -->
                   <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Session topics">
                     {session.topics.map((topic) => (
-                      <li class="rounded px-2.5 py-1 text-xs bg-[#181B20] border border-[#F4F1EA]/12 text-[#C6C2B8]">
+                      <li class="rounded px-2.5 py-0.5 text-xs bg-[#F3F1EB] border border-[#E6E3DC] text-[#4B4943]">
                         {topic}
                       </li>
                     ))}
                   </ul>
 
                   <!-- On-Demand Disclosure: Takeaways, Audience & Prerequisites -->
-                  <details class="session-details rounded-lg bg-[#181B20]/65 border border-[#F4F1EA]/10 px-4 py-3 text-xs sm:text-sm">
-                    <summary class="font-medium text-[#E6E2D8] hover:text-[#F4F1EA]">
+                  <details class="session-details rounded-md bg-[#FAF9F5] border border-[#E6E3DC] px-4 py-3 text-xs sm:text-sm">
+                    <summary class="font-medium text-[#161614] hover:text-[#1D4ED8] transition-colors">
                       Key takeaways &amp; target audience
                     </summary>
-                    <div class="pt-4 mt-3 border-t border-[#F4F1EA]/10 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs leading-[1.6] text-[#C6C2B8]">
+                    <div class="pt-4 mt-3 border-t border-[#E6E3DC] grid grid-cols-1 md:grid-cols-2 gap-5 text-xs leading-[1.65] text-[#4B4943]">
                       <div>
-                        <div class="font-semibold text-[#F4F1EA] mb-2">Key Takeaways</div>
+                        <div class="font-semibold text-[#161614] mb-2">Key Takeaways</div>
                         <ul class="list-disc pl-4 space-y-1.5">
                           {session.keyTakeaways.map((item) => (
                             <li>{item}</li>
@@ -525,7 +522,7 @@ const jsonLd = {
                       </div>
                       <div class="space-y-3">
                         <div>
-                          <div class="font-semibold text-[#F4F1EA] mb-2">Who Should Attend</div>
+                          <div class="font-semibold text-[#161614] mb-2">Who Should Attend</div>
                           <ul class="list-disc pl-4 space-y-1.5">
                             {session.whoShouldAttend.map((item) => (
                               <li>{item}</li>
@@ -533,16 +530,16 @@ const jsonLd = {
                           </ul>
                         </div>
                         {session.prerequisites && (
-                          <div class="pt-2 border-t border-[#F4F1EA]/10">
-                            <span class="font-semibold text-[#E2A84B]">Prerequisites: </span>
+                          <div class="pt-2 border-t border-[#E6E3DC]">
+                            <span class="font-semibold text-[#1D4ED8]">Prerequisites: </span>
                             <span>{session.prerequisites}</span>
                           </div>
                         )}
                       </div>
                       {session.shortVersion && (
-                        <div class="pt-3 border-t border-[#F4F1EA]/10 space-y-2 md:col-span-2">
+                        <div class="pt-3 border-t border-[#E6E3DC] space-y-2 md:col-span-2">
                           <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="font-semibold text-[#E2A84B]">
+                            <div class="font-semibold text-[#1D4ED8]">
                               Short Version (Posters, Telegram &amp; Announcements)
                             </div>
                             <CopyButton
@@ -556,7 +553,7 @@ const jsonLd = {
                           <p
                             id={shortVersionId}
                             data-copy-value={session.shortVersion}
-                            class="text-[#E6E2D8] leading-[1.65]"
+                            class="text-[#3B3934] leading-[1.68]"
                           >
                             {session.shortVersion}
                           </p>
@@ -567,7 +564,7 @@ const jsonLd = {
                 </div>
 
                 <!-- Card Footer Actions -->
-                <footer class="session-card-footer pt-4 border-t border-[#F4F1EA]/10 flex flex-col gap-3">
+                <footer class="session-card-footer pt-4 border-t border-[#E6E3DC] flex flex-col gap-3">
                   <div class="flex flex-wrap items-center gap-2">
                     <CopyButton
                       targetId={fullPayloadId}
@@ -603,7 +600,7 @@ const jsonLd = {
                   <a
                     href={sessionHref}
                     data-testid={`open-session-page-${session.id}`}
-                    class="inline-flex items-center gap-1.5 font-mono text-[0.75rem] text-[#E2A84B] hover:text-[#F4F1EA] transition-colors whitespace-nowrap"
+                    class="inline-flex items-center gap-1 font-mono text-[0.75rem] font-medium text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
                   >
                     <span>Shareable page</span>
                     <span aria-hidden="true">→</span>
@@ -618,13 +615,13 @@ const jsonLd = {
         <div
           id="sessions-empty-state"
           hidden
-          class="rounded-xl bg-[#121417] border border-[#F4F1EA]/14 p-8 text-center space-y-3"
+          class="rounded-lg bg-white border border-[#E6E3DC] p-8 text-center space-y-3"
         >
-          <p class="text-sm text-[#C6C2B8]">No session proposals match those filter criteria.</p>
+          <p class="text-sm text-[#4B4943]">No session proposals match those filter criteria.</p>
           <button
             type="button"
             id="sessions-reset-filters-btn"
-            class="rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/18 px-3.5 py-1.5 text-xs font-medium text-[#F4F1EA] cursor-pointer"
+            class="rounded-md bg-[#161614] hover:bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-medium text-white cursor-pointer transition-colors"
           >
             Reset filters
           </button>
@@ -632,18 +629,21 @@ const jsonLd = {
       </section>
     </main>
 
-    <footer class="border-t border-[#F4F1EA]/10 py-8 px-4 sm:px-6 lg:px-10 text-xs text-[#9C978C]">
-      <div class="mx-auto max-w-5xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <footer class="border-t border-[#E6E3DC] bg-[#FAF9F5] py-7 px-5 sm:px-8 text-xs text-[#6E6B63]">
+      <div class="mx-auto max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <span>Enes Turan · {SPEAKER_PROFILE.roleHeadline}</span>
         <div class="flex flex-wrap items-center gap-4">
-          <a href={withBase('')} class="hover:text-[#F4F1EA] transition-colors">
+          <a href={withBase('')} class="hover:text-[#1D4ED8] transition-colors">
             Overview
           </a>
-          <a href={withBase('map/')} class="hover:text-[#F4F1EA] transition-colors">
-            Interactive Speaking Map
+          <a href={withBase('map/')} class="hover:text-[#1D4ED8] transition-colors">
+            3D Map
           </a>
-          <a href={withBase('speaker/')} class="hover:text-[#F4F1EA] transition-colors">
-            Speaker Bio &amp; Photos
+          <a href={withBase('speaker/')} class="hover:text-[#1D4ED8] transition-colors">
+            Speaker Kit
+          </a>
+          <a href={withBase('links/')} class="hover:text-[#1D4ED8] transition-colors">
+            Links
           </a>
           <a
             href="https://www.linkedin.com/in/devenes/"
@@ -651,9 +651,9 @@ const jsonLd = {
             rel="noopener noreferrer"
             data-umami-event="Profile: LinkedIn"
             data-umami-event-source="footer"
-            class="hover:text-[#F4F1EA] transition-colors"
+            class="hover:text-[#1D4ED8] transition-colors"
           >
-            Invite via LinkedIn ↗
+            LinkedIn
           </a>
         </div>
       </div>
@@ -842,11 +842,11 @@ const jsonLd = {
             const isActive = chip.getAttribute('data-track-filter') === nextTrack;
             chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             if (isActive) {
-              chip.classList.add('bg-[#F4F1EA]', 'text-[#0B0C0E]');
-              chip.classList.remove('bg-[#181B20]', 'text-[#C6C2B8]', 'border', 'border-[#F4F1EA]/12');
+              chip.classList.add('bg-[#161614]', 'text-white', 'border-[#161614]');
+              chip.classList.remove('bg-white', 'text-[#4B4943]', 'border-[#D5D1C8]');
             } else {
-              chip.classList.remove('bg-[#F4F1EA]', 'text-[#0B0C0E]');
-              chip.classList.add('bg-[#181B20]', 'text-[#C6C2B8]', 'border', 'border-[#F4F1EA]/12');
+              chip.classList.remove('bg-[#161614]', 'text-white', 'border-[#161614]');
+              chip.classList.add('bg-white', 'text-[#4B4943]', 'border-[#D5D1C8]');
             }
           }
           applyFilters();

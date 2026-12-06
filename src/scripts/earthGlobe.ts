@@ -60,10 +60,10 @@ function createMarkerGlowTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   const grad = ctx.createRadialGradient(48, 48, 1.5, 48, 48, 46);
-  grad.addColorStop(0, 'rgba(255, 250, 240, 0.95)');
-  grad.addColorStop(0.25, 'rgba(226, 168, 75, 0.72)');
-  grad.addColorStop(0.6, 'rgba(226, 168, 75, 0.18)');
-  grad.addColorStop(1, 'rgba(226, 168, 75, 0)');
+  grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+  grad.addColorStop(0.25, 'rgba(219, 234, 254, 0.74)');
+  grad.addColorStop(0.6, 'rgba(147, 197, 253, 0.2)');
+  grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 96, 96);
@@ -89,6 +89,7 @@ export class EarthGlobeController {
   private citySprites = new Map<string, THREE.Sprite>();
   private cityRings = new Map<string, THREE.Mesh>();
   private labelElements = new Map<string, HTMLElement>();
+  private labelDimensions = new Map<string, { width: number; height: number }>();
   private cachedPanelRects: DOMRect[] | null = null;
   private cachedViewportSize: { width: number; height: number } | null = null;
   private coastlineBuilt = false;
@@ -370,7 +371,7 @@ export class EarthGlobeController {
       positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = r * Math.cos(phi);
 
-      const c = i % 6 === 0 ? new THREE.Color('#E2C799') : new THREE.Color('#A8A29E');
+      const c = i % 6 === 0 ? new THREE.Color('#BFDBFE') : new THREE.Color('#94A3B8');
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;
@@ -540,9 +541,9 @@ export class EarthGlobeController {
       const [x, y, z] = latLonToVector3(city.lat, city.lon, GLOBE_RADIUS * 1.004);
       const isHub = city.isBaseHub || city.eventsCount >= 2;
       const colorHex = city.isBaseHub
-        ? '#E2A84B'
+        ? '#3B82F6'
         : city.eventsCount >= 2
-          ? '#F3D08A'
+          ? '#60A5FA'
           : '#CBD5E1';
 
       const radius = city.isBaseHub
@@ -550,7 +551,7 @@ export class EarthGlobeController {
         : Math.min(0.022, 0.014 + city.eventsCount * 0.0025);
 
       const mat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#FFFBEB'),
+        color: new THREE.Color('#F8FAFC'),
         transparent: true,
         opacity: 0.98,
       });
@@ -627,7 +628,7 @@ export class EarthGlobeController {
       globeGroup.add(line);
 
       const pulseMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#F4F1EA'),
+        color: new THREE.Color('#EFF6FF'),
         transparent: true,
         opacity: 0.85,
       });
@@ -898,6 +899,7 @@ export class EarthGlobeController {
   public invalidatePanelRects(): void {
     this.cachedPanelRects = null;
     this.cachedViewportSize = null;
+    this.labelDimensions.clear();
     this.projectCityLabels();
   }
 
@@ -964,8 +966,24 @@ export class EarthGlobeController {
     }
     const { width, height } = this.cachedViewportSize;
 
+    // Measure actual badge dimensions in a single read pass before mutating transforms/styles
+    if (this.labelDimensions.size === 0) {
+      for (const city of this.atlas.cities) {
+        const el =
+          this.labelElements.get(city.id) ??
+          document.querySelector<HTMLElement>(`[data-globe-city-label="${city.id}"]`);
+        if (!el) continue;
+        const measuredW = el.offsetWidth;
+        const measuredH = el.offsetHeight;
+        this.labelDimensions.set(city.id, {
+          width: measuredW > 0 ? measuredW : Math.max(80, city.city.length * 8.5 + 44),
+          height: measuredH > 0 ? measuredH : 28,
+        });
+      }
+    }
+
     const camDir = this.camera.position.clone().normalize();
-    const placedBoxes: Array<{ x: number; y: number; halfW: number }> = [];
+    const placedBoxes: Array<{ x: number; y: number; halfW: number; height: number }> = [];
     const panelRects = this.getOccludingPanelRects();
 
     const orderedCities = [...this.atlas.cities].sort((a, b) => {
@@ -1004,12 +1022,16 @@ export class EarthGlobeController {
       const x = (projected.x * 0.5 + 0.5) * width;
       const y = (-projected.y * 0.5 + 0.5) * height;
 
-      // Estimate badge pill bounding box (centered horizontally at x, sitting above y)
-      const halfW = Math.max(36, city.city.length * 3.8 + 18);
+      const dims = this.labelDimensions.get(city.id) ?? {
+        width: Math.max(80, city.city.length * 8.5 + 44),
+        height: 28,
+      };
+      const halfW = dims.width * 0.5;
+      const anchorY = y - 8;
       const badgeLeft = x - halfW;
       const badgeRight = x + halfW;
-      const badgeTop = y - 30;
-      const badgeBottom = y + 2;
+      const badgeTop = anchorY - dims.height;
+      const badgeBottom = anchorY;
 
       // Clip labels that fall outside the viewport or overlap any UI panel on desktop, tablet, or mobile
       const outOfBounds =
@@ -1017,10 +1039,10 @@ export class EarthGlobeController {
 
       const overlapsPanel = panelRects.some(
         (pr) =>
-          badgeRight > pr.left - 6 &&
-          badgeLeft < pr.right + 6 &&
-          badgeBottom > pr.top - 4 &&
-          badgeTop < pr.bottom + 4
+          badgeRight > pr.left - 8 &&
+          badgeLeft < pr.right + 8 &&
+          badgeBottom > pr.top - 6 &&
+          badgeTop < pr.bottom + 6
       );
 
       if (outOfBounds || overlapsPanel) {
@@ -1037,7 +1059,9 @@ export class EarthGlobeController {
         !isSelected &&
         !isHovered &&
         placedBoxes.some(
-          (b) => Math.abs(b.x - x) < b.halfW + halfW + 6 && Math.abs(b.y - y) < 25
+          (b) =>
+            Math.abs(b.x - x) < b.halfW + halfW + 6 &&
+            Math.abs(b.y - anchorY) < Math.max(b.height, dims.height) + 4
         );
 
       if (collides || (!isMatched && !isSelected && !isHovered)) {
@@ -1045,8 +1069,8 @@ export class EarthGlobeController {
         continue;
       }
 
-      placedBoxes.push({ x, y, halfW });
-      el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+      placedBoxes.push({ x, y: anchorY, halfW, height: dims.height });
+      el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(anchorY)}px, 0) translate(-50%, -100%)`;
       this.setLabelVisibility(el, true);
       el.style.zIndex = isSelected
         ? '30'
@@ -1070,7 +1094,7 @@ export class EarthGlobeController {
       const row = Math.floor(idx / 5);
       const x = width * 0.34 + col * 92;
       const y = height * 0.24 + row * 54;
-      el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+      el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y - 8)}px, 0) translate(-50%, -100%)`;
       this.setLabelVisibility(el, true);
     });
   }
@@ -1122,6 +1146,7 @@ export class EarthGlobeController {
   private handleResize(): void {
     this.cachedPanelRects = null;
     this.cachedViewportSize = null;
+    this.labelDimensions.clear();
     if (!this.camera || !this.renderer) {
       this.projectFallbackCityLabels();
       return;

@@ -329,10 +329,10 @@ export function buildSpeakingAtlas(
 
   // Regional summaries
   const regionMeta: Array<{ id: string; name: string; color: string }> = [
-    { id: 'turkiye', name: 'Türkiye', color: '#E2A84B' },
-    { id: 'central-asia', name: 'Central Asia', color: '#7DA2C8' },
-    { id: 'mena', name: 'Middle East & North Africa', color: '#D4845A' },
-    { id: 'balkans-caucasus', name: 'Balkans & Caucasus', color: '#6BA38B' },
+    { id: 'turkiye', name: 'Türkiye', color: '#1D4ED8' },
+    { id: 'central-asia', name: 'Central Asia', color: '#0284C7' },
+    { id: 'mena', name: 'Middle East & North Africa', color: '#B45339' },
+    { id: 'balkans-caucasus', name: 'Balkans & Caucasus', color: '#156D53' },
   ];
 
   const regions: RegionSummary[] = regionMeta.map((rm) => {
@@ -363,28 +363,28 @@ export function buildSpeakingAtlas(
       label: 'Generative AI & AI Agents',
       shortLabel: 'AI Agents & GenAI',
       subLabel: 'ADK · Gemini · Multi-Agent Systems',
-      color: '#E2A84B',
+      color: '#1D4ED8',
     },
     {
       id: 'kubernetes',
       label: 'Kubernetes & Platform Engineering',
       shortLabel: 'Kubernetes & GKE',
       subLabel: 'GKE Enterprise · Scheduling · Fleets',
-      color: '#7DA2C8',
+      color: '#0284C7',
     },
     {
       id: 'cloud',
       label: 'Google Cloud & Serverless',
       shortLabel: 'Google Cloud & SRE',
       subLabel: 'Cloud Architecture · Cloud Run · SRE',
-      color: '#D4845A',
+      color: '#B45339',
     },
     {
       id: 'mlops',
       label: 'AI/ML & MLOps Infrastructure',
       shortLabel: 'AI/ML & MLOps',
       subLabel: 'Vertex AI · GPU Inference · Pipelines',
-      color: '#6BA38B',
+      color: '#156D53',
     },
   ];
 
@@ -445,7 +445,7 @@ export function buildSpeakingAtlas(
         distanceKm: distKm,
         kind: 'hub',
         year: dest.latestDate.slice(0, 4),
-        color: isInternational ? '#E2A84B' : '#C89D7C',
+        color: isInternational ? '#3B82F6' : '#60A5FA',
         points3D: computeGreatCircleArcPoints(
           baseHub.lat,
           baseHub.lon,

@@ -9,6 +9,7 @@ interface Props {
 
 const { initialEvent, mode = 'map' } = Astro.props;
 const isHome = mode === 'home';
+const isDark = !isHome;
 const initialMapHref = initialEvent.locationId
   ? withBase(`map/#${initialEvent.locationId}`)
   : withBase('map/');
@@ -21,18 +22,32 @@ const initialMapHref = initialEvent.locationId
   closedby="any"
   aria-hidden="true"
   aria-labelledby="signal-drawer-title"
-  class="fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-full max-w-lg bg-[#121417]/98 text-[#F4F1EA] backdrop-blur-xl border-l border-[#F4F1EA]/15 shadow-[-20px_0_50px_rgba(0,0,0,0.75)] overflow-y-auto p-0"
+  class={`fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-full max-w-lg overflow-y-auto p-0 ${
+    isDark
+      ? 'bg-[#101725]/98 text-[#F8FAFC] backdrop-blur-xl border-l border-[#E2E8F0]/15 shadow-[-20px_0_50px_rgba(0,0,0,0.7)]'
+      : 'bg-[#FAF9F5] text-[#161614] border-l border-[#D5D1C8] shadow-[-16px_0_40px_rgba(22,22,20,0.12)]'
+  }`}
 >
   <div class="p-6 sm:p-8 flex flex-col min-h-full">
     <!-- Header -->
-    <div class="flex items-center justify-between pb-4 border-b border-[#F4F1EA]/12">
-      <span class="text-xs font-medium text-[#9C978C]">Session details</span>
+    <div
+      class={`flex items-center justify-between pb-4 border-b ${
+        isDark ? 'border-[#E2E8F0]/12' : 'border-[#E6E3DC]'
+      }`}
+    >
+      <span class={`text-xs font-medium ${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}`}>
+        Session details
+      </span>
       <button
         type="button"
         data-action="close-drawer"
         data-testid="close-drawer-btn"
         aria-label="Close session details"
-        class="flex min-h-[2rem] min-w-[2rem] items-center justify-center rounded-md bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 text-[#C6C2B8] hover:text-[#F4F1EA] transition-colors cursor-pointer text-base leading-none"
+        class={`flex min-h-[2rem] min-w-[2rem] items-center justify-center rounded-md border transition-colors cursor-pointer text-base leading-none ${
+          isDark
+            ? 'bg-[#161E2E] hover:bg-[#1E293B] border-[#E2E8F0]/16 text-[#CBD5E1] hover:text-white'
+            : 'bg-white hover:bg-[#F3F1EB] border-[#D5D1C8] text-[#4B4943] hover:text-[#161614]'
+        }`}
       >
         ×
       </button>
@@ -40,41 +55,61 @@ const initialMapHref = initialEvent.locationId
 
     <!-- Event Name & Talk Title -->
     <div class="mt-5">
-      <p id="drawer-event" class="text-xs font-medium text-[#E2A84B]">
+      <p id="drawer-event" class={`text-xs font-semibold ${isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}`}>
         {initialEvent.event}
       </p>
       <h2
         id="signal-drawer-title"
         data-testid="signal-drawer-title"
-        class="mt-1.5 font-display text-2xl sm:text-3xl font-medium text-[#F4F1EA] leading-[1.18]"
+        class={`mt-1.5 font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-[1.2] ${
+          isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'
+        }`}
       >
         {initialEvent.talk}
       </h2>
     </div>
 
     <!-- Metadata Ledger -->
-    <div class="mt-5 grid grid-cols-2 gap-3 rounded-lg p-3.5 bg-[#181B20]/80 border border-[#F4F1EA]/12 text-xs">
+    <div
+      class={`mt-5 grid grid-cols-2 gap-3 rounded-lg p-3.5 border text-xs ${
+        isDark
+          ? 'bg-[#161E2E]/85 border-[#E2E8F0]/12'
+          : 'bg-white border-[#E6E3DC]'
+      }`}
+    >
       <div>
-        <span class="text-[#9C978C] block">Date</span>
-        <span id="drawer-date" class="mt-0.5 block font-mono text-[#F4F1EA]">
+        <span class={`${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'} block`}>Date</span>
+        <span
+          id="drawer-date"
+          class={`mt-0.5 block font-mono ${isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'}`}
+        >
           {formatSignalDate(initialEvent.date)}
         </span>
       </div>
       <div>
-        <span class="text-[#9C978C] block">Format</span>
-        <span id="drawer-type" class="mt-0.5 block font-medium text-[#F4F1EA]">
+        <span class={`${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'} block`}>Format</span>
+        <span
+          id="drawer-type"
+          class={`mt-0.5 block font-medium ${isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'}`}
+        >
           {formatSessionTypeLabel(initialEvent.sessionType, 'full')}
         </span>
       </div>
       <div>
-        <span class="text-[#9C978C] block">Location</span>
-        <span id="drawer-location" class="mt-0.5 block text-[#F4F1EA]">
+        <span class={`${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'} block`}>Location</span>
+        <span
+          id="drawer-location"
+          class={`mt-0.5 block ${isDark ? 'text-[#F8FAFC]' : 'text-[#161614]'}`}
+        >
           {initialEvent.flag} {initialEvent.city}
         </span>
       </div>
       <div>
-        <span class="text-[#9C978C] block">Coordinates</span>
-        <span id="drawer-coords" class="mt-0.5 block font-mono text-[#C6C2B8] tabular-nums">
+        <span class={`${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'} block`}>Coordinates</span>
+        <span
+          id="drawer-coords"
+          class={`mt-0.5 block font-mono tabular-nums ${isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'}`}
+        >
           {
             initialEvent.lat !== null && initialEvent.lon !== null
               ? formatCoordinates(initialEvent.lat, initialEvent.lon, 4)
@@ -94,7 +129,13 @@ const initialMapHref = initialEvent.locationId
     <div id="drawer-clusters" class="mt-4 flex flex-wrap gap-1.5">
       {
         initialEvent.topics.map((topic) => (
-          <span class="rounded-md px-2.5 py-1 text-xs bg-[#181B20] text-[#C6C2B8] border border-[#F4F1EA]/12">
+          <span
+            class={`rounded px-2.5 py-1 text-xs border ${
+              isDark
+                ? 'bg-[#161E2E] text-[#CBD5E1] border-[#E2E8F0]/12'
+                : 'bg-[#F3F1EB] text-[#4B4943] border-[#E6E3DC]'
+            }`}
+          >
             {topic}
           </span>
         ))
@@ -103,10 +144,14 @@ const initialMapHref = initialEvent.locationId
 
     <!-- Session Description -->
     <div class="mt-5">
-      <h3 class="text-xs font-medium text-[#9C978C] mb-2">Notes &amp; abstract</h3>
+      <h3 class={`text-xs font-medium mb-2 ${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}`}>
+        Notes &amp; abstract
+      </h3>
       <p
         id="drawer-summary"
-        class="max-w-[60ch] text-sm text-[#C6C2B8] leading-[1.6] whitespace-pre-line"
+        class={`max-w-[60ch] text-sm leading-[1.65] whitespace-pre-line ${
+          isDark ? 'text-[#CBD5E1]' : 'text-[#4B4943]'
+        }`}
       >
         {initialEvent.description}
       </p>
@@ -116,28 +161,31 @@ const initialMapHref = initialEvent.locationId
     <div id="drawer-links" class="mt-6 flex flex-wrap gap-2"></div>
 
     <!-- Actions -->
-    <div class="mt-8 pt-5 border-t border-[#F4F1EA]/12 flex flex-wrap items-center justify-between gap-3">
+    <div
+      class={`mt-8 pt-5 border-t flex flex-wrap items-center justify-between gap-3 ${
+        isDark ? 'border-[#E2E8F0]/12' : 'border-[#E6E3DC]'
+      }`}
+    >
       {
         isHome ? (
           <a
             id="drawer-inspect-city-btn"
             data-testid="drawer-inspect-city-btn"
             href={initialMapHref}
-            class={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors ${
+            class={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-white bg-[#161614] hover:bg-[#1D4ED8] transition-colors ${
               initialEvent.locationId ? '' : 'hidden'
             }`}
           >
-            <span>Show on 3D map →</span>
+            <span>Show on 3D map</span>
           </a>
         ) : (
           <button
             type="button"
             id="drawer-inspect-city-btn"
             data-testid="drawer-inspect-city-btn"
-            class="inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-[#0B0C0E] bg-[#F4F1EA] hover:bg-white transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold text-[#0C111B] bg-[#F8FAFC] hover:bg-white transition-colors cursor-pointer"
           >
             <span>Show on globe</span>
-            <span aria-hidden="true">→</span>
           </button>
         )
       }
@@ -145,15 +193,19 @@ const initialMapHref = initialEvent.locationId
       <button
         type="button"
         data-action="open-archive"
-        class="inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-medium text-[#E6E2D8] hover:text-[#F4F1EA] bg-[#181B20] hover:bg-[#22262D] border border-[#F4F1EA]/16 transition-colors cursor-pointer"
+        class={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
+          isDark
+            ? 'text-[#E2E8F0] hover:text-white bg-[#161E2E] hover:bg-[#1E293B] border-[#E2E8F0]/16'
+            : 'text-[#161614] bg-white hover:bg-[#F3F1EB] border-[#D5D1C8]'
+        }`}
       >
         <span>All talks archive</span>
       </button>
     </div>
 
     <!-- Other Talks in City / Region -->
-    <div class="mt-6 pt-4 border-t border-[#F4F1EA]/12">
-      <h3 class="text-xs font-medium text-[#9C978C] mb-3">
+    <div class={`mt-6 pt-4 border-t ${isDark ? 'border-[#E2E8F0]/12' : 'border-[#E6E3DC]'}`}>
+      <h3 class={`text-xs font-medium mb-3 ${isDark ? 'text-[#94A3B8]' : 'text-[#6E6B63]'}`}>
         Other sessions in this city &amp; region
       </h3>
       <div id="drawer-connected" class="flex flex-col gap-2"></div>
