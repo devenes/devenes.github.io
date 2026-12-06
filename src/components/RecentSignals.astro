@@ -1,6 +1,11 @@
 ---
 import { formatSessionTypeLabel, type SpeakingAtlasData } from '../utils/geography';
-import { formatSignalDate, withBase } from '../utils/paths';
+import {
+  formatEditorialDate,
+  formatEventVenueLine,
+  formatSignalDate,
+  withBase,
+} from '../utils/paths';
 
 interface Props {
   atlas: SpeakingAtlasData;
@@ -10,7 +15,8 @@ interface Props {
 const { atlas, variant = 'map' } = Astro.props;
 const { events, years, metrics } = atlas;
 const isHome = variant === 'home';
-const HOME_DEFAULT_LIMIT = 12;
+const HOME_RECENT_LIMIT = 6;
+const recentHomeEvents = events.slice(0, HOME_RECENT_LIMIT);
 ---
 
 {
@@ -21,95 +27,56 @@ const HOME_DEFAULT_LIMIT = 12;
       aria-labelledby="recent-talks-heading"
       class="pt-10 border-t border-[#E6E3DC]"
     >
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-5">
-        <div>
-          <h2
-            id="recent-talks-heading"
-            class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+        <h2
+          id="recent-talks-heading"
+          class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
+        >
+          Recent Talks
+        </h2>
+
+        <div class="flex items-center gap-4 text-xs">
+          <button
+            type="button"
+            data-action="open-archive"
+            data-testid="view-all-talks-btn"
+            class="font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors cursor-pointer tabular-nums whitespace-nowrap"
           >
-            Talks &amp; Workshops
-          </h2>
-          <p class="mt-0.5 text-xs text-[#6E6B63]">
-            Selected appearances and hands-on sessions from 2023 to 2026. Click any row for notes and links.
-          </p>
+            All {metrics.totalTalks} talks →
+          </button>
+          <a
+            href={withBase('map/')}
+            data-testid="card-open-map-link"
+            class="font-medium text-[#57544D] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
+          >
+            3D map
+          </a>
         </div>
-
-        <button
-          type="button"
-          data-action="open-archive"
-          data-testid="view-all-talks-btn"
-          class="self-start sm:self-auto text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors cursor-pointer tabular-nums whitespace-nowrap"
-        >
-          Search all {metrics.totalTalks} talks
-        </button>
       </div>
 
-      <!-- Quiet Year Filter Row -->
-      <div class="flex flex-wrap items-center gap-1.5 mb-4" role="group" aria-label="Filter talks by year">
-        <button
-          type="button"
-          data-action="select-year"
-          data-year="all"
-          data-testid="timeline-year-all"
-          aria-pressed="true"
-          class="filter-pill year-filter-pill rounded-md px-2.5 py-1 font-mono text-xs border transition-colors cursor-pointer tabular-nums"
-        >
-          Recent ({HOME_DEFAULT_LIMIT})
-        </button>
-
-        {
-          years.map((y) => (
-            <button
-              type="button"
-              data-action="select-year"
-              data-year={y.year}
-              data-testid={`timeline-year-${y.year}`}
-              aria-pressed="false"
-              class="filter-pill year-filter-pill rounded-md px-2.5 py-1 font-mono text-xs border transition-colors cursor-pointer tabular-nums"
-            >
-              {y.year} ({y.talksCount})
-            </button>
-          ))
-        }
-
-        <button
-          type="button"
-          id="active-topic-filter-pill"
-          data-testid="active-topic-filter-pill"
-          data-action="select-topic"
-          data-topic="all"
-          aria-label="Clear active topic filter"
-          class="hidden items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium bg-[#EFF4FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition-colors cursor-pointer"
-        >
-          <span id="active-topic-filter-label">Topic: AI</span>
-          <span aria-hidden="true">×</span>
-        </button>
-      </div>
-
-      <!-- Clean Vertical Editorial Ledger (Full Untruncated Titles) -->
+      <!-- Clean Vertical Editorial Ledger (6 Most Recent, Untruncated, Zero City Duplication) -->
       <div
         id="timeline-cards-track"
         data-testid="timeline-cards-track"
-        data-home-limit={HOME_DEFAULT_LIMIT}
         class="divide-y divide-[#E6E3DC] border-t border-b border-[#E6E3DC]"
       >
         {
-          events.map((ev, index) => {
-            const formatLabel = formatSessionTypeLabel(ev.sessionType, 'short');
-            const isInitiallyHidden = index >= HOME_DEFAULT_LIMIT;
+          recentHomeEvents.map((ev) => {
+            const isNotableFormat = ev.sessionType !== 'conference';
+            const formatLabel = isNotableFormat
+              ? formatSessionTypeLabel(ev.sessionType, 'short')
+              : '';
+            const venueLine = formatEventVenueLine(ev.event, ev.cityName, ev.countryName);
             const formatColorClass =
               ev.sessionType === 'keynote'
                 ? 'text-[#1D4ED8] font-medium'
                 : ev.sessionType === 'workshop'
                   ? 'text-[#156D53] font-medium'
-                  : ev.sessionType === 'mentor-judge'
-                    ? 'text-[#0369A1] font-medium'
-                    : 'text-[#6E6B63]';
+                  : 'text-[#0369A1] font-medium';
 
             return (
               <article
                 data-timeline-card
-                data-home-index={index}
                 data-event-id={ev.id}
                 data-city-id={ev.locationId ?? ''}
                 data-year={ev.year}
@@ -118,12 +85,10 @@ const HOME_DEFAULT_LIMIT = 12;
                 tabindex="0"
                 role="button"
                 aria-label={`${ev.talk} at ${ev.event} (${ev.city})`}
-                class={`group py-3.5 px-2.5 -mx-2.5 rounded-md hover:bg-[#F3F1EB]/80 transition-colors cursor-pointer grid grid-cols-1 sm:grid-cols-[108px_1fr_auto] gap-1 sm:gap-5 items-baseline ${
-                  isInitiallyHidden ? 'hidden' : ''
-                }`}
+                class="group py-3.5 px-2.5 -mx-2.5 rounded-md hover:bg-[#F3F1EB]/80 transition-colors cursor-pointer grid grid-cols-1 sm:grid-cols-[106px_1fr_auto] gap-1 sm:gap-5 items-baseline"
               >
                 <span class="font-mono text-xs text-[#6E6B63] tabular-nums whitespace-nowrap">
-                  {formatSignalDate(ev.date)}
+                  {formatEditorialDate(ev.date)}
                 </span>
 
                 <div class="min-w-0">
@@ -131,44 +96,19 @@ const HOME_DEFAULT_LIMIT = 12;
                     {ev.talk}
                   </h3>
                   <p class="mt-0.5 text-xs text-[#6E6B63]">
-                    {ev.event} · {ev.cityName}
+                    {venueLine}
                   </p>
                 </div>
 
-                <span class={`text-xs whitespace-nowrap sm:text-right ${formatColorClass}`}>
-                  {formatLabel}
-                </span>
+                {formatLabel && (
+                  <span class={`text-xs whitespace-nowrap sm:text-right ${formatColorClass}`}>
+                    {formatLabel}
+                  </span>
+                )}
               </article>
             );
           })
         }
-      </div>
-
-      <div
-        id="timeline-strip-empty-state"
-        class="hidden py-6 px-4 text-center border-b border-[#E6E3DC] text-xs text-[#6E6B63]"
-      >
-        <span>No talks match the selected year and topic filters.</span>
-        <button
-          type="button"
-          data-action="clear-timeline-filters"
-          class="ml-3 font-medium text-[#1D4ED8] hover:underline cursor-pointer"
-        >
-          Reset filters
-        </button>
-      </div>
-
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6B63]">
-        <span id="home-talks-count-note" class="font-mono tabular-nums">
-          Showing {HOME_DEFAULT_LIMIT} most recent of {metrics.totalTalks} sessions
-        </span>
-        <button
-          type="button"
-          data-action="open-archive"
-          class="font-medium text-[#161614] hover:text-[#1D4ED8] transition-colors cursor-pointer"
-        >
-          Open full archive ({metrics.totalTalks}) →
-        </button>
       </div>
     </section>
   ) : (
