@@ -48,7 +48,9 @@ const inactiveLinkClass = isMap
     class={
       isMap
         ? 'relative z-10 w-full flex items-center justify-between gap-2'
-        : 'relative z-10 mx-auto w-full max-w-4xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
+        : isHome
+          ? 'relative z-10 mx-auto w-full max-w-5xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
+          : 'relative z-10 mx-auto w-full max-w-4xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
     }
   >
     <!-- Left: Personal Wordmark -->

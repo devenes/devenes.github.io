@@ -43,6 +43,25 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
     await expect(page.getByTestId('metric-cities')).toHaveText('33');
 
+    // Verify Solari Split-Flap Departure Board & interactive gate switching
+    await expect(page.getByTestId('solari-departure-board')).toBeVisible();
+    await expect(page.getByTestId('solari-event-readout')).toContainText('DevFest Dubai 2026');
+    const boardToggle = page.getByTestId('board-autoplay-toggle');
+    await expect(boardToggle).toHaveText('Pause');
+    await boardToggle.click();
+    await expect(boardToggle).toHaveText('Play');
+    await page.getByTestId('departure-gate-skp').click();
+    await expect(page.getByTestId('solari-event-readout')).toContainText('DevFest Skopje 2026');
+
+    // Verify 3D Flippable Speaker Boarding Pass
+    const boardingPass = page.getByTestId('speaker-boarding-pass');
+    await expect(boardingPass).toHaveAttribute('data-flipped', 'false');
+    await page.getByTestId('boarding-pass-flip-btn').click();
+    await expect(boardingPass).toHaveAttribute('data-flipped', 'true');
+    await page.getByTestId('boarding-pass-unflip-btn').click();
+    await expect(boardingPass).toHaveAttribute('data-flipped', 'false');
+    await page.mouse.move(10, 10);
+
     // Verify homepage has no ambient/3D globe background clutter (3D globe lives exclusively on /map/)
     await expect(page.locator('#ambient-globe-backdrop')).toHaveCount(0);
     await expect(page.locator('#orbit-canvas-container')).toHaveCount(0);
