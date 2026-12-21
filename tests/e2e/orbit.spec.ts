@@ -10,7 +10,7 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    // Verify Warm Paper canvas (#FAF9F5) and Sans display typography (no Newsreader serif)
+    // Verify Alabaster Slate Control Plane canvas (#F6F7F9) and Sans display typography
     const themeCheck = await page.evaluate(() => {
       const bodyCs = window.getComputedStyle(document.body);
       const h1 = document.querySelector('h1');
@@ -21,8 +21,8 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
         h1Font: h1Cs?.fontFamily || '',
       };
     });
-    expect(themeCheck.bg).toBe('rgb(250, 249, 245)');
-    expect(themeCheck.color).toBe('rgb(22, 22, 20)');
+    expect(themeCheck.bg).toBe('rgb(246, 247, 249)');
+    expect(themeCheck.color).toBe('rgb(15, 23, 42)');
     expect(themeCheck.h1Font).not.toContain('Newsreader');
 
     // Verify immediate personal identity without generic AI slogans
@@ -42,6 +42,26 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page.getByTestId('metric-talks')).toHaveText('71');
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
     await expect(page.getByTestId('metric-cities')).toHaveText('33');
+
+    // Verify Control Plane Perspective Switcher (Human -> Engineer -> Organizer -> YAML -> Human)
+    await page.getByTestId('lens-tab-engineer').click();
+    await expect(page.getByTestId('lens-panel-engineer')).toBeVisible();
+    await page.getByTestId('cluster-node-gateway').click();
+    await expect(page.locator('#node-inspector-role')).toHaveText('Model-Aware Traffic Routing');
+    await page.getByTestId('cluster-chaos-btn').click();
+    await expect(page.locator('#cluster-event-log')).toContainText('Evicted');
+
+    await page.getByTestId('lens-tab-organizer').click();
+    await expect(page.getByTestId('lens-panel-organizer')).toBeVisible();
+    await expect(page.getByTestId('organizer-copy-bio-btn')).toBeVisible();
+
+    await page.getByTestId('lens-tab-yaml').click();
+    await expect(page.getByTestId('lens-panel-yaml')).toBeVisible();
+    await expect(page.getByTestId('lens-panel-yaml')).toContainText('kind: Speaker');
+
+    await page.getByTestId('lens-tab-human').click();
+    await expect(page.getByTestId('lens-panel-human')).toBeVisible();
+    await page.mouse.move(10, 10);
 
     // Verify homepage has no ambient/3D globe background clutter (3D globe lives exclusively on /map/)
     await expect(page.locator('#ambient-globe-backdrop')).toHaveCount(0);

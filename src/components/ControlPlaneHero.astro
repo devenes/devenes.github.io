@@ -1,0 +1,517 @@
+---
+import type { SpeakingAtlasData } from '../utils/geography';
+import { withBase } from '../utils/paths';
+import { SPEAKER_PROFILE } from '../data/speakerProfile';
+import { SESSION_PROPOSALS } from '../data/sessionCatalog';
+
+interface Props {
+  atlas: SpeakingAtlasData;
+}
+
+const { atlas } = Astro.props;
+const { metrics, events } = atlas;
+const latestEvents = events.slice(0, 3);
+const flagshipProposals = SESSION_PROPOSALS.slice(0, 3);
+
+const speakerYamlManifest = `apiVersion: devenes.io/v1
+kind: Speaker
+metadata:
+  name: enes-turan
+  base: istanbul-tr
+  airports: [IST, SAW]
+spec:
+  role: Software Engineer @ JumpCloud
+  recognition: Google Developer Expert (Cloud & AI)
+  focus:
+    - Production Kubernetes & GKE
+    - AI Agent Sandboxing (ADK & MCP)
+    - GKE Inference Gateway Routing
+  languages: [en, tr]
+  availability:
+    season: "2027"
+    status: OpenForCFPs
+status:
+  totalTalks: ${metrics.totalTalks}
+  physicalCities: ${metrics.uniqueCities}
+  countries: ${metrics.uniqueCountries}
+  latestStages:
+${latestEvents.map((ev) => `    - "${ev.event} (${ev.cityName})"`).join('\n')}
+  endpoints:
+    map: "https://devenes.github.io/map/"
+    proposals: "https://devenes.github.io/sessions/"
+    speakerKit: "https://devenes.github.io/speaker/"`;
+---
+
+<section
+  id="hero-overview-panel"
+  data-testid="hero-overview-panel"
+  class="space-y-6"
+>
+  <!-- Top Identity + Perspective Lens Switcher -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E2E6EC]">
+    <div class="max-w-[60ch]">
+      <p class="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-[#5B6472]">
+        Istanbul · Production Kubernetes &amp; AI Infrastructure
+      </p>
+      <h1
+        class="mt-2 font-sans font-bold tracking-[-0.04em] leading-[1.0] text-[#0F172A]"
+        style="font-size: clamp(2.45rem, 1.9rem + 2.2vw, 3.65rem);"
+      >
+        Enes Turan
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-[0.98rem] font-medium text-[#475569]">
+        Software Engineer at JumpCloud · Google Developer Expert
+      </p>
+    </div>
+
+    <!-- Hardware-Precision Perspective Switcher (ARIA Tablist) -->
+    <div class="flex flex-col sm:items-end gap-2">
+      <span class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-[#64748B]">
+        Inspect as
+      </span>
+      <div
+        id="perspective-tablist"
+        role="tablist"
+        aria-label="Choose viewing perspective"
+        data-testid="perspective-tablist"
+        class="inline-flex items-center p-1 rounded-xl bg-[#EAECEF] border border-[#D8DEE7] overflow-x-auto max-w-full"
+      >
+        <button
+          type="button"
+          id="lens-tab-human"
+          role="tab"
+          aria-selected="true"
+          tabindex="0"
+          data-perspective-tab="human"
+          data-testid="lens-tab-human"
+          class="perspective-tab rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+        >
+          Human
+        </button>
+        <button
+          type="button"
+          id="lens-tab-engineer"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-perspective-tab="engineer"
+          data-testid="lens-tab-engineer"
+          class="perspective-tab rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+        >
+          Engineer
+        </button>
+        <button
+          type="button"
+          id="lens-tab-organizer"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-perspective-tab="organizer"
+          data-testid="lens-tab-organizer"
+          class="perspective-tab rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer"
+        >
+          Organizer
+        </button>
+        <button
+          type="button"
+          id="lens-tab-yaml"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-perspective-tab="yaml"
+          data-testid="lens-tab-yaml"
+          class="perspective-tab rounded-lg px-3.5 py-1.5 font-mono text-[0.72rem] font-semibold whitespace-nowrap transition-colors cursor-pointer"
+        >
+          YAML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Grounded Metrics Bar (Always accessible across all 4 perspectives) -->
+  <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[0.8125rem] text-[#475569]">
+    <p class="m-0 leading-relaxed">
+      Field-tested notes across{' '}
+      <button
+        type="button"
+        data-action="open-archive"
+        data-testid="browse-all-talks-btn"
+        class="inline p-0 m-0 font-semibold text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors cursor-pointer tabular-nums"
+      ><span
+          id="hero-talk-count"
+          data-testid="metric-talks"
+          data-physical={metrics.physicalTalks}
+          data-online={metrics.onlineTalks}
+        >{metrics.totalTalks}</span> talks and workshops</button>{' '}
+      in{' '}
+      <a
+        href={withBase('map/')}
+        data-testid="hero-explore-map-link"
+        class="font-semibold text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#1D4ED8]/35 hover:decoration-[#1D4ED8] transition-colors tabular-nums"
+      ><span data-testid="metric-cities">{metrics.uniqueCities}</span> cities and <span data-testid="metric-countries">{metrics.uniqueCountries}</span> countries</a>.
+    </p>
+    <div class="flex items-center gap-2 font-mono text-[0.6875rem] text-[#64748B]">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#10B981]" aria-hidden="true" />
+      <span>gke-ist-01 · healthy · 2027 CFPs open</span>
+    </div>
+  </div>
+
+  <p id="perspective-live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <!-- PERSPECTIVE PANEL 1: HUMAN (Default Editorial + Stage Portrait + Quick Interactive Nudge) -->
+  <div
+    role="tabpanel"
+    aria-labelledby="lens-tab-human"
+    data-perspective-panel="human"
+    data-testid="lens-panel-human"
+  >
+    <div class="rounded-2xl bg-white border border-[#DCE1E9] p-5 sm:p-7 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.18)] grid grid-cols-1 md:grid-cols-[1fr_256px] gap-7 md:gap-10 items-center">
+      <div class="space-y-4">
+        <div class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[#1D4ED8]">
+          01 / Overview
+        </div>
+        <h2 class="font-sans text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-snug text-[#0F172A]">
+          Bridging production Kubernetes infrastructure and real-world AI workloads.
+        </h2>
+        <p class="text-[0.95rem] leading-[1.72] text-[#334155]">
+          I'm a software engineer based in Istanbul working on cloud infrastructure and Kubernetes
+          platforms at JumpCloud. Outside day-to-day engineering, I spend a lot of time stress-testing
+          AI agent sandboxing and inference routing on GKE—and sharing what actually holds up in
+          production across Europe, MENA, and Central Asia.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="document.getElementById('lens-tab-engineer')?.click()"
+            class="rounded-lg px-3.5 py-2 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] transition-colors cursor-pointer"
+          >
+            Launch live cluster simulator →
+          </button>
+          <a
+            href={withBase('map/')}
+            class="rounded-lg px-3.5 py-2 text-xs font-semibold text-[#0F172A] bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] transition-colors"
+          >
+            Explore 3D map
+          </a>
+          <a
+            href={withBase('speaker/')}
+            class="rounded-lg px-3 py-2 text-xs font-medium text-[#475569] hover:text-[#1D4ED8] transition-colors"
+          >
+            Speaker kit
+          </a>
+        </div>
+      </div>
+
+      <figure data-testid="home-stage-photo" class="m-0 w-full max-w-[260px] mx-auto md:max-w-none">
+        <div class="overflow-hidden rounded-xl border border-[#DCE1E9] bg-[#0C111B]">
+          <img
+            src={withBase('assets/profile/enes-turan-pp.jpg')}
+            alt="Enes Turan speaking on stage"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[4/4.2] w-full object-cover object-top"
+          />
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- PERSPECTIVE PANEL 2: ENGINEER (Playable Kubernetes & AI Inference Control Plane) -->
+  <div
+    role="tabpanel"
+    aria-labelledby="lens-tab-engineer"
+    data-perspective-panel="engineer"
+    data-testid="lens-panel-engineer"
+    hidden
+  >
+    <div
+      id="cluster-topology-canvas"
+      data-flow-paused="false"
+      data-chaos-active="false"
+      class="rounded-2xl bg-[#0C111B] text-[#F8FAFC] border border-[#1E293B] p-5 sm:p-6 shadow-[0_24px_50px_-24px_rgba(12,17,27,0.65)] space-y-5"
+    >
+      <!-- Control Plane Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5 font-mono text-xs">
+          <span class="px-2 py-0.5 rounded bg-[#1D4ED8]/25 text-[#93C5FD] border border-[#60A5FA]/30">
+            gke-ai-control-plane
+          </span>
+          <span id="cluster-throughput-value" class="text-[#94A3B8] tabular-nums">
+            1,260 req/s · p99 39ms
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="inline-flex items-center gap-2 font-mono text-[0.7rem] text-[#CBD5E1]">
+            <span>Replicas</span>
+            <input
+              id="cluster-replicas-slider"
+              data-testid="cluster-replicas-slider"
+              type="range"
+              min="1"
+              max="5"
+              value="3"
+              class="w-20 accent-[#3B82F6] cursor-pointer"
+            />
+            <span id="cluster-replicas-value" class="text-[#6EE7B7] tabular-nums whitespace-nowrap">
+              3 / 3 Ready
+            </span>
+          </label>
+
+          <button
+            type="button"
+            id="cluster-chaos-btn"
+            data-testid="cluster-chaos-btn"
+            class="rounded-md px-2.5 py-1 font-mono text-[0.6875rem] font-medium bg-[#7F1D1D]/55 hover:bg-[#991B1B]/75 text-[#FECACA] border border-[#F87171]/35 transition-colors cursor-pointer"
+          >
+            Inject chaos
+          </button>
+          <button
+            type="button"
+            id="cluster-motion-toggle"
+            data-testid="cluster-motion-toggle"
+            class="rounded-md px-2.5 py-1 font-mono text-[0.6875rem] text-[#CBD5E1] bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 transition-colors cursor-pointer"
+          >
+            Pause flow
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Topology Nodes + Live Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_0.85fr] gap-5 items-stretch">
+        <!-- Interactive Routing Graph -->
+        <div class="rounded-xl bg-[#111827]/85 border border-white/10 p-4 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              data-cluster-node="sandbox"
+              data-testid="cluster-node-sandbox"
+              aria-pressed="true"
+              class="cluster-node-btn text-left rounded-lg p-3 border transition-colors cursor-pointer"
+            >
+              <div class="font-mono text-[0.65rem] text-[#93C5FD]">ai-runtime</div>
+              <div class="mt-1 font-sans text-xs font-bold text-white">AI Agent Sandbox</div>
+              <div class="mt-1 font-mono text-[0.625rem] text-[#94A3B8]">gVisor · ADK · MCP</div>
+            </button>
+
+            <button
+              type="button"
+              data-cluster-node="gateway"
+              data-testid="cluster-node-gateway"
+              aria-pressed="false"
+              class="cluster-node-btn text-left rounded-lg p-3 border transition-colors cursor-pointer"
+            >
+              <div class="font-mono text-[0.65rem] text-[#38BDF8]">edge-routing</div>
+              <div class="mt-1 font-sans text-xs font-bold text-white">Inference Gateway</div>
+              <div class="mt-1 font-mono text-[0.625rem] text-[#94A3B8]">KV-Cache · vLLM</div>
+            </button>
+
+            <button
+              type="button"
+              data-cluster-node="platform"
+              data-testid="cluster-node-platform"
+              aria-pressed="false"
+              class="cluster-node-btn text-left rounded-lg p-3 border transition-colors cursor-pointer"
+            >
+              <div class="font-mono text-[0.65rem] text-[#34D399]">jumpcloud-core</div>
+              <div class="mt-1 font-sans text-xs font-bold text-white">Platform Ops</div>
+              <div class="mt-1 font-mono text-[0.625rem] text-[#94A3B8]">GKE · GitOps · SRE</div>
+            </button>
+          </div>
+
+          <!-- Animated Routing Signal Bus -->
+          <div class="py-1">
+            <svg viewBox="0 0 560 44" class="w-full h-9 overflow-visible" aria-hidden="true">
+              <line x1="20" y1="22" x2="540" y2="22" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" />
+              <line
+                x1="20"
+                y1="22"
+                x2="540"
+                y2="22"
+                stroke="#60A5FA"
+                stroke-width="2"
+                stroke-dasharray="10 18"
+                class="control-plane-flow-line"
+              />
+              <circle cx="95" cy="22" r="4" fill="#60A5FA" />
+              <circle cx="280" cy="22" r="4" fill="#38BDF8" />
+              <circle cx="465" cy="22" r="4" fill="#34D399" />
+            </svg>
+            <div id="cluster-pod-dots" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Live Kubectl Event Stream -->
+          <pre
+            id="cluster-event-log"
+            class="m-0 rounded-lg bg-[#080C14] border border-white/[0.07] px-3 py-2.5 font-mono text-[0.66rem] leading-[1.6] text-[#94A3B8] overflow-x-auto"
+          ></pre>
+        </div>
+
+        <!-- Selected Node Details Card -->
+        <div class="rounded-xl bg-[#131C2E] border border-[#24324B] p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div
+              id="node-inspector-name"
+              class="font-mono text-[0.6875rem] text-[#60A5FA]"
+            >
+              ai-runtime/pod/ai-agent-sandbox
+            </div>
+            <h3
+              id="node-inspector-role"
+              class="font-sans text-base font-bold text-white leading-snug"
+            >
+              Isolated Agent Execution
+            </h3>
+            <p
+              id="node-inspector-summary"
+              class="text-xs sm:text-[0.8125rem] leading-[1.68] text-[#CBD5E1]"
+            >
+              Running untrusted LLM tool calls inside hardened gVisor / Agent Sandbox pods on GKE
+              without compromising cluster boundaries.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-white/10">
+            <div class="font-mono text-[0.6875rem] text-[#94A3B8]">
+              Stack: <span id="node-inspector-stack" class="text-[#E2E8F0]">GKE · gVisor · ADK · MCP</span>
+            </div>
+            <button
+              type="button"
+              id="node-inspector-talk-btn"
+              data-action="open-event"
+              data-event-id="devfest-bursa-2026"
+              class="w-full rounded-lg px-3 py-2 text-xs font-semibold text-[#0C111B] bg-[#F8FAFC] hover:bg-white transition-colors cursor-pointer text-left"
+            >
+              Open talk: Engineering the AI Runtime on GKE →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSPECTIVE PANEL 3: ORGANIZER (Zero-Friction Conference Booking Deck) -->
+  <div
+    role="tabpanel"
+    aria-labelledby="lens-tab-organizer"
+    data-perspective-panel="organizer"
+    data-testid="lens-panel-organizer"
+    hidden
+  >
+    <div class="rounded-2xl bg-white border border-[#DCE1E9] p-5 sm:p-7 shadow-[0_14px_34px_-24px_rgba(15,23,42,0.18)] grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-6">
+      <div class="space-y-4">
+        <div class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[#059669]">
+          Organizer Express Kit · 2027 Ready
+        </div>
+        <h2 class="font-sans text-xl font-bold tracking-[-0.025em] text-[#0F172A]">
+          Everything a CFP committee needs in 10 seconds.
+        </h2>
+        <p class="text-sm leading-[1.68] text-[#334155]">
+          {SPEAKER_PROFILE.shortBio}
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-[#475569]">
+          <span class="px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#E2E8F0]">Base: Istanbul (IST/SAW)</span>
+          <span class="px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#E2E8F0]">EN · TR</span>
+          <span class="px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#E2E8F0]">Keynote · Talk · Workshop</span>
+        </div>
+        <div class="pt-1 flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-copy-text={SPEAKER_PROFILE.standardBio}
+            data-copy-label="Copy standard bio"
+            data-copied-label="Standard bio copied ✓"
+            data-testid="organizer-copy-bio-btn"
+            class="rounded-lg px-3.5 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] transition-colors cursor-pointer"
+          >
+            Copy standard bio
+          </button>
+          <a
+            href={withBase('speaker/')}
+            class="rounded-lg px-3.5 py-2 text-xs font-semibold text-[#0F172A] bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] transition-colors"
+          >
+            Headshots &amp; full kit →
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-2.5">
+        <div class="flex items-center justify-between font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-[#64748B]">
+          <span>Flagship 2027 proposals</span>
+          <a href={withBase('sessions/')} class="text-[#1D4ED8] hover:underline">
+            All {SESSION_PROPOSALS.length} →
+          </a>
+        </div>
+        <div class="divide-y divide-[#E2E8F0]">
+          {flagshipProposals.map((proposal) => (
+            <a
+              href={withBase(`sessions/${proposal.id}/`)}
+              class="block py-2.5 group"
+            >
+              <div class="text-xs sm:text-[0.8125rem] font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                {proposal.title}
+              </div>
+              <div class="mt-0.5 font-mono text-[0.6875rem] text-[#64748B]">
+                {proposal.formats.join(' · ')}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSPECTIVE PANEL 4: AGENT / YAML (Declarative Kubernetes Speaker Manifest) -->
+  <div
+    role="tabpanel"
+    aria-labelledby="lens-tab-yaml"
+    data-perspective-panel="yaml"
+    data-testid="lens-panel-yaml"
+    hidden
+  >
+    <div class="rounded-2xl bg-[#0C111B] text-[#E2E8F0] border border-[#1E293B] overflow-hidden shadow-[0_24px_50px_-24px_rgba(12,17,27,0.65)]">
+      <div class="px-4 sm:px-5 py-3 bg-[#111827] border-b border-white/10 flex items-center justify-between gap-3">
+        <span class="font-mono text-xs text-[#94A3B8]">
+          $ kubectl get speaker enes-turan -o yaml
+        </span>
+        <button
+          type="button"
+          data-copy-text={speakerYamlManifest}
+          data-copy-label="Copy YAML"
+          data-copied-label="Copied ✓"
+          data-testid="yaml-copy-manifest-btn"
+          class="rounded-md px-2.5 py-1 font-mono text-[0.6875rem] font-medium text-[#0C111B] bg-[#F8FAFC] hover:bg-white transition-colors cursor-pointer"
+        >
+          Copy YAML
+        </button>
+      </div>
+      <div
+        role="region"
+        aria-label="Speaker YAML manifest"
+        class="p-4 sm:p-5 font-mono text-xs sm:text-[0.8rem] leading-[1.65] text-[#CBD5E1] overflow-x-auto"
+      >{
+        speakerYamlManifest.split('\n').map((line) => {
+          const kvMatch = line.match(/^(\s*)([a-zA-Z0-9_-]+:)(.*)$/);
+          if (kvMatch) {
+            const [, indent, key, rest] = kvMatch;
+            const trimmedRest = rest.trim();
+            const valClass = /^\d+$/.test(trimmedRest)
+              ? 'text-[#FBBF24]'
+              : trimmedRest.startsWith('"') || trimmedRest.startsWith('[')
+                ? 'text-[#6EE7B7]'
+                : 'text-[#E2E8F0]';
+            return <div class="whitespace-pre">{indent}<span class="text-[#7DD3FC]">{key}</span><span class={valClass}>{rest}</span></div>;
+          }
+          const listMatch = line.match(/^(\s*-\s+)(.*)$/);
+          if (listMatch) {
+            const [, dash, item] = listMatch;
+            return <div class="whitespace-pre"><span class="text-[#64748B]">{dash}</span><span class="text-[#6EE7B7]">{item}</span></div>;
+          }
+          return <div class="whitespace-pre">{line}</div>;
+        })
+      }</div>
+    </div>
+  </div>
+</section>

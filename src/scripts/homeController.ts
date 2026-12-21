@@ -32,6 +32,7 @@ export class HomePageController {
   private archiveYear = 'all';
   private archiveCity = 'all';
   private syncMomentsAutoplay: () => void = () => {};
+  private holdMomentsAutoplayBriefly: () => void = () => {};
 
   constructor(atlas: SpeakingAtlasData) {
     this.atlas = atlas;
@@ -99,7 +100,7 @@ export class HomePageController {
         dialog.removeAttribute('open');
       }
     }
-    this.syncMomentsAutoplay();
+    this.holdMomentsAutoplayBriefly();
   }
 
   private setUrlHash(hashValue: string | null): void {
@@ -422,6 +423,11 @@ export class HomePageController {
     };
 
     this.syncMomentsAutoplay = ensureAutoLoop;
+    this.holdMomentsAutoplayBriefly = () => {
+      stopAutoScrollVisuals();
+      interactionHoldUntil = Math.max(interactionHoldUntil, performance.now() + 1500);
+      ensureAutoLoop();
+    };
 
     const getScrollPaddingInline = (): number => {
       const val = parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0');
