@@ -20,10 +20,11 @@ const headerTestId = isSessionsSection
       : 'site-header';
 const contactDesktopLabel = isSessionsSection ? 'Invite to speak' : 'Get in touch';
 
-const activeLinkClass = isMap
+const isDarkHeader = isMap || isHome;
+const activeLinkClass = isDarkHeader
   ? 'text-[#F8FAFC] font-medium border-[#60A5FA]'
   : 'text-[#1D4ED8] font-semibold border-[#1D4ED8]';
-const inactiveLinkClass = isMap
+const inactiveLinkClass = isDarkHeader
   ? 'text-[#94A3B8] hover:text-[#F8FAFC] border-transparent'
   : 'text-[#57544D] hover:text-[#161614] border-transparent';
 ---
@@ -33,7 +34,9 @@ const inactiveLinkClass = isMap
   class={
     isMap
       ? 'fixed top-0 inset-x-0 z-30 min-h-16 md:min-h-[4.25rem] px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 pointer-events-none select-none'
-      : 'sticky top-0 z-30 bg-[#FAF9F5]/92 backdrop-blur-sm border-b border-[#E6E3DC] select-none'
+      : isHome
+        ? 'sticky top-0 z-30 bg-[#070B14]/90 backdrop-blur-md border-b border-white/10 select-none'
+        : 'sticky top-0 z-30 bg-[#FAF9F5]/92 backdrop-blur-sm border-b border-[#E6E3DC] select-none'
   }
 >
   {
@@ -48,7 +51,9 @@ const inactiveLinkClass = isMap
     class={
       isMap
         ? 'relative z-10 w-full flex items-center justify-between gap-2'
-        : 'relative z-10 mx-auto w-full max-w-4xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
+        : isHome
+          ? 'relative z-10 mx-auto w-full max-w-5xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
+          : 'relative z-10 mx-auto w-full max-w-4xl min-h-14 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3'
     }
   >
     <!-- Left: Personal Wordmark -->
@@ -63,7 +68,7 @@ const inactiveLinkClass = isMap
       >
         <span
           class={`font-sans text-[0.9375rem] sm:text-base font-bold tracking-[-0.025em] ${
-            isMap ? 'text-[#F8FAFC]' : 'text-[#161614]'
+            isDarkHeader ? 'text-[#F8FAFC]' : 'text-[#161614]'
           }`}
         >
           Enes Turan
@@ -146,14 +151,14 @@ const inactiveLinkClass = isMap
           <a
             href={withBase('map/')}
             data-testid="mobile-nav-globe-link"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs font-medium text-[#161614] bg-white border border-[#D5D1C8] whitespace-nowrap transition-colors"
+            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs font-medium text-[#F8FAFC] bg-[#161E2E] border border-[#E2E8F0]/18 whitespace-nowrap transition-colors"
           >
             Map
           </a>
           <a
             href={withBase('#talks')}
             data-action="open-archive"
-            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#4B4943] bg-[#F3F1EB] border border-[#E6E3DC] tabular-nums whitespace-nowrap transition-colors"
+            class="md:hidden rounded-md px-2 sm:px-2.5 py-1 text-[0.6875rem] sm:text-xs text-[#CBD5E1] bg-[#101725] border border-[#E2E8F0]/14 tabular-nums whitespace-nowrap transition-colors"
           >
             Talks ({totalTalks})
           </a>
@@ -222,7 +227,7 @@ const inactiveLinkClass = isMap
       data-umami-event="Nav: Contact LinkedIn"
       data-umami-event-page={currentPage}
       class={
-        isMap
+        isDarkHeader
           ? 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 py-1.5 text-[0.6875rem] sm:text-xs font-medium text-[#F8FAFC] bg-[#161E2E]/90 hover:bg-[#1E293B] border border-[#E2E8F0]/18 hover:border-[#60A5FA]/50 transition-colors whitespace-nowrap'
           : 'inline-flex items-center gap-1 rounded-md px-2.5 sm:px-3 md:px-0 py-1.5 md:py-1 text-[0.6875rem] sm:text-xs md:text-[0.8125rem] font-medium text-[#161614] md:text-[#1D4ED8] hover:text-[#1E40AF] bg-white md:bg-transparent border border-[#D5D1C8] md:border-0 hover:underline underline-offset-4 transition-colors whitespace-nowrap'
       }

@@ -32,6 +32,7 @@ export class HomePageController {
   private archiveYear = 'all';
   private archiveCity = 'all';
   private syncMomentsAutoplay: () => void = () => {};
+  private holdMomentsAutoplayBriefly: () => void = () => {};
 
   constructor(atlas: SpeakingAtlasData) {
     this.atlas = atlas;
@@ -53,12 +54,12 @@ export class HomePageController {
       const isMatch = btn.dataset.navLink === navId;
       if (isMatch) {
         btn.setAttribute('aria-current', 'page');
-        btn.classList.add('text-[#1D4ED8]', 'font-semibold', 'border-[#1D4ED8]');
-        btn.classList.remove('text-[#57544D]', 'border-transparent');
+        btn.classList.add('text-[#F8FAFC]', 'font-medium', 'border-[#60A5FA]');
+        btn.classList.remove('text-[#94A3B8]', 'border-transparent');
       } else {
         btn.removeAttribute('aria-current');
-        btn.classList.remove('text-[#1D4ED8]', 'font-semibold', 'border-[#1D4ED8]');
-        btn.classList.add('text-[#57544D]', 'border-transparent');
+        btn.classList.remove('text-[#F8FAFC]', 'font-medium', 'border-[#60A5FA]');
+        btn.classList.add('text-[#94A3B8]', 'border-transparent');
       }
     });
   }
@@ -99,7 +100,7 @@ export class HomePageController {
         dialog.removeAttribute('open');
       }
     }
-    this.syncMomentsAutoplay();
+    this.holdMomentsAutoplayBriefly();
   }
 
   private setUrlHash(hashValue: string | null): void {
@@ -422,6 +423,11 @@ export class HomePageController {
     };
 
     this.syncMomentsAutoplay = ensureAutoLoop;
+    this.holdMomentsAutoplayBriefly = () => {
+      stopAutoScrollVisuals();
+      interactionHoldUntil = Math.max(interactionHoldUntil, performance.now() + 1500);
+      ensureAutoLoop();
+    };
 
     const getScrollPaddingInline = (): number => {
       const val = parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0');

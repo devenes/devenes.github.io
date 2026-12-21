@@ -1,0 +1,343 @@
+---
+import type { SpeakingAtlasData } from '../utils/geography';
+import { withBase } from '../utils/paths';
+import type { HorizonCityPoint, StageDeckCard } from '../scripts/cinematicStage';
+
+interface Props {
+  atlas: SpeakingAtlasData;
+}
+
+const { atlas } = Astro.props;
+const { metrics, cities } = atlas;
+
+const deckCards: StageDeckCard[] = [
+  {
+    id: 'keynote-istanbul',
+    eventId: null,
+    cityId: 'istanbul-tr',
+    title: 'Keynote Stage · Istanbul',
+    subtitle: 'JumpCloud · Google Developer Expert',
+    cityLabel: 'Istanbul',
+    lat: 41.0082,
+    lon: 28.9784,
+    src: withBase('assets/profile/enes-turan-pp.jpg'),
+    alt: 'Enes Turan speaking on stage',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'dubai-2026',
+    eventId: 'devfest-dubai-2026',
+    cityId: 'dubai-ae',
+    title: 'DevFest Dubai 2026',
+    subtitle: 'Google Kubernetes Engine for AI at Scale',
+    cityLabel: 'Dubai',
+    lat: 25.2048,
+    lon: 55.2708,
+    src: withBase('assets/events/devfest-dubai-2026/01.jpg'),
+    alt: 'Enes Turan presenting Kubernetes for AI at Scale during DevFest Dubai 2026',
+    objectPosition: 'object-[15%_15%]',
+  },
+  {
+    id: 'skopje-2026',
+    eventId: 'devfest-skopje-2026',
+    cityId: 'skopje-mk',
+    title: 'DevFest Skopje 2026',
+    subtitle: 'Architecting Scalable MLOps on GKE',
+    cityLabel: 'Skopje',
+    lat: 41.9981,
+    lon: 21.4254,
+    src: withBase('assets/events/devfest-skopje-2026/01.jpg'),
+    alt: 'Enes Turan presenting on isolating AI agents at DevFest Skopje 2026',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'atyrau-2026',
+    eventId: 'devfest-atyrau-2026',
+    cityId: 'atyrau-kz',
+    title: 'DevFest Atyrau 2026',
+    subtitle: 'From Agents to Scale: AI Infra on GKE',
+    cityLabel: 'Atyrau',
+    lat: 47.1016,
+    lon: 51.9133,
+    src: withBase('assets/events/devfest-atyrau-2026/01.jpg'),
+    alt: 'Enes Turan speaking at DevFest Atyrau 2026 in Kazakhstan',
+    objectPosition: 'object-[50%_22%]',
+  },
+  {
+    id: 'taldykorgan-2026',
+    eventId: 'devfest-taldykorgan-2026',
+    cityId: 'taldykorgan-kz',
+    title: 'DevFest Taldykorgan 2026',
+    subtitle: 'Orchestrating Intelligence Behind the Scenes',
+    cityLabel: 'Taldykorgan',
+    lat: 45.0156,
+    lon: 78.3739,
+    src: withBase('assets/events/devfest-taldykorgan-2026/01.jpg'),
+    alt: 'Enes Turan speaking at Jetisu Digital Forum DevFest Taldykorgan 2026',
+    objectPosition: 'object-[46%_15%]',
+  },
+  {
+    id: 'samsun-2026',
+    eventId: 'devfest-samsun-2026',
+    cityId: 'samsun-tr',
+    title: 'DevFest Samsun 2026',
+    subtitle: 'GKE Inference Gateway & AI Infrastructure',
+    cityLabel: 'Samsun',
+    lat: 41.2867,
+    lon: 36.33,
+    src: withBase('assets/events/devfest-samsun-2026/01.jpg'),
+    alt: 'Enes Turan explaining GKE Inference Gateway at DevFest Samsun 2026',
+    objectPosition: 'object-[50%_14%]',
+  },
+];
+
+const horizonCities: HorizonCityPoint[] = cities.map((c) => ({
+  id: c.id,
+  city: c.city,
+  lat: c.lat,
+  lon: c.lon,
+  isBaseHub: c.isBaseHub,
+}));
+---
+
+<section
+  id="cinematic-stage-hero"
+  data-testid="cinematic-stage-hero"
+  class="relative overflow-hidden bg-[#070B14] text-[#F8FAFC] pt-10 sm:pt-14 pb-20 sm:pb-24"
+>
+  <!-- Volumetric Keynote Cobalt Stage Light (Cursor-responsive, zero purple) -->
+  <div aria-hidden="true" class="stage-spotlight-layer pointer-events-none absolute inset-0" />
+
+  <!-- Live Sculptural 3D Orthographic Earth Horizon Canvas (Zero-WebGL, ~4KB) -->
+  <canvas
+    id="horizon-globe-canvas"
+    data-testid="horizon-globe-canvas"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 w-full h-full opacity-90"
+  ></canvas>
+
+  <!-- Subtle Monumental Backdrop Depth Typography -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none select-none hidden md:flex absolute inset-x-0 top-14 overflow-hidden justify-center opacity-[0.04]"
+  >
+    <span
+      class="font-sans font-extrabold uppercase tracking-[0.11em] whitespace-nowrap text-white"
+      style="font-size: clamp(3.5rem, 7.2vw, 7.25rem);"
+    >
+      CLOUD · K8S · AI
+    </span>
+  </div>
+
+  <!-- Main Stage Container -->
+  <div
+    id="hero-overview-panel"
+    data-testid="hero-overview-panel"
+    class="relative z-10 mx-auto max-w-5xl px-5 sm:px-8"
+  >
+    <!-- Stage Telemetry Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-white/10 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-[#94A3B8]">
+      <span>Istanbul · Keynote Speaker · Google Developer Expert</span>
+      <div class="flex items-center gap-3">
+        <span class="text-[#93C5FD]">2027 CFPs Open</span>
+        <button
+          type="button"
+          id="horizon-motion-toggle"
+          data-testid="horizon-motion-toggle"
+          class="rounded px-2 py-0.5 text-[0.65rem] bg-white/[0.07] hover:bg-white/[0.14] text-[#E2E8F0] border border-white/12 transition-colors cursor-pointer"
+        >
+          Pause globe
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-Column Keynote Stage Grid -->
+    <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_340px] gap-10 lg:gap-12 items-center">
+      <!-- Left: Monumental Identity, Metrics & Interactive Horizon Stop Selector -->
+      <div class="space-y-6">
+        <div>
+          <h1
+            class="font-sans font-bold tracking-[-0.045em] leading-[0.96] text-[#F8FAFC]"
+            style="font-size: clamp(2.85rem, 2.1rem + 3vw, 4.5rem);"
+          >
+            Enes Turan
+          </h1>
+
+          <p class="mt-3 text-sm sm:text-[1.02rem] font-medium text-[#CBD5E1]">
+            Software Engineer at JumpCloud · Google Developer Expert (Cloud &amp; AI)
+          </p>
+
+          <p class="mt-5 text-[0.96rem] sm:text-[1.02rem] leading-[1.74] text-[#CBD5E1]/90 max-w-[54ch]">
+            Engineering production Kubernetes platforms and resilient AI agent infrastructure from
+            Istanbul—and sharing hard-won architecture lessons across{' '}
+            <button
+              type="button"
+              data-action="open-archive"
+              data-testid="browse-all-talks-btn"
+              class="inline p-0 m-0 font-semibold text-[#93C5FD] hover:text-white underline underline-offset-4 decoration-[#60A5FA]/50 hover:decoration-white transition-colors cursor-pointer tabular-nums"
+            ><span
+                id="hero-talk-count"
+                data-testid="metric-talks"
+                data-physical={metrics.physicalTalks}
+                data-online={metrics.onlineTalks}
+              >{metrics.totalTalks}</span> talks and workshops</button>{' '}
+            in{' '}
+            <a
+              href={withBase('map/')}
+              data-testid="hero-explore-map-link"
+              class="font-semibold text-[#93C5FD] hover:text-white underline underline-offset-4 decoration-[#60A5FA]/50 hover:decoration-white transition-colors tabular-nums"
+            ><span data-testid="metric-cities">{metrics.uniqueCities}</span> cities and <span data-testid="metric-countries">{metrics.uniqueCountries}</span> countries</a>.
+          </p>
+        </div>
+
+        <!-- Primary Stage Actions -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={withBase('map/')}
+            data-testid="stage-open-atlas-link"
+            class="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs sm:text-[0.8125rem] font-semibold text-[#070B14] bg-[#F8FAFC] hover:bg-white transition-colors"
+          >
+            <span>Explore full 3D Atlas</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={withBase('sessions/')}
+            class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs sm:text-[0.8125rem] font-medium text-[#E2E8F0] bg-white/[0.08] hover:bg-white/[0.15] border border-white/14 transition-colors"
+          >
+            <span>Talk proposals</span>
+          </a>
+          <a
+            href={withBase('speaker/')}
+            class="inline-flex items-center rounded-lg px-3.5 py-2.5 text-xs sm:text-[0.8125rem] font-medium text-[#CBD5E1] hover:text-white transition-colors"
+          >
+            Speaker kit
+          </a>
+        </div>
+
+        <!-- Interactive Stage Stops (Spins 3D Horizon Globe & Shuffles Photo Deck!) -->
+        <div class="pt-4 border-t border-white/10 space-y-2.5">
+          <div class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-[#94A3B8]">
+            Focus a stage on the horizon
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Choose a speaking stop">
+            {deckCards.map((card, idx) => (
+              <button
+                type="button"
+                data-stage-stop={idx}
+                data-testid={`stage-stop-${card.id}`}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class="stage-stop-pill rounded-md px-2.5 py-1 font-mono text-[0.6875rem] border transition-colors cursor-pointer"
+              >
+                {card.cityLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tactile Draggable Physics Stage Photo Deck -->
+      <div class="w-full max-w-[320px] sm:max-w-[340px] mx-auto lg:mx-0">
+        <div
+          id="stage-photo-deck"
+          data-testid="stage-photo-deck"
+          class="stage-deck-stack relative aspect-[4/4.35] w-full select-none touch-pan-y cursor-grab active:cursor-grabbing"
+          aria-label="Interactive stack of stage photographs. Drag or click to cycle."
+        >
+          {deckCards.map((card, idx) => (
+            <figure
+              data-deck-card={card.id}
+              data-stack-pos={Math.min(idx, 3)}
+              data-active-card={idx === 0 ? 'true' : undefined}
+              data-testid={idx === 0 ? 'home-stage-photo' : `stage-deck-card-${card.id}`}
+              class="stage-deck-card m-0 absolute inset-0 rounded-2xl overflow-hidden border border-white/18 bg-[#0E1629] shadow-[0_24px_48px_-18px_rgba(0,0,0,0.75)]"
+            >
+              <img
+                src={card.src}
+                alt={card.alt}
+                width="1254"
+                height="1254"
+                fetchpriority={idx === 0 ? 'high' : 'low'}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                draggable="false"
+                class={`w-full h-full object-cover ${card.objectPosition} pointer-events-none`}
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070B14]/92 via-[#070B14]/45 to-transparent"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 px-4 py-3 flex items-end justify-between gap-2 text-white">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">{card.title}</div>
+                  <div class="font-mono text-[0.65rem] text-[#CBD5E1] truncate">{card.subtitle}</div>
+                </div>
+                <span class="shrink-0 font-mono text-[0.625rem] px-1.5 py-0.5 rounded bg-white/15 backdrop-blur-sm">
+                  {card.cityLabel}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <!-- Deck Controls & Active Event Notes Trigger -->
+        <div class="mt-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div
+              id="deck-active-counter"
+              data-testid="deck-active-counter"
+              class="font-mono text-[0.6875rem] text-[#93C5FD] tabular-nums"
+            >
+              01 / 06
+            </div>
+            <div id="deck-active-title" class="text-xs font-medium text-[#E2E8F0] truncate">
+              {deckCards[0].title}
+            </div>
+            <div id="deck-active-subtitle" class="visually-hidden">
+              {deckCards[0].subtitle}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              id="deck-open-talk-btn"
+              data-action="open-event"
+              data-testid="deck-open-talk-btn"
+              hidden
+              class="rounded-md px-2.5 py-1.5 text-[0.7rem] font-semibold bg-[#F8FAFC] text-[#070B14] hover:bg-white transition-colors cursor-pointer"
+            >
+              Talk notes
+            </button>
+            <button
+              type="button"
+              id="deck-prev-btn"
+              data-testid="deck-prev-btn"
+              aria-label="Previous stage photo"
+              class="w-8 h-8 rounded-md flex items-center justify-center bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/14 transition-colors cursor-pointer text-xs"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              id="deck-next-btn"
+              data-testid="deck-next-btn"
+              aria-label="Next stage photo"
+              class="w-8 h-8 rounded-md flex items-center justify-center bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/14 transition-colors cursor-pointer text-xs"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <p id="deck-live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Serialized Deck & City Coordinates for Client Horizon Controller -->
+  <script
+    id="cinematic-stage-data"
+    type="application/json"
+    set:html={JSON.stringify({ cards: deckCards, cities: horizonCities })}
+  />
+</section>

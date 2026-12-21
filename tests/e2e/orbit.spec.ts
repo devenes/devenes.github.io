@@ -43,7 +43,24 @@ test.describe('Enes Turan Speaking Portfolio — E2E Verification Suite', () => 
     await expect(page.getByTestId('metric-countries')).toHaveText('14');
     await expect(page.getByTestId('metric-cities')).toHaveText('33');
 
-    // Verify homepage has no ambient/3D globe background clutter (3D globe lives exclusively on /map/)
+    // Verify full-bleed Cinematic Dark Keynote Stage hero, sculptural 3D horizon canvas & Pause/Play control
+    await expect(page.getByTestId('cinematic-stage-hero')).toBeVisible();
+    await expect(page.getByTestId('horizon-globe-canvas')).toBeVisible();
+    const horizonToggle = page.getByTestId('horizon-motion-toggle');
+    await expect(horizonToggle).toHaveText('Pause globe');
+    await horizonToggle.click();
+    await expect(horizonToggle).toHaveText('Play globe');
+
+    // Verify interactive Physics Stage Photo Deck advances and syncs with stop chips
+    await expect(page.getByTestId('deck-active-counter')).toHaveText('01 / 06');
+    await page.getByTestId('deck-next-btn').click();
+    await expect(page.getByTestId('deck-active-counter')).toHaveText('02 / 06');
+    await expect(page.getByTestId('deck-open-talk-btn')).toBeVisible();
+    await page.getByTestId('stage-stop-keynote-istanbul').click();
+    await expect(page.getByTestId('deck-active-counter')).toHaveText('01 / 06');
+    await page.mouse.move(10, 10);
+
+    // Verify homepage has no WebGL 3D map overlay (dedicated Three.js globe remains on /map/)
     await expect(page.locator('#ambient-globe-backdrop')).toHaveCount(0);
     await expect(page.locator('#orbit-canvas-container')).toHaveCount(0);
     await expect(page.locator('[data-globe-city-label]')).toHaveCount(0);

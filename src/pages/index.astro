@@ -6,7 +6,7 @@ import { SPEAKER_PROFILE } from '../data/speakerProfile';
 import { buildSpeakingAtlas, serializeClientAtlas } from '../utils/geography';
 import { withBase } from '../utils/paths';
 import TopNav from '../components/TopNav.astro';
-import HeroOverview from '../components/HeroOverview.astro';
+import CinematicStageHero from '../components/CinematicStageHero.astro';
 import RecentSignals from '../components/RecentSignals.astro';
 import SignalDrawer from '../components/SignalDrawer.astro';
 import ArchiveMatrix from '../components/ArchiveMatrix.astro';
@@ -109,7 +109,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{siteTitle}</title>
     <meta name="description" content={siteDescription} />
-    <meta name="theme-color" content="#FAF9F5" />
+    <meta name="theme-color" content="#070B14" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
@@ -319,6 +319,87 @@ const jsonLd = {
       [data-moment-marker][aria-current='true']:hover .moments-marker-dot {
         background-color: #1d4ed8;
       }
+
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+
+      /* Volumetric Keynote Cobalt Stage Light (Cursor-reactive, pure sapphire/cobalt, zero purple) */
+      #cinematic-stage-hero {
+        --spot-x: 68%;
+        --spot-y: 38%;
+      }
+      .stage-spotlight-layer {
+        background:
+          radial-gradient(
+            circle 540px at var(--spot-x) var(--spot-y),
+            rgba(37, 99, 235, 0.24),
+            rgba(15, 23, 42, 0.08) 52%,
+            transparent 76%
+          ),
+          radial-gradient(
+            ellipse 70% 50% at 15% 15%,
+            rgba(56, 189, 248, 0.1),
+            transparent 65%
+          );
+      }
+
+      /* Stage Stop Selector Pills */
+      .stage-stop-pill[aria-pressed='true'] {
+        background-color: #f8fafc;
+        color: #070b14;
+        border-color: #f8fafc;
+        font-weight: 600;
+      }
+      .stage-stop-pill[aria-pressed='false'] {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #cbd5e1;
+        border-color: rgba(226, 232, 240, 0.14);
+      }
+      .stage-stop-pill[aria-pressed='false']:hover {
+        background-color: rgba(255, 255, 255, 0.13);
+        color: #ffffff;
+        border-color: rgba(147, 197, 253, 0.4);
+      }
+      @media (forced-colors: active) {
+        .stage-stop-pill[aria-pressed='true'] {
+          outline: 2px solid Highlight;
+        }
+      }
+
+      /* Tactile Physics Stage Photo Deck */
+      .stage-deck-card {
+        will-change: transform, opacity;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .stage-deck-card {
+          transition:
+            transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.35s ease;
+        }
+        .stage-deck-card.is-dragging {
+          transition: none;
+        }
+      }
+      .stage-deck-card[data-stack-pos='0'] {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      .stage-deck-card[data-stack-pos='1'] {
+        transform: translate3d(14px, 10px, 0) rotate(3.2deg) scale(0.96);
+        opacity: 0.78;
+      }
+      .stage-deck-card[data-stack-pos='2'] {
+        transform: translate3d(26px, 20px, 0) rotate(6.2deg) scale(0.92);
+        opacity: 0.5;
+      }
+      .stage-deck-card[data-stack-pos='3'] {
+        transform: translate3d(34px, 28px, 0) rotate(8deg) scale(0.88);
+        opacity: 0;
+        pointer-events: none;
+      }
     </style>
   </head>
 
@@ -336,25 +417,26 @@ const jsonLd = {
       Skip to main content
     </a>
 
-    <!-- Clean Single-Row Top Navigation -->
+    <!-- Translucent Dark Keynote Top Navigation -->
     <TopNav totalTalks={atlas.metrics.totalTalks} currentPage="home" />
 
-    <!-- Main Editorial Column -->
+    <!-- Main Experience: Full-Bleed Dark Keynote Stage -> Sculpted Warm Paper Editorial Flow -->
     <main
       id="main-content"
       tabindex="-1"
       class="flex-1 w-full focus:outline-none"
     >
-      <div class="mx-auto max-w-4xl px-5 sm:px-8 pt-10 sm:pt-14 pb-16 space-y-12">
-        <!-- 1. Hero: Human Introduction & Keynote Stage Photograph -->
-        <HeroOverview atlas={atlas} mode="home" />
+      <!-- 1. Hero: Full-Bleed Dark Keynote Stage, Sculptural 3D Horizon & Physics Photo Deck -->
+      <CinematicStageHero atlas={atlas} />
 
-        <!-- 2. Currently: Living Focus Note -->
-        <section
-          aria-labelledby="currently-heading"
-          data-testid="home-currently-section"
-          class="pt-10 border-t border-[#E6E3DC]"
-        >
+      <!-- Sculpted Transition into Warm Paper Editorial Reading Surface -->
+      <div class="relative z-10 -mt-7 rounded-t-[28px] bg-[#FAF9F5] shadow-[0_-20px_44px_-24px_rgba(7,11,20,0.45)]">
+        <div class="mx-auto max-w-5xl px-5 sm:px-8 pt-10 sm:pt-14 pb-16 space-y-12">
+          <!-- 2. Currently: Living Focus Note -->
+          <section
+            aria-labelledby="currently-heading"
+            data-testid="home-currently-section"
+          >
           <h2
             id="currently-heading"
             class="font-sans text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#161614]"
@@ -599,12 +681,13 @@ const jsonLd = {
             </li>
           </ul>
         </section>
+        </div>
       </div>
     </main>
 
     <!-- Minimal Editorial Footer -->
     <footer class="border-t border-[#E6E3DC] bg-[#FAF9F5] py-6 px-5 sm:px-8 text-xs text-[#6E6B63]">
-      <div class="mx-auto max-w-4xl flex flex-wrap items-center justify-between gap-3">
+      <div class="mx-auto max-w-5xl flex flex-wrap items-center justify-between gap-3">
         <span>Enes Turan · Istanbul</span>
         <div class="flex items-center gap-4">
           <a
@@ -638,12 +721,30 @@ const jsonLd = {
       set:html={JSON.stringify(clientAtlasPayload)}
     />
 
-    <!-- Lightweight Home Controller -->
+    <!-- Lightweight Home & Cinematic Stage Controller -->
     <script>
       import { initHomePage } from '../scripts/homeController';
+      import {
+        initCinematicStageHero,
+        type HorizonCityPoint,
+        type StageDeckCard,
+      } from '../scripts/cinematicStage';
       import { hydrateClientAtlas, type ClientSpeakingAtlasPayload } from '../utils/atlasClient';
 
       function bootstrap() {
+        const stageEl = document.getElementById('cinematic-stage-data');
+        if (stageEl?.textContent) {
+          try {
+            const parsed = JSON.parse(stageEl.textContent) as {
+              cards: StageDeckCard[];
+              cities: HorizonCityPoint[];
+            };
+            initCinematicStageHero(parsed.cards, parsed.cities);
+          } catch (err) {
+            console.error('Failed to initialize cinematic stage hero:', err);
+          }
+        }
+
         const atlasEl = document.getElementById('speaking-atlas-data');
         if (!atlasEl?.textContent) return;
         try {
